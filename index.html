@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شركة الوسيط للتوصيل السريع — بوابة التاجر والفروع</title>
+<meta name="description" content="البوابة الرسمية للتاجر: الدليل الرقمي لمكتب الموصل، أرقام تبليغات المحافظات، وأرقام وعناوين مكاتب المحافظات لشركة الوسيط للتوصيل السريع.">
+<meta property="og:title" content="شركة الوسيط للتوصيل السريع — بوابة التاجر">
+<meta property="og:description" content="شركة الوسيط للتوصيل السريع • وين ما تكون الوسيط قريب عليك">
+<meta property="og:image" content="logo.jpg?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1a4089;
+  --blue-d:#0d224f;
+  --branch-bg:linear-gradient(180deg, #1b4491 0%, #102b63 100%);
+  --ink:#10224a;
+  --sky:#eaf0fb;
+  --line:#d5def0;
+  --amber:#f5a524;
+  --amber-l:#ffd078;
+  --wa:#16a34a;
+  --muted:#55678c;
+  --danger:#b91c1c;
+  --danger-bg:#fff4f2;
+  --danger-line:#f4c7c0;
+  --warn-bg:#fff9ea;
+  --warn-line:#f1d9a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:#f4f7fd;color:var(--ink);line-height:1.8;padding-bottom:112px}
+body.gate-active{overflow:hidden;height:100dvh;padding-bottom:0}
+body.gate-active main,
+body.gate-active .dock{display:none !important}
+h1,h2,h3,.btn{font-family:'Cairo',sans-serif}
+a{color:inherit}
+
+.view-hidden{display:none !important}
+
+/* شاشة افتتاحية احترافية مدتها 10 ثوانٍ بدون إطار مربع يقطع الخلفية */
+#logoFormation{
+  position:fixed;inset:0;z-index:260;
+  background:radial-gradient(circle at 50% 34%, #2556b3 0%, #163a82 58%, #0c204a 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;color:#fff;overflow:hidden;touch-action:none;
+  transition:opacity .45s ease, transform .45s ease, visibility .45s ease;
+}
+#logoFormation.done{
+  opacity:0;transform:scale(1.02);visibility:hidden;pointer-events:none;
+}
+.formation-stage{
+  position:relative;width:190px;height:190px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:12px;
+  transition:opacity .3s ease;
+}
+#logoFormation.finishing .formation-stage,
+#logoFormation.finishing .formation-brand,
+#logoFormation.finishing .formation-progress-wrap{
+  opacity:0;
+}
+.intro-vector{
+  position:absolute;inset:0;width:100%;height:100%;overflow:visible;
+}
+.intro-stroke{
+  fill:none;stroke:rgba(255,255,255,.92);stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:460;stroke-dashoffset:460;
+}
+.s-ring{stroke-width:2.5;animation:drawIntro 1.4s cubic-bezier(.22,1,.36,1) .2s forwards}
+.s-arc1{stroke-width:2.2;stroke:var(--amber-l);animation:drawIntro 1.3s cubic-bezier(.22,1,.36,1) 1.0s forwards}
+.s-arc2{stroke-width:2.2;animation:drawIntro 1.3s cubic-bezier(.22,1,.36,1) 1.7s forwards}
+.s-base{stroke-width:3;animation:drawIntro 1.4s cubic-bezier(.22,1,.36,1) 2.5s forwards}
+
+.intro-real-logo{
+  position:relative;z-index:2;
+  width:136px;height:136px;object-fit:contain;border-radius:28px;
+  opacity:0;transform:scale(.88);
+  filter:drop-shadow(0 14px 28px rgba(4,12,34,.42));
+  animation:revealCleanLogo 2.4s cubic-bezier(.22,1,.36,1) 3.4s forwards;
+}
+
+@keyframes drawIntro{
+  0%{stroke-dashoffset:460;opacity:.25}
+  100%{stroke-dashoffset:0;opacity:1}
+}
+@keyframes revealCleanLogo{
+  0%{opacity:0;transform:scale(.88)}
+  65%{opacity:1;transform:scale(1.02)}
+  100%{opacity:1;transform:scale(1)}
+}
+
+.formation-brand{
+  margin-top:6px;
+  opacity:0;transform:translateY(8px);
+  animation:fadeBrandIn .9s ease 4.8s forwards;
+  transition:opacity .3s ease;
+}
+.formation-brand .company-name{
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(20px,5vw,27px);
+  line-height:1.3;color:#fff;
+}
+.formation-brand .express-tag{
+  margin-top:8px;display:inline-block;
+  font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(13.5px,3.6vw,16.5px);
+  color:var(--amber-l);background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:4px 18px;
+}
+@keyframes fadeBrandIn{
+  0%{opacity:0;transform:translateY(8px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+
+.formation-progress-wrap{
+  width:min(220px,62vw);height:4px;border-radius:999px;
+  background:rgba(255,255,255,.18);overflow:hidden;margin-top:16px;
+  transition:opacity .3s ease;
+}
+.formation-progress-bar{
+  height:100%;width:0%;background:var(--amber);
+}
+.formation-skip{
+  margin-top:14px;background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:5px 18px;font:700 12.5px Cairo;cursor:pointer;
+}
+.formation-skip:hover{background:rgba(255,255,255,.24)}
+
+/* البوابة الافتتاحية التفاعلية قبل التفاصيل */
+#portalGate{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(circle at 50% 25%, #2352ad 0%, var(--blue-d) 78%);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;overflow:hidden;overscroll-behavior:none;
+  transition:opacity .35s ease, transform .35s ease;
+}
+#portalGate.hidden-gate{opacity:0;transform:scale(1.02);pointer-events:none;visibility:hidden}
+.glow-orb{
+  position:fixed;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle, rgba(245,165,36,.22), transparent 70%);
+  pointer-events:none;transform:translate(-50%,-50%);left:50%;top:35%;
+  transition:left .14s ease-out, top .14s ease-out;
+}
+.portal-card{
+  position:relative;z-index:2;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,216,138,.38);
+  border-radius:28px;
+  padding:26px 20px;
+  max-width:520px;width:100%;
+  text-align:center;color:#fff;
+  box-shadow:0 24px 60px rgba(4,12,34,.5);
+  transform-style:preserve-3d;
+  transition:transform .16s ease-out;
+}
+.portal-badge{
+  display:inline-block;background:rgba(245,165,36,.18);color:var(--amber-l);
+  border:1px solid rgba(255,216,138,.45);border-radius:999px;
+  padding:3px 14px;font:700 12.5px Cairo;margin-bottom:12px;
+}
+.portal-card img.main-logo{
+  width:90px;height:90px;object-fit:cover;border-radius:20px;
+  border:2px solid rgba(255,255,255,.35);
+  box-shadow:0 12px 26px rgba(0,0,0,.3);
+}
+.portal-card h1{font-size:24px;margin-top:10px;line-height:1.35}
+.portal-card .tag{color:var(--amber);font:700 14px Cairo;margin:4px 0 18px}
+.gate-choices{display:grid;gap:11px;text-align:right}
+.gate-btn{
+  width:100%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.12);color:#fff;
+  border-radius:16px;padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  cursor:pointer;transition:.18s ease;font-family:'Cairo',sans-serif;
+}
+.gate-btn:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);border-color:var(--amber)}
+.gate-btn.primary{
+  background:linear-gradient(135deg, var(--amber), #e08e0b);
+  color:#0e1e40;border-color:transparent;
+  box-shadow:0 10px 24px rgba(245,165,36,.28);
+}
+.gate-btn b{display:block;font-size:15px}
+.gate-btn small{display:block;font-family:'Tajawal',sans-serif;font-size:12.5px;opacity:.88}
+
+/* الشريط العلوي */
+.bar{position:sticky;top:0;z-index:40;background:var(--blue);color:#fff;box-shadow:0 4px 16px rgba(13,34,79,.18)}
+.bar-in{max-width:1020px;margin:auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar img{width:36px;height:36px;border-radius:9px;object-fit:cover}
+.bar b{font:800 15px Cairo;white-space:nowrap}
+.nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-right:auto}
+.nav a, .nav button{
+  text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;
+  border-radius:999px;background:rgba(255,255,255,.14);color:#fff;
+  border:0;cursor:pointer;white-space:nowrap;font-family:'Cairo',sans-serif;transition:.2s;
+}
+.nav a:hover, .nav button:hover{background:var(--amber);color:var(--ink)}
+.nav .gate-back{background:var(--amber);color:var(--ink)}
+
+main{max-width:1020px;margin:auto;padding:20px 16px}
+
+/* البطاقة الرئيسية */
+.hero{
+  background:linear-gradient(145deg, var(--blue) 0%, var(--blue-d) 100%);
+  color:#fff;border-radius:24px;padding:26px 22px;position:relative;overflow:hidden;
+  box-shadow:0 14px 34px rgba(15,42,99,.16);
+}
+.hero-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.hero-logo{width:64px;height:64px;border-radius:16px;object-fit:cover;border:2px solid rgba(255,255,255,.35);background:#fff}
+.hero h1{font-size:clamp(21px,4.8vw,30px);line-height:1.38}
+.hero .tag{color:var(--amber);font:700 15px Cairo;margin:4px 0 10px}
+.hero p{color:#d6e2fa;max-width:720px;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;
+  text-decoration:none;border:0;cursor:pointer;font-weight:700;font-size:14px;
+  padding:10px 18px;border-radius:12px;transition:.18s;
+}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.call{background:#fff;color:var(--blue)}
+.btn.cp{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.notice{
+  margin-top:18px;background:#fff7e6;color:#5a3b00;
+  border-right:5px solid var(--amber);border-radius:14px;
+  padding:12px 16px;font-weight:500;font-size:14.5px;
+}
+.notice b{font-family:Cairo}
+
+/* الأقسام العامة */
+section{
+  margin-top:22px;background:#fff;border:1px solid var(--line);
+  border-radius:22px;padding:22px 18px;box-shadow:0 6px 20px rgba(16,34,74,.04);
+}
+section>h2{font-size:21px;color:var(--blue);border-bottom:2px solid var(--sky);padding-bottom:8px;margin-bottom:4px}
+section>.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tile{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  text-decoration:none;background:var(--sky);border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px;transition:.2s;
+}
+.tile:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tile small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.tile.main{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tile.main small{color:#c9daf9}
+.tile.social{background:#eef4ff;border-color:#93b4f5;color:var(--blue)}
+
+/* أرقام التبليغات والكول سنتر */
+.hotlines-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.hot-card{
+  background:linear-gradient(135deg, #1a4089, #102a63);
+  color:#fff;border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.hot-card.vip{background:linear-gradient(135deg, #854d0e, #b45309)}
+.hot-card small{display:block;color:#dbeafe;font-size:12px}
+.hot-card b{font-family:Cairo;font-size:16px}
+.hot-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-btn{
+  border:0;border-radius:10px;padding:7px 10px;font:700 12px Cairo;
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;
+}
+.mini-btn.call-m{background:#fff;color:var(--blue)}
+.mini-btn.wa-m{background:var(--wa);color:#fff}
+.mini-btn.cp-m{background:rgba(255,255,255,.18);color:#fff}
+
+/* خانات البحث الزرقاء الواضحة بلون هوية الشركة */
+.search-bar{
+  width:100%;padding:12px 15px;border-radius:13px;
+  border:2px solid var(--blue);font-family:'Tajawal',sans-serif;font-size:14.5px;
+  margin-bottom:14px;background:var(--blue);color:#fff;font-weight:500;
+  box-shadow:0 6px 16px rgba(26,64,137,.2);
+}
+.search-bar::placeholder{color:#dbe8ff}
+.search-bar:focus{outline:none;background:var(--blue-d);border-color:var(--amber)}
+
+.reports-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:10px}
+.rep-card{
+  background:var(--sky);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;display:flex;flex-direction:column;gap:8px;
+}
+.rep-card b{display:block;font-family:Cairo;font-size:15px;color:var(--ink)}
+.rep-phone-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;
+}
+.rep-num{font-family:Cairo;font-weight:700;font-size:13.5px;color:var(--ink);direction:ltr}
+.rep-btns{display:flex;gap:6px}
+.act-call{
+  text-decoration:none;font-family:Cairo;font-weight:700;font-size:12px;
+  color:#fff;background:var(--blue);padding:4px 9px;border-radius:8px;
+}
+.act-call:hover{background:var(--blue-d)}
+.act-wa{
+  text-decoration:none;font-family:Cairo;font-weight:700;font-size:12px;
+  color:#fff;background:var(--wa);padding:4px 9px;border-radius:8px;
+}
+.act-wa:hover{filter:brightness(.94)}
+
+/* قسم فروع المحافظات بالتصميم والألوان والترتيب المطلوب */
+section.branches-theme{
+  background:var(--branch-bg);
+  color:#fff;
+  border:1px solid #2b59b5;
+  padding:24px 18px;
+}
+.branches-header{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  margin-bottom:10px;
+}
+.branches-brand{display:flex;align-items:center;gap:10px}
+.branches-brand img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1.5px solid rgba(255,255,255,.35);background:#fff}
+.branches-brand div{font-family:'Cairo',sans-serif;font-weight:800;font-size:14px;line-height:1.25}
+.branches-brand small{display:block;font-weight:700;color:var(--amber-l)}
+.branches-titles{text-align:right}
+.branches-titles .kicker{font-size:12.5px;color:#bdd2fc;font-weight:700}
+.branches-titles h2{font-size:24px;color:#fff;border:0;padding:0;margin:0;line-height:1.25}
+.branches-titles .sub-b{font-size:13px;color:#cfe0ff}
+.branches-slogan{
+  text-align:center;font-family:'Cairo',sans-serif;font-weight:800;font-size:20px;
+  color:#fff;padding:12px 0 14px;border-bottom:1.5px solid rgba(255,255,255,.35);
+  margin-bottom:16px;
+}
+.branches-search{
+  width:100%;padding:12px 15px;border-radius:13px;
+  border:2px solid #6094ff;background:#133578;
+  color:#fff;font-family:'Tajawal',sans-serif;font-size:14.5px;margin-bottom:16px;
+  box-shadow:0 6px 16px rgba(4,12,34,.28);
+}
+.branches-search::placeholder{color:#dceaff}
+.branches-search:focus{outline:none;background:#0c2454;border-color:var(--amber)}
+
+.branch-list{display:grid;gap:12px}
+.branch-card{
+  background:#ffffff;color:#111827;border-radius:14px;
+  padding:14px 16px;box-shadow:0 8px 20px rgba(4,12,34,.25);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+}
+.branch-phone-col{flex:none;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.branch-phone{
+  display:inline-block;text-decoration:none;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;
+  color:#1d4ed8;direction:ltr;unicode-bidi:embed;
+}
+.branch-phone:hover{text-decoration:underline}
+.branch-actions{display:flex;gap:6px;flex-wrap:wrap}
+.branch-info-col{text-align:right;flex:1}
+.branch-name{font-family:'Cairo',sans-serif;font-weight:800;font-size:16px;color:#0f172a;line-height:1.35}
+.branch-addr{font-size:13.5px;color:#334155;margin-top:3px;line-height:1.55}
+.branch-img{
+  flex:none;width:64px;height:64px;border-radius:50%;
+  object-fit:cover;border:2px solid #c7d8f8;background:#f8fafc;
+  cursor:zoom-in;box-shadow:0 4px 10px rgba(16,34,74,.12);
+}
+@media(max-width:600px){
+  .branch-card{flex-wrap:wrap}
+  .branch-img{width:56px;height:56px}
+}
+.branches-footer-note{
+  text-align:left;margin-top:16px;font-family:'Cairo',sans-serif;
+  font-weight:700;font-size:14px;color:#e2ecff;
+}
+
+/* صورة الكرتون والمجسمات 3D */
+.box-showcase{
+  display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:center;
+  background:var(--sky);border:1px solid var(--line);border-radius:18px;
+  padding:14px;margin-bottom:18px;
+}
+.box-showcase img{
+  width:100%;height:190px;object-fit:cover;border-radius:12px;
+  border:1px solid var(--line);cursor:zoom-in;background:#fff;
+}
+.box-showcase h3{font-size:17px;color:var(--blue);margin-bottom:4px}
+.box-showcase p{font-size:14px;color:var(--ink)}
+@media(max-width:720px){.box-showcase{grid-template-columns:1fr}.box-showcase img{height:210px}}
+
+.cartons{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:16px}
+.cc{border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#fcfdff}
+.cc h3{font-size:16px;color:var(--blue)}
+.cc .d{font-size:13px;color:var(--muted);margin-top:-8px}
+.stage{
+  height:195px;border-radius:14px;
+  background:radial-gradient(circle at 50% 35%,#ffffff,#dfe7f6);
+  perspective:850px;display:flex;align-items:center;justify-content:center;
+  touch-action:none;cursor:grab;position:relative;overflow:hidden;
+  border:1px solid #e2e9f7;
+}
+.stage:active{cursor:grabbing}
+.scene{position:relative;width:0;height:0;transform-style:preserve-3d}
+.face{
+  position:absolute;left:50%;top:50%;backface-visibility:hidden;
+  border:1px solid rgba(90,60,20,.45);display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.face img{width:34%;border-radius:6px;opacity:.95}
+.tape{position:absolute;background:rgba(255,255,255,.45)}
+.hint{position:absolute;bottom:6px;font-size:11px;color:var(--muted);font-weight:700;pointer-events:none}
+.views{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.views button{
+  font:700 12px Cairo;padding:6px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--blue);cursor:pointer;
+}
+.views button:hover{background:var(--blue);color:#fff}
+.pr{background:var(--sky);border-radius:12px;padding:8px 12px;font-size:14px}
+.pr div{display:flex;justify-content:space-between;gap:8px}
+.pr b{color:var(--blue);font-family:Cairo}
+.pr small{color:var(--muted);font-size:12px}
+
+/* معايير التغليف */
+.pack{display:grid;grid-template-columns:minmax(220px,310px) 1fr;gap:16px;align-items:start}
+.pack img{width:100%;border-radius:14px;border:1px solid var(--line);cursor:zoom-in}
+.steps{counter-reset:s;display:grid;gap:10px;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;background:var(--sky);border-radius:14px;padding:10px 14px;font-size:14.5px}
+.steps li:before{
+  content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--blue);color:#fff;font:800 14px/28px Cairo;text-align:center;
+}
+.steps b{display:block;font-family:Cairo;color:var(--blue)}
+@media(max-width:760px){.pack{grid-template-columns:1fr}}
+
+/* بوستر وبطاقات الممنوعات */
+.poster-banner{
+  display:grid;grid-template-columns:minmax(220px,280px) 1fr;gap:16px;align-items:center;
+  background:#f8fafc;border:1px solid var(--danger-line);border-radius:18px;
+  padding:14px;margin-bottom:14px;
+}
+.poster-banner img{
+  width:100%;max-height:240px;object-fit:contain;border-radius:12px;
+  border:1px solid var(--line);cursor:zoom-in;background:#0f2a63;
+}
+.poster-banner h3{font-size:17px;color:var(--danger);margin-bottom:4px}
+.poster-banner p{font-size:13.8px;color:#334155}
+@media(max-width:720px){.poster-banner{grid-template-columns:1fr}}
+
+.ban-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:14px}
+.ban{
+  background:var(--danger-bg);border:1px solid var(--danger-line);
+  border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;
+  cursor:pointer;transition:.18s ease;
+}
+.ban:hover{transform:translateY(-2px);border-color:#dc2626;box-shadow:0 10px 20px rgba(185,28,28,.08)}
+.ban.r{background:var(--warn-bg);border-color:var(--warn-line)}
+.ban.r:hover{border-color:#d97706;box-shadow:0 10px 20px rgba(217,119,6,.08)}
+.ban-top{display:flex;align-items:center;gap:12px}
+.ban-visual{
+  flex:none;width:62px;height:62px;border-radius:14px;
+  background:#fff;border:1px solid rgba(185,28,28,.18);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  box-shadow:0 4px 10px rgba(16,34,74,.05);
+}
+.ban.r .ban-visual{border-color:rgba(217,119,6,.28)}
+.ban-badge{
+  position:absolute;top:-6px;right:-6px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--danger);color:#fff;font:800 11.5px/22px Cairo;text-align:center;
+}
+.ban.r .ban-badge{background:#c27803}
+.ban-title-wrap b{font-family:Cairo;display:block;font-size:15px;color:var(--ink);line-height:1.35}
+.ban-status{
+  display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;
+  padding:2px 8px;border-radius:999px;background:rgba(185,28,28,.1);color:var(--danger);
+}
+.ban.r .ban-status{background:rgba(194,120,3,.14);color:#92400e}
+.ban-desc{font-size:13.3px;color:#334155;line-height:1.65}
+.ban-more{font-size:12px;font-weight:700;color:var(--blue);align-self:flex-start}
+
+.warn{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14.5px}
+.legal{margin-top:14px;background:var(--sky);border-radius:14px;padding:12px 16px;font-size:14px}
+.legal li{margin-right:18px}
+
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+
+/* شريط عائم سفلي أنيق لا يحجب النصوص */
+.dock{
+  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:45;
+  display:flex;gap:8px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+  border:1px solid var(--line);padding:6px 8px;border-radius:16px;
+  box-shadow:0 8px 24px rgba(15,42,99,.2);
+}
+.dock .btn{padding:8px 14px;font-size:13px;border-radius:11px}
+.dock .btn.call{background:var(--blue);color:#fff}
+
+/* نافذة التوضيح وتكبير الصور */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:250;
+  background:rgba(6,16,40,.84);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.modal-bg.on{display:flex}
+.modal-bg img{max-width:96vw;max-height:90vh;border-radius:12px}
+.detail-card{
+  background:#fff;border:1px solid var(--line);border-radius:22px;
+  max-width:460px;width:100%;padding:20px;text-align:right;
+  box-shadow:0 22px 50px rgba(6,16,40,.35);
+}
+.detail-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.detail-text{font-size:14.5px;color:#1e293b;line-height:1.85;margin-bottom:16px}
+.detail-btn{
+  width:100%;border:0;border-radius:12px;padding:10px 16px;
+  background:var(--blue);color:#fff;font:700 14px Cairo;cursor:pointer;
+}
+</style>
+</head>
+<body class="gate-active">
+
+<!-- شاشة افتتاحية متقنة مدتها 10 ثوانٍ بدون مربع ظاهر ثم يفتح الموقع وتظهر صورة الشعار -->
+<div id="logoFormation" aria-label="شاشة افتتاحية لشركة الوسيط للتوصيل السريع">
+  <div class="formation-stage">
+    <svg class="intro-vector" viewBox="0 0 190 190" aria-hidden="true">
+      <circle class="intro-stroke s-ring" cx="95" cy="95" r="76"/>
+      <path class="intro-stroke s-arc1" d="M29 95 A66 66 0 0 1 161 95"/>
+      <path class="intro-stroke s-arc2" d="M40 128 A68 68 0 0 0 150 128"/>
+      <path class="intro-stroke s-base" d="M62 152 Q95 168 128 152"/>
+    </svg>
+    <img class="intro-real-logo" src="logo.jpg?v=1" alt="شعار شركة الوسيط">
+  </div>
+
+  <div class="formation-brand">
+    <div class="company-name">شركة الوسيط للتوصيل السريع</div>
+    <div class="express-tag">الوسيط يختصر المسافات</div>
+  </div>
+
+  <div class="formation-progress-wrap" aria-hidden="true">
+    <div class="formation-progress-bar" id="formationBar"></div>
+  </div>
+
+  <button type="button" class="formation-skip" id="skipFormation">دخول مباشر إلى البوابة ←</button>
+</div>
+
+<!-- واجهة البوابة الافتتاحية بعد فتح الموقع للتاجر -->
+<div id="portalGate" aria-label="البوابة الرئيسية لشركة الوسيط">
+  <div class="glow-orb" id="glowOrb"></div>
+  <div class="portal-card" id="portalCard">
+    <div class="portal-badge">شركة الوسيط للتوصيل السريع</div>
+    <img class="main-logo" src="logo.jpg?v=1" alt="شعار شركة الوسيط">
+    <h1>شركة الوسيط للتوصيل السريع</h1>
+    <div class="tag">#الوسيط_يختصر_المسافات</div>
+
+    <div class="gate-choices">
+      <button type="button" class="gate-btn primary" onclick="enterSection('mosul-guide')">
+        <span>
+          <b>الدليل الرقمي الخاص بمكتب الموصل</b>
+          <small>التطبيقات، إنستغرام وفيسبوك، شروحات يوتيوب، الكراتين 3D، التغليف، والممنوعات</small>
+        </span>
+        <span>←</span>
+      </button>
+
+      <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
+        <span>
+          <b>أرقام تبليغات المحافظات والكول سنتر</b>
+          <small>الكول سنتر 7272، بغداد، VIP، وتبليغات جميع المحافظات (اتصال وواتساب)</small>
+        </span>
+        <span>←</span>
+      </button>
+
+      <button type="button" class="gate-btn" onclick="enterSection('branches-offices')">
+        <span>
+          <b>أرقام وعناوين مكاتب المحافظات</b>
+          <small>فروع البصرة، أربيل، السليمانية، دهوك، نينوى وباقي المحافظات (اتصال وواتساب)</small>
+        </span>
+        <span>←</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="bar"><div class="bar-in">
+  <img src="logo.jpg?v=1" alt="شعار الوسيط"><b>شركة الوسيط للتوصيل السريع</b>
+  <nav class="nav">
+    <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
+    <button type="button" onclick="enterSection('mosul-guide')">دليل الموصل</button>
+    <button type="button" onclick="enterSection('reports-numbers')">أرقام التبليغات</button>
+    <button type="button" onclick="enterSection('branches-offices')">مكاتب المحافظات</button>
+    <button type="button" onclick="showAllSections()">عرض الكل</button>
+  </nav>
+</div></header>
+
+<main>
+  <div class="hero" id="mosul-guide">
+    <div class="hero-top">
+      <img class="hero-logo" src="logo.jpg?v=1" alt="شعار شركة الوسيط">
+      <div>
+        <h1>الدليل الرقمي الخاص بمكتب الموصل — شركة الوسيط للتوصيل السريع</h1>
+        <div class="tag">#الوسيط_يختصر_المسافات</div>
+      </div>
+    </div>
+    <p>كل ما يحتاجه التاجر في مكان واحد: روابط التطبيق وحسابات التواصل، كراتين الوسيط وأحجامها وأسعارها، معايير التغليف الآمن، المواد المحظورة والمقيدة، وأرقام التبليغات والمكاتب.</p>
+    <div class="row">
+      <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب الاستعلامات</a>
+      <a class="btn call" href="tel:07844441486">📞 07844441486</a>
+      <button class="btn cp" id="cp" type="button">📋 نسخ الرقم</button>
+    </div>
+    <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> يُرجى كتابة ملاحظة للمندوب داخل التطبيق بوضوح: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام من الزبون في حال رفض الطلب).</div>
+  </div>
+
+  <!-- أرقام التبليغات والكول سنتر -->
+  <section id="reports-numbers">
+    <h2>أرقام تبليغات المحافظات والكول سنتر</h2>
+    <p class="sub">تواصل مباشر عبر الاتصال أو الواتساب مع الكول سنتر، استفسارات بغداد، قسم VIP، وتبليغات المحافظات</p>
+
+    <div class="hotlines-top">
+      <div class="hot-card">
+        <div>
+          <small>للاستفسارات — الكول سنتر</small>
+          <b>7272</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:7272">📞 اتصال</a>
+          <button type="button" class="mini-btn cp-m" onclick="copyText('7272', this)">نسخ</button>
+        </div>
+      </div>
+
+      <div class="hot-card">
+        <div>
+          <small>للاستفسار عن طلبات بغداد</small>
+          <b>07744445454</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:07744445454">📞 اتصال</a>
+          <a class="mini-btn wa-m" href="https://wa.me/9647744445454" target="_blank" rel="noopener">💬 واتساب</a>
+        </div>
+      </div>
+
+      <div class="hot-card vip">
+        <div>
+          <small>للتواصل مع قسم الوسيط VIP</small>
+          <b>07744447474</b>
+        </div>
+        <div class="hot-actions">
+          <a class="mini-btn call-m" href="tel:07744447474">📞 اتصال</a>
+          <a class="mini-btn wa-m" href="https://wa.me/9647744447474" target="_blank" rel="noopener">💬 واتساب</a>
+        </div>
+      </div>
+    </div>
+
+    <input type="search" id="repSearch" class="search-bar" placeholder="🔍 ابحث عن محافظة في أرقام التبليغات (مثال: الموصل، البصرة، أربيل، كربلاء...)">
+    <div class="reports-grid" id="reportsGrid"></div>
+  </section>
+
+  <!-- أرقام وعناوين مكاتب المحافظات بالتصميم والألوان والترتيب المطلوب -->
+  <section id="branches-offices" class="branches-theme">
+    <div class="branches-header">
+      <div class="branches-brand">
+        <img src="logo.jpg?v=1" alt="Waseet الوسيط">
+        <div>Waseet<small>الوسيط</small></div>
+      </div>
+      <div class="branches-titles">
+        <div class="kicker">دليل الفروع</div>
+        <h2>فروع المحافظات</h2>
+        <div class="sub-b">عناوين الفروع وأرقام التواصل</div>
+      </div>
+    </div>
+
+    <div class="branches-slogan">وين ما تكون الوسيط قريب عليك</div>
+
+    <input type="search" id="branchSearch" class="branches-search" placeholder="🔍 ابحث عن فرع أو محافظة أو عنوان (مثال: البصرة، الطويسة، الموصل، أربيل، النجف...)">
+
+    <div class="branch-list" id="branchList"></div>
+
+    <div class="branches-footer-note">اختار أقرب فرع إلك</div>
+  </section>
+
+  <section id="apps">
+    <h2>التطبيق، حسابات التواصل والشروحات</h2>
+    <p class="sub">حمّل تطبيق التاجر، تابع صفحات شركة الوسيط على إنستغرام وفيسبوك، وشاهد الشروحات على يوتيوب</p>
+    <div class="grid" id="links"></div>
+  </section>
+
+  <section id="cartons">
+    <h2>أحجام الكراتين وأسعارها</h2>
+    <p class="sub">كراتين شركة الوسيط المعتمدة ومجسمات 3D بنسب متوازنة داخل الإطار — اسحب لتدوير المجسم.</p>
+
+    <div class="box-showcase">
+      <img src="box_waseet.jpg?v=1" alt="كرتون شركة الوسيط" onclick="lb(this.src)">
+      <div>
+        <h3>كرتون شركة الوسيط المعتمد</h3>
+        <p>صناديق كرتونية متينة مغلقة بإحكام بشريط لاصق لحماية الشحنات أثناء النقل والتحميل. انقر على الصورة لتكبيرها أو استعرض المقاسات والمجسمات ثلاثية الأبعاد بالأسفل.</p>
+      </div>
+    </div>
+
+    <div class="cartons" id="cg"></div>
+  </section>
+
+  <section id="packaging">
+    <h2>معايير التغليف</h2>
+    <p class="sub">اتبع الخطوات الست لحماية شحنتك — خصوصاً المواد القابلة للكسر</p>
+    <div class="pack">
+      <img src="packaging_steps.jpg?v=1" alt="خطوات التغليف" onclick="lb(this.src)">
+      <ol class="steps">
+        <li><div><b>كوب أو قطعة قابلة للكسر</b>تأكد من سلامتها قبل التغليف، والالتزام بالتغليف المحكم لحمايتها من الكسر أو التلف.</div></li>
+        <li><div><b>لفها بنايلون ببل (Bubble Wrap)</b>تغليف كل قطعة بشكل منفرد بأكثر من طبقة من نايلون الفقاعات لامتصاص الصدمات.</div></li>
+        <li><div><b>تغليف كامل ومحكم</b>غطِّ كل الجوانب والزوايا جيداً بدون أي جزء مكشوف.</div></li>
+        <li><div><b>صندوق كرتون قوي مع حشو ورقي</b>ضع القطعة داخل كرتون متين يتحمل الضغط أثناء النقل مع تثبيتها بالحشو.</div></li>
+        <li><div><b>إغلاق بالشريط اللاصق وملصق تحذيري</b>أغلق الصندوق بإحكام ولصق علامات تحذيرية واضحة (قابل للكسر / Fragile) للمواد الحساسة.</div></li>
+        <li><div><b>ملصق الشحن</b>ثبّت ملصق الشحن بوضوح ليكون الطرد جاهزاً لتسليمه للمندوب.</div></li>
+      </ol>
+    </div>
+    <div class="legal"><b>⚠️ إخلاء مسؤولية قانونية:</b> تُخلي شركة الوسيط مسؤوليتها التامة عن أي ضرر، تلف، أو كسر يلحق بالطلبات التي لا تلتزم بمعايير التغليف الآمن.</div>
+  </section>
+
+  <section id="banned">
+    <h2>المواد المحظورة والمقيدة</h2>
+    <p class="sub">بوستر الممنوعات الرسمي ونماذج توضيحية لكل خانة — اضغط على أي صورة أو بطاقة لعرضها بوضوح</p>
+
+    <div class="poster-banner">
+      <img src="banned_poster.jpg?v=1" alt="المواد المحظور نقلها عبر الوسيط" onclick="lb(this.src)">
+      <div>
+        <h3>المواد المحظور نقلها عبر الوسيط</h3>
+        <p>حرصاً على سلامة الشحنات والالتزام بضوابط النقل، يُمنع إرسال أو استلام المواد المحظورة عبر خدمات شركة الوسيط. انقر على البوستر لتكبيره أو تصفّح النماذج التوضيحية لكل بند بالأسفل.</p>
+      </div>
+    </div>
+
+    <div class="warn"><b>🚫 تنبيه هام (الموبايلات واللابتوبات والآيبادات):</b> يُمنع منعاً باتاً شحنها كطلبات تجارية (بيع وشراء). تُشحن فقط عن طريق <b>الطلبات الشخصية</b> وبشرط أن تكون تحت مسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً.</div>
+    <div class="ban-grid" id="bg"></div>
+    <div class="legal"><ul>
+      <li><b>التفتيش:</b> يحق للشركة التأكد من محتوى الطرود وفحصها في حال الشك بوجود مواد ممنوعة.</li>
+      <li><b>المصادرة والتبليغ:</b> في حال ضبط أي من الممنوعات، سيتم مصادرة الطرد فوراً وتسليمه للجهات الأمنية المختصة مع تزويدهم بكافة بيانات المرسل والمستلم.</li>
+      <li><b>إخلاء المسؤولية:</b> لا تتحمل الشركة أي تبعات قانونية تنتج عن محاولة إخفاء مواد ممنوعة داخل طرود عادية.</li>
+    </ul></div>
+  </section>
+
+  <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
+</main>
+
+<div class="dock">
+  <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
+  <a class="btn call" href="tel:07844441486">📞 اتصال</a>
+</div>
+
+<div id="lb" class="modal-bg" onclick="this.classList.remove('on')"><img id="lbi" alt="معاينة الصورة"></div>
+
+<div id="banModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="detail-card">
+    <div class="detail-head">
+      <div id="mVisual" class="ban-visual" style="margin:0"></div>
+      <div>
+        <h3 id="mTitle" style="font-size:17px;color:#10224a;"></h3>
+        <span id="mTag" class="ban-status"></span>
+      </div>
+    </div>
+    <p id="mDetail" class="detail-text"></p>
+    <button type="button" class="detail-btn" onclick="document.getElementById('banModal').classList.remove('on')">إغلاق التوضيح</button>
+  </div>
+</div>
+
+<script>
+const PHONE="07844441486";
+
+function toIntlWa(num){
+  const digits=String(num).replace(/[^0-9]/g,'');
+  if(!digits) return "#";
+  if(digits.startsWith("964")) return `https://wa.me/${digits}`;
+  if(digits.startsWith("0")) return `https://wa.me/964${digits.slice(1)}`;
+  return `https://wa.me/964${digits}`;
+}
+
+/* شاشة افتتاحية متقنة مدتها 10 ثوانٍ ثم إخفاؤها ليفتح الموقع وتظهر صورة الشعار */
+const logoFormation=document.getElementById('logoFormation');
+const skipFormation=document.getElementById('skipFormation');
+const formationBar=document.getElementById('formationBar');
+let formationTimer=null;
+let hideTimer=null;
+let barRafId=null;
+let formationDoneFlag=false;
+
+function finishFormation(){
+  if(formationDoneFlag) return;
+  formationDoneFlag=true;
+  if(formationTimer){ clearTimeout(formationTimer); formationTimer=null; }
+  if(hideTimer){ clearTimeout(hideTimer); hideTimer=null; }
+  if(barRafId){ cancelAnimationFrame(barRafId); barRafId=null; }
+  if(formationBar) formationBar.style.width='100%';
+  if(!logoFormation) return;
+  logoFormation.classList.add('finishing');
+  hideTimer=setTimeout(()=>{
+    logoFormation.classList.add('done');
+  }, 280);
+}
+
+if(logoFormation){
+  if(skipFormation) skipFormation.onclick=finishFormation;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+    finishFormation();
+  }else{
+    const DURATION=10000;
+    const t0=performance.now();
+    formationTimer=setTimeout(finishFormation, DURATION);
+    function updateBar(now){
+      if(formationDoneFlag) return;
+      const p=Math.min(1, (now-t0)/DURATION);
+      if(formationBar) formationBar.style.width=(p*100).toFixed(1)+'%';
+      if(p<1) barRafId=requestAnimationFrame(updateBar);
+    }
+    barRafId=requestAnimationFrame(updateBar);
+  }
+}
+
+/* التحكم بالبوابة الافتتاحية وإظهار القسم المختار فقط */
+const gate=document.getElementById('portalGate');
+const portalCard=document.getElementById('portalCard');
+const orb=document.getElementById('glowOrb');
+
+function setGateLock(locked){
+  document.body.classList.toggle('gate-active', locked);
+}
+
+const controlledBlocks=[
+  'mosul-guide',
+  'reports-numbers',
+  'branches-offices',
+  'apps',
+  'cartons',
+  'packaging',
+  'banned'
+];
+
+const mosulBundle=['mosul-guide','apps','cartons','packaging','banned'];
+
+function enterSection(targetId){
+  finishFormation();
+  setGateLock(false);
+  if(gate) gate.classList.add('hidden-gate');
+
+  const isMosulBundle=(targetId==='mosul-guide' || mosulBundle.includes(targetId));
+  controlledBlocks.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    if(isMosulBundle){
+      el.classList.toggle('view-hidden', !mosulBundle.includes(id));
+    }else{
+      el.classList.toggle('view-hidden', id!==targetId);
+    }
+  });
+
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function showAllSections(){
+  finishFormation();
+  setGateLock(false);
+  if(gate) gate.classList.add('hidden-gate');
+  controlledBlocks.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.classList.remove('view-hidden');
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function openPortalGate(){
+  finishFormation();
+  setGateLock(true);
+  if(gate) gate.classList.remove('hidden-gate');
+}
+
+if(gate && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+  gate.addEventListener('pointermove', e=>{
+    const r=gate.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width)*100;
+    const y=((e.clientY-r.top)/r.height)*100;
+    if(orb){ orb.style.left=x+'%'; orb.style.top=y+'%'; }
+    if(portalCard){
+      const ry=((x-50)/50)*6;
+      const rx=-((y-50)/50)*6;
+      portalCard.style.transform=`rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }
+  });
+  gate.addEventListener('pointerleave', ()=>{
+    if(portalCard) portalCard.style.transform='rotateX(0deg) rotateY(0deg)';
+    if(orb){ orb.style.left='50%'; orb.style.top='35%'; }
+  });
+}
+
+/* أرقام تبليغات المحافظات مع اتصال وواتساب لكل رقم */
+const reportsData=[
+  {gov:"تبليغات محافظة البصرة", phones:["07719492104","07715767072","07731637648"]},
+  {gov:"تبليغات محافظة الحلة", phones:["07723320914","07728759376"]},
+  {gov:"تبليغات محافظة الناصرية", phones:["07723320915","07732882784"]},
+  {gov:"تبليغات محافظة الأنبار", phones:["07736479262","07715767033"]},
+  {gov:"تبليغات محافظة النجف", phones:["07704180484","07728759372"]},
+  {gov:"تبليغات محافظة كربلاء", phones:["07710759893","07731336954"]},
+  {gov:"تبليغات محافظة ديالى", phones:["07704182042","07732882647"]},
+  {gov:"تبليغات محافظة الموصل", phones:["07704372546","07736478716"]},
+  {gov:"تبليغات محافظة أربيل", phones:["07728759380"]},
+  {gov:"تبليغات محافظة السليمانية", phones:["07736478724"]},
+  {gov:"تبليغات محافظة دهوك", phones:["07707402819"]},
+  {gov:"تبليغات محافظة صلاح الدين", phones:["07725378835"]},
+  {gov:"تبليغات محافظة السماوة", phones:["07723320878"]},
+  {gov:"تبليغات محافظة الكوت", phones:["07736479212"]},
+  {gov:"تبليغات محافظة الديوانية", phones:["07736479263"]},
+  {gov:"تبليغات محافظة العمارة", phones:["07736479241"]},
+  {gov:"تبليغات محافظة كركوك", phones:["07736479178"]}
+];
+
+function renderReports(filter=""){
+  const q=filter.trim().toLowerCase();
+  const list=reportsData.filter(r=>!q || r.gov.toLowerCase().includes(q) || r.phones.some(p=>p.includes(q)));
+  document.getElementById('reportsGrid').innerHTML=list.map(r=>`
+    <div class="rep-card">
+      <b>${r.gov}</b>
+      ${r.phones.map(p=>`
+        <div class="rep-phone-row">
+          <span class="rep-num">${p}</span>
+          <div class="rep-btns">
+            <a class="act-call" href="tel:${p}">📞 اتصال</a>
+            <a class="act-wa" href="${toIntlWa(p)}" target="_blank" rel="noopener">💬 واتساب</a>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+renderReports();
+document.getElementById('repSearch').addEventListener('input', e=>renderReports(e.target.value));
+
+/* ربط صور المحافظات المرفوعة في المستودع */
+function getBranchImg(name){
+  if(name.includes("البصرة")) return "branch-basra.jpg?v=1";
+  if(name.includes("أربيل")) return "branch-erbil.jpg?v=1";
+  if(name.includes("الموصل") || name.includes("نينوى")) return "branch-mosul.jpg?v=1";
+  if(name.includes("ديالى")) return "branch-diyala.jpg?v=1";
+  if(name.includes("كربلاء")) return "branch-karbala.jpg?v=1";
+  if(name.includes("بابل")) return "branch-babil.jpg?v=1";
+  if(name.includes("النجف")) return "branch-najaf.jpg?v=1";
+  if(name.includes("الديوانية")) return "branch-diwaniyah.jpg?v=1";
+  return "";
+}
+
+/* أرقام وعناوين مكاتب المحافظات مع اتصال وواتساب لكل فرع */
+const branchesData=[
+  {phone:"0774-444-4040", name:"البصرة - الطويسة", addr:"الطويسة - شارع اللجنة الاولمبية - مجاور عصير تايم"},
+  {phone:"0774-444-4040", name:"البصرة - العشار", addr:"مجاور شارع الكويت - مجاور أفران السعدي"},
+  {phone:"0774-444-4040", name:"البصرة - الزبير", addr:"حي العسكري قرب بيت ابو شعر"},
+  {phone:"0774-444-4040", name:"البصرة - القرنة", addr:"القرنة مول المنصوري"},
+  {phone:"0774-444-4040", name:"البصرة - بريهة", addr:"خلف مجمع حسنين الشرع"},
+  {phone:"0774-444-4040", name:"البصرة - الجنينة", addr:"الجنينة - شارع جامع الكرناوي - مقابل هدى بلس"},
+
+  {phone:"0774-444-3434", name:"أربيل", addr:"خلف سايدين المنارة - خدمي شارع 120 رقم البناية A - مقابل نوروز ستي"},
+  {phone:"0774-444-5757", name:"السليمانية", addr:"نهاية منطقة الصناعية فلكة اوبارة بجانب كرزات شاهانه"},
+  {phone:"0750-444-4353", name:"دهوك", addr:"مالطا شارع الجوازات قرب جامع حسين مارونسي"},
+  {phone:"0774-444-7878", name:"نينوى - الموصل - الحدباء", addr:"الحدباء بداية سايدين مرطبات البحرين قرب جامع الباري ومقابل مطابخ بوراك"},
+  {phone:"0774-444-2732", name:"نينوى - الموصل - الفرع الثاني", addr:"الموصل - سوق النبي يونس"},
+  {phone:"0774-444-7373", name:"صلاح الدين - سامراء", addr:"القادسية مقابل مول القادسية"},
+  {phone:"0774-444-7373", name:"صلاح الدين - تكريت", addr:"القادسية - شارع القادسية العام - مجاور شارع المعارض بجانب تك جم - أمام بانزين خانة النعمان الأهلية"},
+
+  {phone:"0774-444-0707", name:"كركوك", addr:"كركوك شارع القدس مقابل مأكولات سنبلة"},
+  {phone:"0774-444-1515", name:"ديالى - بعقوبة", addr:"بعقوبة حي المصطفى قرب حسينية المصطفى"},
+  {phone:"0774-444-1717", name:"ديالى - خانقين", addr:"منطقة علم دار الشارع الرئيسي بالقرب من مصور مسايا"},
+  {phone:"0774-444-8282", name:"الأنبار - الرمادي", addr:"الرمادي - فلكة الدولفين - قرب مديرية طرق وجسور الأنبار"},
+  {phone:"0774-444-9292", name:"الأنبار - الفلوجة", addr:"شارع الجيش الشعبي مقابل مطعم ايوب المحمدي"},
+  {phone:"0774-444-6464", name:"كربلاء - حي البلدية", addr:"حي بلدية شارع رعد شوك داخل مجمع وطن الطبي"},
+  {phone:"0774-444-6464", name:"كربلاء - طويريج", addr:"كربلاء طويريج حي شهداء مقابل جامع المرتضى"},
+
+  {phone:"0774-444-2929", name:"بابل - الحلة", addr:"شارع 60 مجاور كنتاكي هاوس"},
+  {phone:"0774-444-2323", name:"النجف", addr:"شارع الاشتراكي - خلف شارع الروان - مقابل كوزمتك لبنان"},
+  {phone:"0774-444-0505", name:"القادسية - الديوانية", addr:"خدمي حي المعلمين مقابل سايدين أم الخيل مجاور باسم الشمري"},
+  {phone:"0774-444-0808", name:"المثنى - السماوة", addr:"حي السياسيين - سايدين الطاقة أمام محطة الطاقة - قرب قهوة بن اكبر"},
+  {phone:"0774-444-7676", name:"واسط - الكوت", addr:"دور المعلمين قرب محمد كرزات"},
+  {phone:"0774-444-6868", name:"ذي قار - الناصرية", addr:"الناصرية صوب الشامية تقاطع الراية قرب مستشفى الرحمن الأهلي"},
+  {phone:"0774-444-6699", name:"ميسان - العمارة", addr:"القطاع الشارع العام - شارع المحكمة مقابل دائرة الزراعة مجاور مصرف التنمية"}
+];
+
+function renderBranches(filter=""){
+  const q=filter.trim().toLowerCase();
+  const list=branchesData.filter(b=>!q || b.name.toLowerCase().includes(q) || b.addr.toLowerCase().includes(q) || b.phone.includes(q));
+  document.getElementById('branchList').innerHTML=list.map(b=>{
+    const rawTel=b.phone.replace(/[^0-9]/g,'');
+    const imgSrc=getBranchImg(b.name);
+    const imgHtml=imgSrc
+      ? `<img class="branch-img" src="${imgSrc}" alt="${b.name}" onclick="lb(this.src)">`
+      : '';
+    return `
+      <article class="branch-card">
+        <div class="branch-phone-col">
+          <a class="branch-phone" href="tel:${rawTel}">${b.phone}</a>
+          <div class="branch-actions">
+            <a class="act-call" href="tel:${rawTel}">📞 اتصال</a>
+            <a class="act-wa" href="${toIntlWa(rawTel)}" target="_blank" rel="noopener">💬 واتساب</a>
+          </div>
+        </div>
+        <div class="branch-info-col">
+          <div class="branch-name">${b.name}</div>
+          <div class="branch-addr">${b.addr}</div>
+        </div>
+        ${imgHtml}
+      </article>`;
+  }).join('');
+}
+renderBranches();
+document.getElementById('branchSearch').addEventListener('input', e=>renderBranches(e.target.value));
+
+/* الروابط الرسمية للتطبيق والإنستغرام وفيسبوك وشروحات يوتيوب */
+const links=[
+  ["تحميل التطبيق — iPhone","App Store","https://apps.apple.com/app/id1602682005",1],
+  ["تحميل التطبيق — Android","Google Play","https://play.google.com/store/apps/details?id=com.alwasetmerchant1",1],
+  ["لوحة التاجر والحسابات","إدارة ومتابعة الطلبات","https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders",1],
+  ["صفحة شركة الوسيط — إنستغرام","Instagram الرسمي","https://www.instagram.com/alwaseet.iq/",2],
+  ["صفحة شركة الوسيط — فيسبوك","Facebook الرسمي","https://www.facebook.com/alwaseet.iq/",2],
+  ["طريقة تسجيل طلب جديد","شرح يوتيوب","https://www.youtube.com/watch?v=3q5nl7JciOI"],
+  ["طريقة متابعة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/2zIT4luZZsU"],
+  ["طريقة معالجة الطلبات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/ZO28uwUmN0U"],
+  ["طريقة إعادة إرسال الطلبات الراجعة","شرح يوتيوب","https://www.youtube.com/watch?v=ox2kxtvaJ4A"],
+  ["طريقة طلب الحسابات إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/9U-Pc0ReYEw"],
+  ["طريقة طلب الرواجع إلكترونياً","شرح يوتيوب","https://www.youtube.com/shorts/n1IxAsjAnV0"]
+];
+document.getElementById('links').innerHTML=links.map(l=>`
+  <a class="tile ${l[3]===1?'main':l[3]===2?'social':''}" href="${l[2]}" target="_blank" rel="noopener">
+    <span>${l[0]}<small>${l[1]}</small></span><span>←</span>
+  </a>`).join('');
+
+/* الكراتين 3D مع توحيد سعر (Mini) و(صغير جداً) و(ماكس) على نفس سعر (عادي) */
+const normalPrice=[["الموصل","3,000"],["بغداد / المحافظات","5,000"]];
+const cartons=[
+  {n:"Mini",d:"17 × 16 × 9 سم",s:[17,16,9],p:normalPrice},
+  {n:"صغير جداً",d:"12 × 23 × 23 سم",s:[12,23,23],p:normalPrice},
+  {n:"عادي",d:"23 × 24 × 30 سم",s:[23,24,30],p:normalPrice},
+  {n:"ماكس",d:"26 × 30 × 26 سم",s:[26,30,26],p:normalPrice},
+  {n:"متوسط",d:"35 × 34 × 60 سم",s:[35,34,60],p:[["الموصل","4,500"],["بغداد / المحافظات","7,500"]]},
+  {n:"كبير",d:"40 × 80 سم",s:[40,40,80],p:[["الموصل","6,000"],["بغداد / المحافظات","10,000"]]},
+  {n:"كبير جداً",d:"50 × 80 سم",s:[50,50,80],p:[["الموصل","9,000"],["بغداد / المحافظات","15,000"]]},
+  {n:"قياسات أخرى",d:"أكبر من القياسات المذكورة",s:[90,55,50],p:[["السعر","يحدد من بغداد"]]}
+];
+function getFittedDims(rawDims){
+  const [a,b,c]=[...rawDims].sort((x,y)=>y-x);
+  const diag=Math.hypot(a,c,b);
+  const scale=138/diag;
+  return [Math.max(24,Math.round(a*scale)), Math.max(18,Math.round(c*scale)), Math.max(20,Math.round(b*scale))];
+}
+function buildBox(c){
+  const [W,H,D]=getFittedDims(c.s);
+  const faces=[
+    ['front',W,H,`translateZ(${D/2}px)`,'#d9b583'],
+    ['back',W,H,`rotateY(180deg) translateZ(${D/2}px)`,'#b48a55'],
+    ['right',D,H,`rotateY(90deg) translateZ(${W/2}px)`,'#bf9460'],
+    ['left',D,H,`rotateY(-90deg) translateZ(${W/2}px)`,'#bf9460'],
+    ['top',W,D,`rotateX(90deg) translateZ(${H/2}px)`,'#e6c795'],
+    ['bottom',W,D,`rotateX(-90deg) translateZ(${H/2}px)`,'#9c7545']
+  ];
+  return faces.map(f=>{
+    let inner='';
+    if(f[0]=='front') inner=`<img src="logo.jpg?v=1" alt=""><span class="tape" style="left:50%;top:0;width:14%;height:26%;margin-left:-7%"></span>`;
+    if(f[0]=='top') inner=`<span class="tape" style="left:0;right:0;top:50%;height:16%;margin-top:-8%"></span>`;
+    return `<div class="face" style="width:${f[1]}px;height:${f[2]}px;margin:${-f[2]/2}px 0 0 ${-f[1]/2}px;transform:${f[3]};background:${f[4]}">${inner}</div>`;
+  }).join('');
+}
+document.getElementById('cg').innerHTML=cartons.map(c=>`
+<article class="cc">
+  <h3>${c.n}</h3><div class="d">${c.d}</div>
+  <div class="stage"><div class="scene">${buildBox(c)}</div><span class="hint">اسحب للتدوير</span></div>
+  <div class="views">
+    <button type="button" data-x="-18" data-y="-30">أمامي</button>
+    <button type="button" data-x="-18" data-y="60">جانبي</button>
+    <button type="button" data-x="-18" data-y="150">خلفي</button>
+    <button type="button" data-x="-70" data-y="-20">علوي</button>
+  </div>
+  <div class="pr">${
+    c.p.length
+      ? c.p.map(r=>`<div><span>${r[0]}</span><b>${r[1]}${/^[\d,]+$/.test(r[1])?' دينار':''}</b></div>`).join('')
+      : `<div><span>السعر</span><small>حسب التعاقد / المكتب</small></div>`
+  }</div>
+</article>`).join('');
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('.cc').forEach(card=>{
+  const st=card.querySelector('.stage'), sc=card.querySelector('.scene');
+  let rx=-18, ry=-30, drag=false, lx=0, ly=0, auto=true;
+  const ap=()=>sc.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;
+  ap();
+  st.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.8;rx=Math.max(-90,Math.min(90,rx-(e.clientY-ly)*.8));lx=e.clientX;ly=e.clientY;ap()});
+  ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>drag=false));
+  card.querySelectorAll('.views button').forEach(b=>b.onclick=()=>{auto=false;rx=+b.dataset.x;ry=+b.dataset.y;ap()});
+  (function tick(){if(auto && !reduce){ry+=.25;ap()}requestAnimationFrame(tick)})();
+});
+
+/* نماذج رسومية SVG لكل مادة محظورة أو مقيدة */
+const art = {
+  drone: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="15" y="16" width="10" height="8" rx="2" fill="#1a4089"/><line x1="15" y1="16" x2="8" y2="10" stroke="#334155" stroke-width="2"/><line x1="25" y1="16" x2="32" y2="10" stroke="#334155" stroke-width="2"/><line x1="15" y1="24" x2="8" y2="30" stroke="#334155" stroke-width="2"/><line x1="25" y1="24" x2="32" y2="30" stroke="#334155" stroke-width="2"/><ellipse cx="8" cy="10" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="32" cy="10" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="8" cy="30" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><ellipse cx="32" cy="30" rx="5" ry="2" stroke="#b91c1c" stroke-width="1.6"/><circle cx="20" cy="21" r="2" fill="#f5a524"/></svg>`,
+  medical: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="7" y="9" width="14" height="22" rx="3" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/><path d="M14 15V25M9 20H19" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/><rect x="25" y="14" width="9" height="15" rx="4.5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/><line x1="25" y1="21.5" x2="34" y2="21.5" stroke="#b91c1c" stroke-width="1.6"/></svg>`,
+  camera: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="7" y="12" width="26" height="17" rx="4" fill="#1e293b"/><circle cx="20" cy="20.5" r="5.5" fill="#0f172a" stroke="#f5a524" stroke-width="2"/><circle cx="20" cy="20.5" r="2" fill="#ef4444"/><rect x="26" y="9" width="5" height="3" rx="1" fill="#64748b"/></svg>`,
+  earpiece: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="20" rx="8" ry="11" fill="#fef3c7" stroke="#b45309" stroke-width="2"/><circle cx="20" cy="20" r="3.5" fill="#b91c1c"/><path d="M13 13L27 27" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/></svg>`,
+  adult: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.2"/><text x="20" y="24" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="800" font-family="Cairo">+18</text></svg>`,
+  weapon: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M7 15H31L33 19H25L23 27H17L19 19H7V15Z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/><circle cx="28" cy="17" r="1.5" fill="#f5a524"/></svg>`,
+  knife: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M9 29L25 10L31 15L15 29H9Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.6"/><path d="M9 29L6 32L9 34L12 31" fill="#b91c1c"/></svg>`,
+  phone: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="12" y="6" width="16" height="28" rx="3" fill="#1e293b" stroke="#d97706" stroke-width="2"/><rect x="14.5" y="9.5" width="11" height="19" rx="1" fill="#38bdf8"/><circle cx="20" cy="31.2" r="1.3" fill="#fff"/></svg>`,
+  laptop: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="9" y="9" width="22" height="15" rx="2" fill="#1e293b" stroke="#d97706" stroke-width="1.8"/><rect x="11" y="11" width="18" height="11" fill="#60a5fa"/><path d="M5 26H35L33 29H7L5 26Z" fill="#475569"/></svg>`,
+  tablet: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="8" y="9" width="24" height="22" rx="3" fill="#1e293b" stroke="#d97706" stroke-width="2"/><rect x="10.5" y="11" width="18" height="18" fill="#93c5fd"/><circle cx="30" cy="20" r="1.2" fill="#fff"/></svg>`,
+  cash: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="6" y="12" width="28" height="16" rx="2.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/><circle cx="20" cy="20" r="4" stroke="#15803d" stroke-width="1.8"/><line x1="8" y1="10" x2="32" y2="30" stroke="#b91c1c" stroke-width="2"/></svg>`,
+  fireworks: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M11 29L24 16" stroke="#b91c1c" stroke-width="2.5" stroke-linecap="round"/><path d="M24 16L21 11M24 16L29 13M24 16L29 19" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>`,
+  magic: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="10" stroke="#7c3aed" stroke-width="1.8"/><path d="M20 12L22.5 18L29 18L23.8 22L25.8 28L20 24.3L14.2 28L16.2 22L11 18L17.5 18L20 12Z" fill="#f5a524"/></svg>`,
+  sim: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M11 7H24L29 12V33H11V7Z" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/><rect x="15" y="18" width="10" height="9" rx="1.5" stroke="#b45309" stroke-width="1.5"/></svg>`,
+  antiquity: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M15 9H25L23 14C27 16 28 21 26 26L24 31H16L14 26C12 21 13 16 17 14L15 9Z" fill="#fde68a" stroke="#92400e" stroke-width="1.7"/></svg>`,
+  threat: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><path d="M20 8L33 30H7L20 8Z" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><line x1="20" y1="15" x2="20" y2="23" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="26.5" r="1.4" fill="#b91c1c"/></svg>`,
+  drugs: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/><line x1="12" y1="12" x2="28" y2="28" stroke="#b91c1c" stroke-width="2.4"/></svg>`,
+  vape: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="16" y="16" width="8" height="17" rx="2" fill="#475569"/><path d="M18 13C18 10 21 10 21 7" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/></svg>`,
+  expired: `<svg width="38" height="38" viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="22" rx="3" fill="#fff" stroke="#b91c1c" stroke-width="1.8"/><line x1="8" y1="16" x2="32" y2="16" stroke="#b91c1c" stroke-width="2"/><text x="20" y="27" text-anchor="middle" fill="#b91c1c" font-size="9.5" font-weight="800" font-family="Cairo">منتهي</text></svg>`
+};
+
+const detailedItems=[
+  {n:"1",icon:art.drone,title:"الدرون (الطائرات المسيّرة)",short:"محظور نقلها بكافة أنواعها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول جميع أنواع الطائرات المسيّرة (الدرون) وملحقاتها وقطعها المرتبطة بها التزاماً بضوابط النقل والقوانين المعتمدة."},
+  {n:"2",icon:art.medical,title:"الأجهزة الطبية والمواد الطبية",short:"محظورة لعدم توفر بيئة خزن أو تراخيص",tag:"محظور لعدم توفر بيئة خزن أو تراخيص",r:0,detail:"تشمل الأجهزة الطبية بأنواعها والمواد والمستلزمات الطبية والأدوية والحبوب والكبسولات؛ لعدم توفر بيئة خزن طبية متخصصة أو التراخيص الرسمية المطلوبة لنقلها."},
+  {n:"3",icon:art.camera,title:"الكاميرات السرية وأجهزة التصوير السري",short:"محظورة بكافة أشكالها",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن الكاميرات المخفية، كاميرات المراقبة السرية، وأجهزة التصوير المموهة بأي شكل من الأشكال."},
+  {n:"4",icon:art.earpiece,title:"سماعات الغش وأجهزة الغش في الامتحانات",short:"محظورة قطعاً",tag:"محظورة قطعاً",r:0,detail:"تشمل السماعات اللاسلكية الدقيقة، الميكروفونات الخفية، وأي أجهزة أو أدوات مخصصة للغش في الامتحانات، ويُمنع تداولها نهائياً."},
+  {n:"5",icon:art.adult,title:"الشغلات +18 والألعاب والمنتجات الجنسية",short:"محظورة ومخالفة للآداب العامة",tag:"محظور ومخالف للآداب العامة",r:0,detail:"يُمنع منعاً باتاً نقل أو شحن أي منتجات أو ألعاب أو مواد مصنفة (+18) أو مخالفة للآداب العامة."},
+  {n:"6",icon:art.weapon,title:"أجهزة على شكل أسلحة والأسلحة والذخائر",short:"محظورة وتشمل أجهزة كشف المعادن",tag:"محظور قطعاً",r:0,detail:"تشمل الأسلحة والذخائر ومستلزماتها، والأجهزة أو الألعاب المصممة على شكل أسلحة، وكذلك أجهزة كشف المعادن."},
+  {n:"7",icon:art.knife,title:"سكاكين وأشياء حادة",short:"محظورة حفاظاً على سلامة المندوبين",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن السكاكين والأدوات أو المواد الحادة التي قد تسبب إصابات أو خطراً أثناء الفرز أو النقل أو التسليم."},
+  {n:"8",icon:art.phone,title:"موبايلات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الهواتف الذكية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
+  {n:"9",icon:art.laptop,title:"لابتوبات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع اللابتوبات كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
+  {n:"10",icon:art.tablet,title:"آيبادات",short:"طلبات شخصية فقط وبمسؤولية المرسل",tag:"مقيد — طلبات شخصية فقط",r:1,detail:"تُمنع الآيبادات والأجهزة اللوحية كطلبات تجارية (بيع وشراء). تُشحن فقط عبر الطلبات الشخصية وبمسؤولية المرسل الكاملة من حيث التغليف والسلامة مع إبلاغ الإدارة مسبقاً."},
+  {n:"11",icon:art.cash,title:"النقود والعملات المزورة",short:"محظور نقلها أو استلامها",tag:"محظور قطعاً",r:0,detail:"يُمنع منعاً باتاً نقل أو تداول النقود والعملات المزورة أو المشتبه بتزويرها."},
+  {n:"12",icon:art.fireworks,title:"الألعاب والمواد النارية",short:"محظورة لخطورتها",tag:"محظور لخطورتها",r:0,detail:"تشمل الألعاب النارية والمفرقعات والمواد القابلة للاشتعال أو الانفجار نظراً لخطورتها العالية على الشحنات والمركبات."},
+  {n:"13",icon:art.magic,title:"أدوات السحر والشعوذة",short:"محظورة قطعاً",tag:"محظور قطعاً",r:0,detail:"يُمنع شحن أو تداول أي مواد أو أدوات أو طقوس تتعلق بالسحر والشعوذة."},
+  {n:"14",icon:art.sim,title:"شرائح الاتصال (SIM CARDS)",short:"محظورة ضمن الشحن",tag:"محظور ضمن الشحن",r:0,detail:"يُمنع شحن شرائح الاتصال (SIM Cards) ضمن الطرود المعتادة وفق ضوابط النقل."},
+  {n:"15",icon:art.antiquity,title:"الآثار والمقتنيات الأثرية",short:"محظورة بموجب القوانين",tag:"محظور قانونياً",r:0,detail:"يُمنع نقل أو شحن القطع الأثرية والمقتنيات التراثية المحمية بالقانون."},
+  {n:"16",icon:art.threat,title:"مواد التهديد أو الابتزاز",short:"محظورة ويعرّض صاحبها للمساءلة",tag:"محظور ويعرّض للمساءلة",r:0,detail:"يُمنع إرسال أو نقل أي مواد أو رسائل أو وسائط تتضمن تهديداً أو ابتزازاً، ويعرّض ذلك صاحبها للمساءلة القانونية المباشرة."},
+  {n:"17",icon:art.drugs,title:"المواد المخدرة والممنوعة",short:"محظورة وتسلم للجهات المختصة",tag:"محظور وتسلم للجهات المختصة",r:0,detail:"يُمنع منعاً باتاً نقل أي مواد مخدرة أو مؤثرات عقلية أو ممنوعات، وفي حال ضبطها يتم تسليمها فوراً للجهات المختصة."},
+  {n:"18",icon:art.vape,title:"الفيب والسجائر الإلكترونية والمعسّل",short:"محظورة ضمن ضوابط النقل",tag:"محظور ضمن ضوابط النقل",r:0,detail:"تشمل أجهزة الفيب والسجائر الإلكترونية والسوائل الخاصة بها، والمعسّل ومنتجات التبغ ضمن قائمة المواد المحظور نقلها."},
+  {n:"19",icon:art.expired,title:"المواد منتهية الصلاحية",short:"محظورة حفاظاً على السلامة",tag:"محظور حفاظاً على السلامة",r:0,detail:"يُمنع شحن أي منتجات غذائية أو تجميلية أو استهلاكية منتهية الصلاحية حفاظاً على السلامة المستلم."}
+];
+
+document.getElementById('bg').innerHTML=detailedItems.map((it,idx)=>`
+  <div class="ban ${it.r?'r':''}" onclick="openBanModal(${idx})" role="button" tabindex="0">
+    <div class="ban-top">
+      <div class="ban-visual">${it.icon}<span class="ban-badge">${it.n}</span></div>
+      <div class="ban-title-wrap">
+        <b>${it.title}</b>
+        <span class="ban-status">${it.tag}</span>
+      </div>
+    </div>
+    <p class="ban-desc">${it.short} — ${it.detail}</p>
+    <span class="ban-more">عرض التفاصيل كاملة ←</span>
+  </div>`).join('');
+
+function openBanModal(idx){
+  const it=detailedItems[idx];
+  if(!it) return;
+  document.getElementById('mVisual').innerHTML=`${it.icon}<span class="ban-badge">${it.n}</span>`;
+  document.getElementById('mTitle').textContent=it.title;
+  const tag=document.getElementById('mTag');
+  tag.textContent=it.tag;
+  tag.className='ban-status'+(it.r?' r':'');
+  document.getElementById('mDetail').textContent=it.detail;
+  document.getElementById('banModal').classList.add('on');
+}
+
+async function copyText(val, btn){
+  try{
+    await navigator.clipboard.writeText(val);
+    if(btn){ const old=btn.textContent; btn.textContent='✅ تم'; setTimeout(()=>btn.textContent=old, 1400); }
+  }catch(_){ if(btn) btn.textContent=val; }
+}
+
+document.getElementById('cp').onclick=async e=>{
+  try{await navigator.clipboard.writeText(PHONE);e.target.textContent='✅ تم النسخ'}
+  catch(_){e.target.textContent=PHONE}
+};
+function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('on')}
+</script>
+</body>
+</html>
