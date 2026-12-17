@@ -538,6 +538,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .portal-card svg.main-logo{width:84px;height:100px}
 #portalGate{overflow-y:auto;align-items:flex-start}
 .portal-card{margin:auto}
+.act-map{text-decoration:none;font:700 12px Cairo,sans-serif;padding:4px 10px;border-radius:999px;background:#f5a524;color:#10224a}
 </style>
 </head>
 <body class="gate-active">
@@ -976,8 +977,8 @@ const branchesData=[
   {phone:"0774-444-3434", name:"أربيل", addr:"خلف سايدين المنارة - خدمي شارع 120 رقم البناية A - مقابل نوروز ستي"},
   {phone:"0774-444-5757", name:"السليمانية", addr:"نهاية منطقة الصناعية فلكة اوبارة بجانب كرزات شاهانه"},
   {phone:"0750-444-4353", name:"دهوك", addr:"مالطا شارع الجوازات قرب جامع حسين مارونسي"},
-  {phone:"0774-444-7878", name:"نينوى - الموصل - الحدباء", addr:"الحدباء بداية سايدين مرطبات البحرين قرب جامع الباري ومقابل مطابخ بوراك"},
-  {phone:"0774-444-2732", name:"نينوى - الموصل - الفرع الثاني", addr:"الموصل - سوق النبي يونس"},
+  {phone:"0774-444-7878", name:"نينوى - الموصل - الحدباء", map:"https://www.google.com/maps/search/?api=1&query=94QX%2BHJ9%20%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84", addr:"الحدباء بداية سايدين مرطبات البحرين قرب جامع الباري ومقابل مطابخ بوراك"},
+  {phone:"0774-444-2732", name:"نينوى - الموصل - الفرع الثاني", map:"https://www.google.com/maps/search/?api=1&query=9535%2B9WG%20%D8%A7%D9%84%D9%85%D9%88%D8%B5%D9%84", addr:"الموصل - سوق النبي يونس"},
   {phone:"0774-444-7373", name:"صلاح الدين - سامراء", addr:"القادسية مقابل مول القادسية"},
   {phone:"0774-444-7373", name:"صلاح الدين - تكريت", addr:"القادسية - شارع القادسية العام - مجاور شارع المعارض بجانب تك جم - أمام بانزين خانة النعمان الأهلية"},
 
@@ -1014,6 +1015,7 @@ function renderBranches(filter=""){
           <div class="branch-actions">
             <a class="act-call" href="tel:${rawTel}">📞 اتصال</a>
             <a class="act-wa" href="${toIntlWa(rawTel)}" target="_blank" rel="noopener">💬 واتساب</a>
+            <a class="act-map" href="${b.map || 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('شركة الوسيط للتوصيل '+b.name+' '+b.addr)}" target="_blank" rel="noopener">📍 الموقع</a>
           </div>
         </div>
         <div class="branch-info-col">
