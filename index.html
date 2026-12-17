@@ -562,6 +562,52 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .status-dot.green{background:#22c55e;border-color:#16a34a}
 .status-dot.white{background:#fff}
 
+
+/* فاحص المواد — إضافة متوافقة مع الهوية الحالية */
+.product-checker{
+  background:linear-gradient(135deg,#fff 0%,#eef3fc 100%);
+  border:1px solid var(--line);border-radius:18px;padding:18px;margin:18px 0;
+  box-shadow:0 8px 22px rgba(15,42,99,.06)
+}
+.product-checker-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.product-checker-head .checker-icon{
+  width:44px;height:44px;display:grid;place-items:center;border-radius:13px;
+  background:var(--blue);color:#fff;font-size:22px;flex:none
+}
+.product-checker h3{color:var(--blue-d);font-size:18px;margin:0}
+.product-checker .checker-help{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.checker-row{display:flex;gap:8px}
+.checker-input{
+  min-width:0;flex:1;padding:12px 14px;border:1.5px solid var(--line);
+  border-radius:12px;background:#fff;font:500 15px 'Tajawal',sans-serif;color:var(--ink)
+}
+.checker-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,64,137,.1)}
+.checker-btn{
+  border:0;border-radius:12px;padding:10px 18px;background:var(--blue);color:#fff;
+  font:700 14px 'Cairo',sans-serif;cursor:pointer;white-space:nowrap
+}
+.checker-btn:hover{background:var(--blue-d)}
+.checker-btn:disabled{opacity:.65;cursor:wait}
+.checker-result{display:none;margin-top:13px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:#fff}
+.checker-result.show{display:block}
+.checker-result .result-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;margin-bottom:4px}
+.checker-result p{font-size:13.5px;margin:3px 0;color:var(--muted)}
+.checker-result.blocked{background:var(--danger-bg);border-color:var(--danger-line)}
+.checker-result.review{background:var(--warn-bg);border-color:var(--warn-line)}
+.checker-result.allowed{background:#effaf2;border-color:#b9e4c4}
+.checker-result.unknown{background:#f5f7fb;border-color:var(--line)}
+.checker-status{font-size:12px;border-radius:20px;padding:3px 9px;background:#fff;border:1px solid currentColor}
+.checker-result.blocked .checker-status{color:var(--danger)}
+.checker-result.review .checker-status{color:#a16207}
+.checker-result.allowed .checker-status{color:#15803d}
+.checker-result.unknown .checker-status{color:var(--muted)}
+.checker-note{font-weight:600!important;color:var(--ink)!important}
+@media(max-width:520px){
+  .product-checker{padding:14px}
+  .checker-row{flex-direction:column}
+  .checker-btn{width:100%;padding:12px}
+}
+
 </style>
 </head>
 <body class="gate-active">
@@ -787,6 +833,23 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <section id="banned">
     <h2>المواد المحظورة والمقيدة</h2>
     <p class="sub">بوستر الممنوعات الرسمي ونماذج توضيحية لكل خانة — اضغط على أي صورة أو بطاقة لعرضها بوضوح</p>
+
+
+    <div class="product-checker" id="productChecker">
+      <div class="product-checker-head">
+        <div class="checker-icon" aria-hidden="true">🔎</div>
+        <div>
+          <h3>فاحص المواد قبل الشحن</h3>
+          <p class="checker-help">اكتب اسم المادة لمعرفة تصنيفها حسب قاعدة بيانات الوسيط.</p>
+        </div>
+      </div>
+      <div class="checker-row">
+        <input id="productQuery" class="checker-input" type="search" autocomplete="off"
+          placeholder="مثلاً: ملابس، عطر، زجاج، بطارية..." aria-label="اسم المادة المراد فحصها">
+        <button id="productCheckBtn" class="checker-btn" type="button">فحص المادة</button>
+      </div>
+      <div id="productCheckResult" class="checker-result" role="status" aria-live="polite"></div>
+    </div>
 
     <div class="poster-banner">
       <img src="banned_poster.jpg?v=1" alt="المواد المحظور نقلها عبر الوسيط" onclick="lb(this.src)">
@@ -1230,6 +1293,106 @@ function openBanModal(idx){
   document.getElementById('mDetail').textContent=it.detail;
   document.getElementById('banModal').classList.add('on');
 }
+
+
+// فاحص المواد: يعتمد على products_db.json، وأي مادة غير معروفة تُحال للمكتب.
+(()=>{
+  const input=document.getElementById('productQuery');
+  const button=document.getElementById('productCheckBtn');
+  const result=document.getElementById('productCheckResult');
+  if(!input||!button||!result) return;
+
+  let rulesPromise=null;
+  const normalizeProductText=value=>String(value||'')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+    .replace(/[أإآٱ]/g,'ا')
+    .replace(/ى/g,'ي')
+    .replace(/ة/g,'ه')
+    .replace(/[ؤئ]/g,'ء')
+    .replace(/[^\p{L}\p{N}\s]/gu,' ')
+    .replace(/\s+/g,' ').trim();
+
+  const loadProductRules=()=>{
+    if(!rulesPromise){
+      rulesPromise=fetch('./products_db.json',{cache:'no-cache'})
+        .then(response=>{
+          if(!response.ok) throw new Error('تعذر تحميل قاعدة البيانات');
+          return response.json();
+        })
+        .then(data=>Array.isArray(data.rules)?data.rules:[]);
+    }
+    return rulesPromise;
+  };
+
+  const showResult=(status,title,note,categories=[])=>{
+    const labels={blocked:'ممنوعة',review:'اسأل المكتب',allowed:'مسموحة',unknown:'اسأل المكتب'};
+    result.className='checker-result show '+status;
+    result.replaceChildren();
+    const heading=document.createElement('div');
+    heading.className='result-title';
+    heading.append(document.createTextNode(title+' '));
+    const badge=document.createElement('span');
+    badge.className='checker-status';
+    badge.textContent=labels[status]||labels.unknown;
+    heading.appendChild(badge);
+    result.appendChild(heading);
+    if(categories.length){
+      const categoryLine=document.createElement('p');
+      categoryLine.textContent='التصنيف: '+categories.join('، ');
+      result.appendChild(categoryLine);
+    }
+    const noteLine=document.createElement('p');
+    noteLine.className='checker-note';
+    noteLine.textContent=note;
+    result.appendChild(noteLine);
+  };
+
+  const checkProduct=async()=>{
+    const query=normalizeProductText(input.value);
+    if(!query){
+      input.focus();
+      result.className='checker-result show unknown';
+      result.textContent='يرجى كتابة اسم المادة أولاً.';
+      return;
+    }
+    button.disabled=true;
+    button.textContent='جارٍ الفحص...';
+    try{
+      const rules=await loadProductRules();
+      const matches=[];
+      rules.forEach(rule=>{
+        const keywords=(rule.keywords||[]).map(normalizeProductText).filter(Boolean);
+        const found=keywords.find(keyword=>query.includes(keyword));
+        if(found) matches.push({...rule,matchedKeyword:found});
+      });
+      if(!matches.length){
+        showResult('unknown','لم نجد تصنيفاً مؤكداً لهذه المادة.',
+          'يرجى سؤال المكتب قبل استلام أو شحن المادة. لا تعتمد على التخمين.');
+        return;
+      }
+      const priority={blocked:0,review:1,allowed:2};
+      matches.sort((a,b)=>(priority[a.status]??3)-(priority[b.status]??3));
+      const selected=matches[0];
+      const sameStatus=matches.filter(item=>item.status===selected.status);
+      const categories=[...new Set(sameStatus.map(item=>item.category).filter(Boolean))];
+      const notes=[...new Set(sameStatus.map(item=>item.note).filter(Boolean))];
+      const status=['blocked','review','allowed'].includes(selected.status)?selected.status:'unknown';
+      const note=notes.join(' — ') || 'يرجى مراجعة المكتب للتأكد من شروط الشحن.';
+      showResult(status,'نتيجة الفحص: '+input.value.trim(),note,categories);
+    }catch(error){
+      showResult('unknown','تعذر إجراء الفحص.',
+        'لم نتمكن من تحميل قاعدة بيانات المواد. يرجى سؤال المكتب مباشرة.');
+    }finally{
+      button.disabled=false;
+      button.textContent='فحص المادة';
+    }
+  };
+  button.addEventListener('click',checkProduct);
+  input.addEventListener('keydown',event=>{
+    if(event.key==='Enter'){event.preventDefault();checkProduct();}
+  });
+})();
 
 async function copyText(val, btn){
   try{
