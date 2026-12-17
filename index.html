@@ -500,21 +500,25 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   width:100%;border:0;border-radius:12px;padding:10px 16px;
   background:var(--blue);color:#fff;font:700 14px Cairo;cursor:pointer;
 }
+.formation-stage{width:min(88vw,360px);height:auto}
+.net{width:100%;overflow:visible}
+.net g{opacity:0;animation:nShow .3s var(--d) forwards}
+.net path{stroke:#f5a524;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;animation:nDraw .6s var(--d) ease forwards}
+.net circle{fill:#ffd078}.net text{fill:#fff;font:700 13px Cairo,sans-serif;text-anchor:middle}
+.net image{opacity:0;transform-origin:180px 180px;animation:nPop .6s 1.5s cubic-bezier(.3,1.5,.5,1) forwards}
+.formation-brand{animation-delay:2s}
+@keyframes nDraw{to{stroke-dashoffset:0}}@keyframes nShow{to{opacity:1}}
+@keyframes nPop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.quick{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;display:grid;gap:8px}
+.quick :is(input,select,button){font:500 16px Tajawal,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);width:100%}
+.quick button{background:var(--wa);color:#fff;font-weight:700;border:0;cursor:pointer}
 </style>
 </head>
 <body class="gate-active">
 
 <!-- شاشة افتتاحية متقنة مدتها 10 ثوانٍ بدون مربع ظاهر ثم يفتح الموقع وتظهر صورة الشعار -->
 <div id="logoFormation" aria-label="شاشة افتتاحية لشركة الوسيط للتوصيل السريع">
-  <div class="formation-stage">
-    <svg class="intro-vector" viewBox="0 0 190 190" aria-hidden="true">
-      <circle class="intro-stroke s-ring" cx="95" cy="95" r="76"/>
-      <path class="intro-stroke s-arc1" d="M29 95 A66 66 0 0 1 161 95"/>
-      <path class="intro-stroke s-arc2" d="M40 128 A68 68 0 0 0 150 128"/>
-      <path class="intro-stroke s-base" d="M62 152 Q95 168 128 152"/>
-    </svg>
-    <img class="intro-real-logo" src="logo.jpg?v=1" alt="شعار شركة الوسيط">
-  </div>
+  <div class="formation-stage"><svg class="net" viewBox="0 0 360 340" aria-hidden="true"><g style="--d:0.10s"><path d="M180 40L180 180" pathLength="1"/><circle cx="180" cy="40" r="5"/><text x="180" y="28">الموصل</text></g><g style="--d:0.25s"><path d="M280 80L180 180" pathLength="1"/><circle cx="280" cy="80" r="5"/><text x="280" y="68">أربيل</text></g><g style="--d:0.40s"><path d="M320 180L180 180" pathLength="1"/><circle cx="320" cy="180" r="5"/><text x="320" y="168">كركوك</text></g><g style="--d:0.55s"><path d="M280 280L180 180" pathLength="1"/><circle cx="280" cy="280" r="5"/><text x="280" y="268">ديالى</text></g><g style="--d:0.70s"><path d="M180 320L180 180" pathLength="1"/><circle cx="180" cy="320" r="5"/><text x="180" y="308">الأنبار</text></g><g style="--d:0.85s"><path d="M80 280L180 180" pathLength="1"/><circle cx="80" cy="280" r="5"/><text x="80" y="268">كربلاء</text></g><g style="--d:1.00s"><path d="M40 180L180 180" pathLength="1"/><circle cx="40" cy="180" r="5"/><text x="40" y="168">النجف</text></g><g style="--d:1.15s"><path d="M80 80L180 180" pathLength="1"/><circle cx="80" cy="80" r="5"/><text x="80" y="68">البصرة</text></g><image href="logo.jpg?v=1" x="112" y="112" width="136" height="136"/></svg></div>
 
   <div class="formation-brand">
     <div class="company-name">شركة الوسيط للتوصيل السريع</div>
@@ -599,6 +603,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <h2>أرقام تبليغات المحافظات والكول سنتر</h2>
     <p class="sub">تواصل مباشر عبر الاتصال أو الواتساب مع الكول سنتر، استفسارات بغداد، قسم VIP، وتبليغات المحافظات</p>
 
+    <div class="quick">
+      <b>📝 تبليغ جاهز على الواتساب</b>
+      <input id="qOrder" inputmode="numeric" placeholder="رقم الوصل">
+      <select id="qGov" aria-label="المحافظة"></select>
+      <select id="qType" aria-label="نوع التبليغ"><option>تأخير في التوصيل</option><option>الزبون لا يرد</option><option>تغيير العنوان أو الرقم</option><option>تغيير المبلغ</option><option>إعادة إرسال طلب راجع</option></select>
+      <button type="button" id="qSend">إرسال التبليغ</button>
+    </div>
+
     <div class="hotlines-top">
       <div class="hot-card">
         <div>
@@ -672,7 +684,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <p class="sub">كراتين شركة الوسيط المعتمدة ومجسمات 3D بنسب متوازنة داخل الإطار — اسحب لتدوير المجسم.</p>
 
     <div class="box-showcase">
-      <img src="box_waseet.jpg?v=1" alt="كرتون شركة الوسيط" onclick="lb(this.src)">
+      <img onerror="this.remove()" src="box_waseet.jpg?v=1" alt="كرتون شركة الوسيط" onclick="lb(this.src)">
       <div>
         <h3>كرتون شركة الوسيط المعتمد</h3>
         <p>صناديق كرتونية متينة مغلقة بإحكام بشريط لاصق لحماية الشحنات أثناء النقل والتحميل. انقر على الصورة لتكبيرها أو استعرض المقاسات والمجسمات ثلاثية الأبعاد بالأسفل.</p>
@@ -780,10 +792,11 @@ function finishFormation(){
 
 if(logoFormation){
   if(skipFormation) skipFormation.onclick=finishFormation;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let seen=false; try{seen=!!localStorage.getItem('introSeen'); localStorage.setItem('introSeen','1');}catch(e){}
+  if(seen || matchMedia('(prefers-reduced-motion:reduce)').matches){
     finishFormation();
   }else{
-    const DURATION=10000;
+    const DURATION=3500;
     const t0=performance.now();
     formationTimer=setTimeout(finishFormation, DURATION);
     function updateBar(now){
@@ -1153,6 +1166,19 @@ document.getElementById('cp').onclick=async e=>{
   catch(_){e.target.textContent=PHONE}
 };
 function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb').classList.add('on')}
+</script>
+<script>
+(()=>{
+  const gov=document.getElementById('qGov'), order=document.getElementById('qOrder');
+  gov.innerHTML=reportsData.map((r,i)=>`<option value="${i}">${r.gov}</option>`).join('');
+  document.getElementById('qSend').onclick=()=>{
+    const n=order.value.trim();
+    if(!n){ order.placeholder='اكتب رقم الوصل أولاً'; order.focus(); return; }
+    const r=reportsData[gov.value];
+    const msg=`السلام عليكم\nرقم الوصل: ${n}\nالتبليغ: ${document.getElementById('qType').value}`;
+    window.open(`${toIntlWa(r.phones[0])}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+  };
+})();
 </script>
 </body>
 </html>
