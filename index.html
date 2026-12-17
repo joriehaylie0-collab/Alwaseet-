@@ -610,7 +610,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 }
 
 
-/* حاسبة الكرتون وأجرة النقل — إضافة داخل التصميم الحالي */
+
+/* حاسبة حجم الطرد وأجرة النقل — مضافة مع الحفاظ على هوية البوابة */
 .carton-calc{margin:22px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(16,34,74,.06)}
 .carton-calc h3{color:var(--blue-d);margin-bottom:5px}
 .carton-calc .calc-sub{color:var(--muted);font-size:.95rem;margin-bottom:16px}
@@ -620,6 +621,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .calc-fields input:focus,.calc-destination select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,64,137,.1)}
 .calc-destination{margin-top:13px}
 .calc-action{width:100%;margin-top:15px;padding:13px 18px;border:0;border-radius:13px;background:var(--blue-d);color:#fff;font:700 1rem 'Cairo',sans-serif;cursor:pointer}
+.calc-action:hover{filter:brightness(1.12)}
 .calc-result{display:none;margin-top:15px;padding:16px;border:1px solid var(--line);border-radius:15px;background:#f5f8ff}
 .calc-result.show{display:block}
 .calc-result .calc-price{font:800 1.7rem 'Cairo',sans-serif;color:var(--blue-d);margin:4px 0}
@@ -832,23 +834,24 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <div class="cartons" id="cg"></div>
 
     <div class="carton-calc" id="cartonCalculator">
-      <h3>حاسبة حجم الطلب وتكلفة النقل</h3>
-      <p class="calc-sub">أدخل أبعاد البضاعة بالسنتيمتر، وسنقترح حجم الكرتون وأجرة النقل وفق الأسعار المنشورة.</p>
+      <h3>حاسبة حجم الطلب وأجرة النقل</h3>
+      <p class="calc-sub">أدخل الطول والعرض والارتفاع بالسنتيمتر. تُحسب الأجرة حسب الحجم الكلي للطرد، مهما كان شكله.</p>
       <div class="calc-fields">
-        <div><label for="calcLength">الطول (سم)</label><input id="calcLength" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="مثلاً 40"></div>
-        <div><label for="calcWidth">العرض (سم)</label><input id="calcWidth" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="مثلاً 30"></div>
-        <div><label for="calcHeight">الارتفاع (سم)</label><input id="calcHeight" type="number" min="1" max="500" step="0.1" inputmode="decimal" placeholder="مثلاً 25"></div>
+        <div><label for="calcLength">الطول (سم)</label><input id="calcLength" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="مثلاً 40"></div>
+        <div><label for="calcWidth">العرض (سم)</label><input id="calcWidth" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="مثلاً 30"></div>
+        <div><label for="calcHeight">الارتفاع (سم)</label><input id="calcHeight" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="مثلاً 25"></div>
       </div>
       <div class="calc-destination">
-        <label for="calcDestination">محافظة التوصيل</label>
+        <label for="calcDestination">منطقة التسليم</label>
         <select id="calcDestination">
           <option value="mosul">الموصل</option>
-          <option value="other">بغداد / المحافظات</option>
+          <option value="other">بغداد والمحافظات</option>
         </select>
       </div>
-      <button type="button" class="calc-action" id="calculateCarton">احسب الحجم وأجرة النقل</button>
+      <button type="button" class="calc-action" id="calculateCarton">احسب أجرة النقل</button>
       <div class="calc-result" id="cartonCalcResult" aria-live="polite"></div>
     </div>
+
   </section>
 
   <section id="packaging">
@@ -1249,39 +1252,39 @@ document.getElementById('cg').innerHTML=cartons.map(c=>`
   }</div>
 </article>`).join('');
 
-/* الحاسبة تعتمد الأسعار المنشورة، واقتراح الحجم مؤقت لحين قياس أبعاد الكراتين الثلاثية بدقة */
+
+
+/* حاسبة أجور النقل: التصنيف حسب الحجم الحجمي للطرد، وليس شكل الكرتون */
 (()=>{
   const button=document.getElementById('calculateCarton');
   if(!button)return;
+  const result=document.getElementById('cartonCalcResult');
+  const money=n=>n.toLocaleString('en-US')+' دينار عراقي';
   button.addEventListener('click',()=>{
-    const vals=['calcLength','calcWidth','calcHeight'].map(id=>Number(document.getElementById(id).value));
-    const result=document.getElementById('cartonCalcResult');
-    if(vals.some(v=>!Number.isFinite(v)||v<=0||v>500)){
+    const raw=['calcLength','calcWidth','calcHeight'].map(id=>document.getElementById(id).value.trim());
+    const dims=raw.map(Number);
+    if(raw.some(v=>v==='') || dims.some(v=>!Number.isFinite(v)||v<=0)){
       result.className='calc-result show';
-      result.innerHTML='<b>يرجى إدخال الطول والعرض والارتفاع بشكل صحيح.</b>';
+      result.textContent='يرجى إدخال الطول والعرض والارتفاع بأرقام صحيحة أكبر من صفر.';
       return;
     }
-    const dims=[...vals].sort((a,b)=>b-a);
-    const [longest,middle,shortest]=dims;
-    let carton=null;
-    if(longest<=30){
-      carton={name:'الحجم العادي',mosul:3000,other:5000};
-    }else if(longest<=60 && middle<=33 && shortest<=30){
-      carton={name:'الحجم المتوسط',mosul:4500,other:7500};
-    }else if(longest<=70 && middle<=40){
-      carton={name:'الحجم الكبير',mosul:6000,other:10000};
-    }else if(longest<=80 && middle<=50){
-      carton={name:'الحجم الكبير جداً',mosul:9000,other:15000};
-    }
+    const volume=dims[0]*dims[1]*dims[2];
     const destination=document.getElementById('calcDestination').value;
-    const destinationName=destination==='mosul'?'الموصل':'بغداد / المحافظات';
+    const destinationName=destination==='mosul'?'الموصل':'بغداد والمحافظات';
+    const tiers=[
+      {max:27000,name:'الصغير',mosul:3000,other:5000},
+      {max:57600,name:'حجم كارتون البيض',mosul:4500,other:7500},
+      {max:112000,name:'الكبير',mosul:6000,other:10000},
+      {max:200000,name:'الكبير جداً',mosul:9000,other:15000}
+    ];
+    const tier=tiers.find(t=>volume<=t.max);
     result.className='calc-result show';
-    if(!carton){
-      result.innerHTML=`<div class="calc-status">قياسات أخرى — تحتاج مراجعة بغداد</div><p>الأبعاد المدخلة: ${vals.map(v=>v+' سم').join(' × ')}</p><div class="calc-warning">هذه القياسات تتجاوز الحدود المنشورة للأحجام المعتمدة. يرجى مراجعة المكتب لتحديد الكرتون والسعر.</div>`;
+    if(!tier){
+      result.innerHTML=`<div class="calc-status">يتجاوز فئة الكبير جداً</div><p>الأبعاد: ${dims.map(v=>v.toLocaleString('en-US')+' سم').join(' × ')}</p><p>الحجم الكلي: <b>${volume.toLocaleString('en-US')} سم³</b></p><div class="calc-warning">هذه الشحنة أكبر من الحد الحجمي المعتمد مبدئياً (200,000 سم³). يُرجى مراجعة مكتب بغداد لتحديد أجرة النقل.</div>`;
       return;
     }
-    const price=destination==='mosul'?carton.mosul:carton.other;
-    result.innerHTML=`<div class="calc-status">الكرتون المقترح مبدئياً: ${carton.name}</div><p>الأبعاد المدخلة: ${vals.map(v=>v+' سم').join(' × ')}</p><p>المحافظة: ${destinationName}</p><div class="calc-price">${price.toLocaleString('en-US')} دينار</div><b>أجرة النقل حسب جدول الأسعار المنشور</b><div class="calc-warning">تنبيه: اقتراح الحجم مبدئي؛ لأن بعض أبعاد الكراتين الكاملة (الطول والعرض والارتفاع) لم تُقَس بعد. يرجى التأكد من المكتب قبل اعتماد الكرتون والسعر النهائي.</div>`;
+    const price=destination==='mosul'?tier.mosul:tier.other;
+    result.innerHTML=`<div class="calc-status">فئة الشحنة: ${tier.name}</div><p>الأبعاد: ${dims.map(v=>v.toLocaleString('en-US')+' سم').join(' × ')}</p><p>الحجم الكلي: <b>${volume.toLocaleString('en-US')} سم³</b></p><p>منطقة التسليم: ${destinationName}</p><div class="calc-price">${money(price)}</div><b>أجرة النقل التقديرية حسب جدول الشركة</b><div class="calc-warning">التصنيف والحدود الحجمية معتمدة مبدئياً وقابلة للتعديل بعد مراجعة الشركة.</div>`;
   });
 })();
 
