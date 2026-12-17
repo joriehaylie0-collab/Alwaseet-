@@ -1360,10 +1360,53 @@ function openBanModal(idx){
     button.textContent='جارٍ الفحص...';
     try{
       const rules=await loadProductRules();
+      // مطابقة مرنة ومحافظة: توحيد الكتابة، صيغ شائعة للمفرد والجمع،
+      // مرادفات قاعدة البيانات، ثم تسامح محدود جداً مع خطأ إملائي واحد.
+      const tokens=query.split(' ').filter(Boolean);
+      const singularForms=word=>{
+        const forms=new Set([word]);
+        if(word.length>=5){
+          if(word.endsWith('ات')) forms.add(word.slice(0,-2)+'ه');
+          if(word.endsWith('ون')||word.endsWith('ين')) forms.add(word.slice(0,-2));
+          if(word.endsWith('ات')) forms.add(word.slice(0,-2));
+          if(word.endsWith('يه')) forms.add(word.slice(0,-1)+'ي');
+        }
+        return [...forms];
+      };
+      const editDistanceAtMostOne=(a,b)=>{
+        if(Math.abs(a.length-b.length)>1) return false;
+        let i=0,j=0,edits=0;
+        while(i<a.length&&j<b.length){
+          if(a[i]===b[j]){i++;j++;continue;}
+          if(++edits>1) return false;
+          if(a.length>b.length)i++; else if(b.length>a.length)j++; else {i++;j++;}
+        }
+        if(i<a.length||j<b.length) edits++;
+        return edits<=1;
+      };
+      const phraseMatches=(keyword)=>{
+        const keyTokens=keyword.split(' ').filter(Boolean);
+        if(!keyTokens.length) return false;
+        // تطابق العبارة كاملة أو تطابق كلماتها بعد توحيد المفرد والجمع.
+        for(let start=0;start<=tokens.length-keyTokens.length;start++){
+          let all=true;
+          for(let k=0;k<keyTokens.length;k++){
+            const qForms=singularForms(tokens[start+k]);
+            const kForms=singularForms(keyTokens[k]);
+            if(!qForms.some(q=>kForms.includes(q))){all=false;break;}
+          }
+          if(all) return true;
+        }
+        // خطأ حرف واحد فقط للكلمات الطويلة، ولا يستخدم لتصنيف الكلمات القصيرة.
+        if(keyTokens.length===1 && keyTokens[0].length>=5){
+          return tokens.some(token=>token.length>=5 && editDistanceAtMostOne(token,keyTokens[0]));
+        }
+        return false;
+      };
       const matches=[];
       rules.forEach(rule=>{
         const keywords=(rule.keywords||[]).map(normalizeProductText).filter(Boolean);
-        const found=keywords.find(keyword=>query.includes(keyword));
+        const found=keywords.find(keyword=>phraseMatches(keyword));
         if(found) matches.push({...rule,matchedKeyword:found});
       });
       if(!matches.length){
