@@ -629,6 +629,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .calc-result .calc-status{font-weight:800;color:var(--blue)}
 @media(max-width:520px){.carton-calc{padding:15px}.calc-fields{gap:7px}.calc-fields input{padding:10px 7px;font-size:.95rem}}
 
+
+/* مساعد الوسيط الذكي — إضافة مستقلة تحافظ على تنسيق البوابة */
+.assistant-panel{background:var(--card,#fff);border:1px solid rgba(20,45,90,.14);border-radius:18px;padding:16px;box-shadow:0 8px 24px rgba(16,34,74,.06)}
+.assistant-panel>label{display:block;font-weight:800;margin-bottom:9px;color:var(--ink,#10224a)}
+.assistant-input-row{display:flex;gap:8px;align-items:stretch}
+.assistant-input-row input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font:inherit;background:#fff;color:#172033}
+.assistant-input-row button{border:0;border-radius:12px;padding:0 22px;background:var(--blue,#173b75);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.assistant-examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.assistant-examples button{border:1px solid rgba(23,59,117,.2);background:rgba(23,59,117,.06);color:var(--ink,#10224a);border-radius:999px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
+.assistant-answer{margin-top:14px;padding:14px;border-radius:12px;background:#f3f6fb;color:#172033;line-height:1.8;min-height:65px}
+.assistant-answer p{margin:5px 0 0}.assistant-answer a{color:#174b91;text-decoration:underline;font-weight:700}
+.assistant-answer.is-warning{background:#fff7e8;border:1px solid #f1d39b}.assistant-note{display:block;color:#64748b;margin-top:10px;line-height:1.7}
+@media(max-width:560px){.assistant-input-row{flex-direction:column}.assistant-input-row button{padding:11px}}
+
 </style>
 </head>
 <body class="gate-active">
@@ -910,7 +924,28 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   </section>
 
   <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
-<section id="faq">
+<section id="smart-assistant">
+    <h2>🤖 مساعد الوسيط الذكي</h2>
+    <p class="sub">اسأل بلغتك العادية أو باللهجة العراقية، وسنبحث لك في معلومات البوابة والإرشادات العامة الآمنة.</p>
+    <div class="assistant-panel">
+      <label for="assistantQuestion">شنو تحب تعرف؟</label>
+      <div class="assistant-input-row">
+        <input id="assistantQuestion" type="search" autocomplete="off" placeholder="مثلاً: شلون أرسل طلب راجع؟">
+        <button type="button" id="assistantAsk">اسأل</button>
+      </div>
+      <div class="assistant-examples">
+        <button type="button" data-question="شلون أرسل طلب راجع؟">طريقة الطلب الراجع</button>
+        <button type="button" data-question="شلون أغلف شاشة حتى ما تنكسر؟">تغليف شاشة</button>
+        <button type="button" data-question="كم أجرة الكارتون الكبير؟">أجرة الكراتين</button>
+        <button type="button" data-question="أكدر أشحن موبايل؟">شحن الأجهزة</button>
+      </div>
+      <div id="assistantAnswer" class="assistant-answer" role="status" aria-live="polite">
+        <b>أهلاً بك 👋</b><p>اكتب سؤالك واضغط «اسأل». إذا لم نجد معلومة مؤكدة، سنوجّهك للمكتب بدلاً من التخمين.</p>
+      </div>
+      <small class="assistant-note">المساعد مجاني ويعمل داخل البوابة دون API. إجاباته محدودة بالمعلومات المعتمدة والأسئلة العامة الآمنة المجهزة مسبقاً.</small>
+    </div>
+  </section>
+  <section id="faq">
     <h2>❓ الأسئلة الشائعة</h2>
     <div id="faqList"></div>
   </section>
@@ -1559,6 +1594,48 @@ const faqData=[
   {q:"هل أكو استلام من محل التاجر؟", a:"نعم، يتم توفير مندوب للتاجر حسب توزيع المناطق في الموصل."}
 ];
 document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f=>`<details class="faq"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
+
+// محرك بحث محلي مجاني: تطبيع العربية + مرادفات + تشابه كلمات، دون إرسال السؤال إلى أي خادم.
+(()=>{
+  const input=document.getElementById('assistantQuestion');
+  const ask=document.getElementById('assistantAsk');
+  const output=document.getElementById('assistantAnswer');
+  if(!input||!ask||!output)return;
+  const normalize=value=>String(value||'').toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/[ؤئ]/g,'ء').replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c)))
+    .replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim();
+  const synonyms={
+    'راجع':['مرتجع','ارجاع','ارجع','يرجع','رجوع','استرجاع','الطلب الراجع'],
+    'طلب':['شحنه','وصله','طرود','شحن'], 'اجره':['سعر','تكلفه','كلفه','فلوس','مبلغ'],
+    'موبايل':['هاتف','تلفون','ايفون','جهاز'], 'لابتوب':['حاسبه','كمبيوتر'],
+    'شاشه':['تلفزيون','مونيتور'], 'تغليف':['تعبئه','احزم','احمي','حمايه'],
+    'ممنوع':['محظور','محظوره','ممنوعات'], 'مكتب':['فرع','استعلامات']
+  };
+  const expand=text=>{const words=normalize(text).split(' ').filter(w=>w.length>1);const all=new Set(words);for(const w of words){for(const [key,vals] of Object.entries(synonyms)){if(w===key||vals.includes(w)){all.add(key);vals.forEach(v=>all.add(normalize(v)));}}}return [...all];};
+  const safeGeneral=[
+    {q:'شلون اغلف شاشة حتى ما تنكسر',a:'للتغليف الآمن: استخدم طبقة حماية ناعمة حول الشاشة، ثم ضعها داخل كرتون متين مع حشوات تملأ الفراغات من جميع الجهات، وثبّت المحتوى حتى لا يتحرك. هذه إرشادات عامة ولا تعني ضمان قبول الشحنة أو التعويض عنها؛ تُطبق شروط الشركة ومعايير التغليف المعتمدة.'},
+    {q:'شلون اغلف الزجاج والمواد القابلة للكسر',a:'لفّ كل قطعة على حدة بمواد مبطنة، وافصل القطع عن بعضها، واملأ الفراغات داخل صندوق قوي. ضع تنبيهاً واضحاً «قابل للكسر». قبول الشحنة يبقى خاضعاً لسياسة الشركة.'},
+    {q:'شلون احسب حجم الكارتون',a:'اضرب الطول × العرض × الارتفاع بالسنتيمتر لتحصل على الحجم بالسنتيمتر المكعب. يمكنك استخدام حاسبة حجم الطلب وأجرة النقل الموجودة في قسم أحجام الكراتين.'},
+    {q:'شلون اتواصل ويا الشركة',a:'يمكنك التواصل مع الكول سنتر على الرقم 7272 أو واتساب واتصال 07844441486، كما تجد أرقام المكاتب والتبليغات ضمن أقسام البوابة.'},
+    {q:'هل اشحن مواد خطرة او كيميائية',a:'لا تعتمد على هذا المساعد لتحديد سلامة مادة غير واضحة. استخدم فاحص المواد في البوابة؛ وإذا ظهرت نتيجة «اسأل المكتب» فلا ترسل المادة قبل الحصول على تأكيد من الشركة.'}
+  ];
+  const companyItems=faqData.filter(f=>f.a&&f.a.trim()).map(f=>({q:f.q,a:f.a}));
+  const knowledge=[...companyItems,...safeGeneral,
+    {q:'اجرة نقل الكراتين والحاسبة',a:'تختلف أجرة النقل حسب أبعاد الطرد ومنطقة التسليم. أدخل الطول والعرض والارتفاع في حاسبة حجم الطلب وأجرة النقل ضمن قسم «أحجام الكراتين وأسعارها» للحصول على الفئة والأجرة المعتمدة المعروضة في البوابة.'},
+    {q:'طريقة ارسال طلب راجع او مرتجع',a:'المدة المنشورة في معلومات البوابة لعودة الطلبات الراجعة هي من 5 إلى 7 أيام. أما خطوات إنشاء طلب راجع فلم نعثر هنا على تعليمات مؤكدة ومفصلة؛ يرجى التواصل مع استعلامات المكتب للتأكد من الإجراء الصحيح.'}
+  ];
+  const stop=new Set(['شلون','كيف','شنو','شنه','هل','متى','شوكت','وين','اين','كم','اكو','اقدر','اكدر','اريد','ممكن','من','الى','على','في','عن','هذا','هذه','هو','هي','ويا','يا','لو','او','ما','شنو']);
+  const score=(query,item)=>{const q=expand(query).filter(w=>!stop.has(w));const t=expand(item.q).filter(w=>!stop.has(w));if(!q.length||!t.length)return 0;let hits=0;for(const w of q){if(t.includes(w))hits+=1;else if(w.length>3&&t.some(x=>x.length>3&&(x.includes(w)||w.includes(x))))hits+=.55;}const coverage=hits/q.length;const precision=hits/t.length;return coverage*.72+precision*.28;};
+  function render(item,warning=false){output.classList.toggle('is-warning',warning);output.innerHTML=`<b>${warning?'لم نعثر على إجابة مؤكدة':'وجدت لك هذه المعلومة'}</b><p>${item}</p>`;}
+  function answer(){const q=input.value.trim();if(q.length<3){render('اكتب سؤالك بشكل أوضح حتى أتمكن من البحث.',true);return;}const ranked=knowledge.map(item=>({item,score:score(q,item)})).sort((a,b)=>b.score-a.score);const best=ranked[0];
+    if(best&&best.score>=.34){render(best.item.a,false);return;}
+    render('ما عندي معلومة مؤكدة عن هذا السؤال حالياً. حتى لا أعطيك جواباً غير صحيح، يرجى التواصل مع المكتب على 7272 أو واتساب 07844441486.',true);
+  }
+  ask.addEventListener('click',answer);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();answer();}});
+  document.querySelectorAll('.assistant-examples [data-question]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.question;answer();}));
+})();
+
 </script>
 </body>
 </html>
