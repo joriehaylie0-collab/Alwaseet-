@@ -539,6 +539,9 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 #portalGate{overflow-y:auto;align-items:flex-start}
 .portal-card{margin:auto}
 .act-map{text-decoration:none;font:700 12px Cairo,sans-serif;padding:4px 10px;border-radius:999px;background:#f5a524;color:#10224a}
+.faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
+.faq summary{font:700 15px Cairo,sans-serif;cursor:pointer}
+.faq p{margin-top:8px;color:var(--muted)}
 </style>
 </head>
 <body class="gate-active">
@@ -762,6 +765,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   </section>
 
   <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
+<section id="faq">
+    <h2>❓ الأسئلة الشائعة</h2>
+    <div id="faqList"></div>
+  </section>
 </main>
 
 <div class="dock">
@@ -1211,6 +1218,23 @@ function lb(s){document.getElementById('lbi').src=s;document.getElementById('lb'
     window.open(`${toIntlWa(r.phones[0])}?text=${encodeURIComponent(msg)}`,'_blank','noopener');
   };
 })();
+</script>
+<script>
+/* اكتب جواب كل سؤال بين علامتي التنصيص في a — السؤال اللي جوابه فارغ ما يظهر */
+const faqData=[
+  {q:"أريد أبلغ عن مشكلة بطلب، شسوي؟", a:"من قسم أرقام التبليغات، استخدم «تبليغ جاهز على الواتساب»: اكتب رقم الوصل واختر المحافظة ونوع المشكلة."},
+  {q:"أكدر أشحن موبايل أو لابتوب أو آيباد؟", a:"يمنع شحنها كطلبات تجارية. تشحن فقط كطلب شخصي وعلى مسؤولية المرسل الكاملة، مع إبلاغ الإدارة مسبقاً."},
+  {q:"إذا انكسر الطلب بسبب سوء التغليف؟", a:"الشركة تخلي مسؤوليتها عن أي ضرر يلحق بالطلبات غير الملتزمة بمعايير التغليف الآمن."},
+  {q:"شلون أسجل كتاجر جديد؟", a:"تابع <a href='https://www.youtube.com/watch?v=3q5nl7JciOI' target='_blank' rel='noopener'>رابط الشرح على يوتيوب</a> الموجود بالتفاصيل."},
+  {q:"شوكت أستلم مبالغ طلباتي؟", a:"من الشركة: من الساعة 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً."},
+  {q:"كم يستغرق التوصيل لبغداد وللمحافظات؟", a:"من 18 إلى 24 ساعة، ما عدا الظروف القاهرة الخارجة عن إرادة الشركة مثل حوادث الطرق والازدحامات وغيرها."},
+  {q:"إذا الزبون رفض الطلب، شنو يصير وكم الأجرة؟", a:"إذا وصل المندوب للزبون ورفض الطلب لأي سبب، يطلب المندوب أجور النقل مقابل قطعه المسافة للزبون."},
+  {q:"شوكت يرجعلي الراجع؟", a:"الطلبات الراجعة تستغرق من 5 إلى 7 أيام."},
+  {q:"شلون أغير العنوان أو رقم الهاتف بعد تثبيت الطلب؟", a:"لتغيير الموقع تواصل مع استعلامات مكتب نينوى <a href='tel:07744447878'>07744447878</a>. ولتغيير رقم الهاتف تفضل بزيارة مكتب نينوى ومعك هوية الأحوال أو البطاقة الموحدة والتطبيق."},
+  {q:"إذا ضاع الطلب، شلون يتم التعويض؟", a:"يتم تعويض التاجر عن الطلبات الضائعة بعد إبلاغ القسم المختص وتزويده بتفاصيل الطلب كاملة."},
+  {q:"هل أكو استلام من محل التاجر؟", a:"نعم، يتم توفير مندوب للتاجر حسب توزيع المناطق في الموصل."}
+];
+document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f=>`<details class="faq"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('');
 </script>
 </body>
 </html>
