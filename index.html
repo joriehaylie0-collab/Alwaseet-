@@ -820,8 +820,7 @@ function finishFormation(){
 
 if(logoFormation){
   if(skipFormation) skipFormation.onclick=finishFormation;
-  let seen=false; try{seen=!!localStorage.getItem('introSeen4'); localStorage.setItem('introSeen4','1');}catch(e){}
-  if(seen || matchMedia('(prefers-reduced-motion:reduce)').matches){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
     finishFormation();
   }else{
     const DURATION=8500;
