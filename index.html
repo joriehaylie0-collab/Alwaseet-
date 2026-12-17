@@ -542,6 +542,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .faq{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px}
 .faq summary{font:700 15px Cairo,sans-serif;cursor:pointer}
 .faq p{margin-top:8px;color:var(--muted)}
+
+/* دليل حالات الطلب للتاجر */
+.tracking-intro{background:linear-gradient(135deg,#edf4ff,#fff);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0 16px;color:var(--muted);font-size:14px}
+.tracking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:11px}
+.tracking-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px 14px;box-shadow:0 4px 13px rgba(16,34,74,.045)}
+.tracking-card summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;font:700 15px Cairo,sans-serif;color:var(--blue)}
+.tracking-card summary::-webkit-details-marker{display:none}
+.tracking-card summary:after{content:'＋';margin-right:auto;color:var(--amber);font:800 19px Cairo}
+.tracking-card[open] summary:after{content:'−'}
+.tracking-num{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--blue);font:800 13px Cairo}
+.tracking-body{border-top:1px solid var(--sky);margin-top:11px;padding-top:10px;font-size:14px;color:var(--ink)}
+.tracking-body p+p{margin-top:7px}
+.tracking-body b{color:var(--blue);font-family:Cairo,sans-serif}
+.tracking-action{background:#f7f9fe;border-right:3px solid var(--amber);border-radius:8px;padding:8px 10px;margin-top:9px}
+.tracking-legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px}
+.tracking-key{display:flex;align-items:center;gap:7px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px}
+.status-dot{width:13px;height:13px;border-radius:4px;border:1px solid #cbd5e1;display:inline-block}
+.status-dot.green{background:#22c55e;border-color:#16a34a}
+.status-dot.white{background:#fff}
+
 </style>
 </head>
 <body class="gate-active">
@@ -605,6 +625,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
   <nav class="nav">
     <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
     <button type="button" onclick="enterSection('mosul-guide')">دليل الموصل</button>
+    <button type="button" onclick="enterSection('order-tracking')">حالات الطلب</button>
     <button type="button" onclick="enterSection('reports-numbers')">أرقام التبليغات</button>
     <button type="button" onclick="enterSection('branches-offices')">مكاتب المحافظات</button>
     <button type="button" onclick="showAllSections()">عرض الكل</button>
@@ -628,6 +649,26 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     </div>
     <div class="notice"><b>⚠️ تنويه إلزامي عند تثبيت الطلب:</b> يُرجى كتابة ملاحظة للمندوب داخل التطبيق بوضوح: (الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام من الزبون في حال رفض الطلب).</div>
   </div>
+
+
+  <!-- دليل حالات الطلب للتاجر -->
+  <section id="order-tracking">
+    <h2>متتبع حالات الطلب</h2>
+    <p class="sub">تعرف على معنى كل حالة في التطبيق، وما الذي تحتاج إلى فعله كتاجر.</p>
+    <div class="tracking-intro">اضغط على أي حالة لعرض شرحها والإجراء المطلوب منك. تتغير حالة الطلب حسب المرحلة التي وصل إليها.</div>
+    <div class="tracking-grid">
+      <details class="tracking-card"><summary><span class="tracking-num">1</span>الطلبات المسجلة</summary><div class="tracking-body"><p>سجلت الطلب، لكنه لم يُستلم منك بعد.</p><p class="tracking-action"><b>المطلوب منك:</b> جهّزه وغلّفه ليكون جاهزاً للاستلام.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">2</span>مندوب الاستلام</summary><div class="tracking-body"><p>أصبح الطلب مع المندوب الذي استلمه منك.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">3</span>موقع الفرز</summary><div class="tracking-body"><p>يتم فرز الطلب حسب المحافظة أو المنطقة تمهيداً لإرساله إلى وجهته.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">4</span>مكتب المحافظة</summary><div class="tracking-body"><p>وصل الطلب إلى مكتب المحافظة التابعة للزبون.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">5</span>مندوب التسليم</summary><div class="tracking-body"><p>خرج الطلب مع المندوب لتوصيله إلى الزبون.</p><p class="tracking-action"><b>تنبيه:</b> يرجى تنبيه الزبون إلى متابعة هاتفه ليتمكن المندوب من التواصل معه.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">6</span>الطلبات المستلمة</summary><div class="tracking-body"><p>استلم الزبون الطلب. لمعرفة حالة تسوية المبلغ، انتبه إلى لون الطلب في التطبيق:</p><div class="tracking-legend"><span class="tracking-key"><i class="status-dot green"></i><b>الأخضر:</b> وصل الطلب، لكن المندوب لم يُحاسب الشركة عليه بعد.</span><span class="tracking-key"><i class="status-dot white"></i><b>الأبيض:</b> وصل الطلب وتمت تسوية المبلغ وإيداعه في حساب التاجر.</span></div></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">7</span>المشاكل</summary><div class="tracking-body"><p>توجد مشكلة في الطلب، مثل عدم رد الزبون على الهاتف.</p><p class="tracking-action"><b>المطلوب منك:</b> بادر إلى معالجة المشكلة بسرعة من خلال التطبيق.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">8</span>الطلبات الراجعة</summary><div class="tracking-body"><p>لم يتم تسليم الطلب إلى الزبون، وهو الآن في طريق العودة إليك.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">9</span>مخزن الإرجاعات</summary><div class="tracking-body"><p>الطلب الراجع موجود في مخزن الشركة وينتظر إعادته إليك.</p></div></details>
+      <details class="tracking-card"><summary><span class="tracking-num">10</span>تم الإرجاع</summary><div class="tracking-body"><p>استلم التاجر الطلب الراجع فعلياً من الشركة.</p><p class="tracking-action"><b>المطلوب منك:</b> تأكد من استلام الطلب ومطابقة محتوياته.</p></div></details>
+    </div>
+  </section>
 
   <!-- أرقام التبليغات والكول سنتر -->
   <section id="reports-numbers">
