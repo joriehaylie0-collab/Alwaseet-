@@ -643,6 +643,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .assistant-answer.is-warning{background:#fff7e8;border:1px solid #f1d39b}.assistant-note{display:block;color:#64748b;margin-top:10px;line-height:1.7}
 @media(max-width:560px){.assistant-input-row{flex-direction:column}.assistant-input-row button{padding:11px}}
 
+.wallet-video{display:flex;justify-content:center;margin:14px 0}
+.wallet-video video{width:min(100%,330px);aspect-ratio:9/16;background:#0d224f;border-radius:18px;box-shadow:0 10px 26px rgba(16,34,74,.22)}
+.wallet-steps{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.wallet-steps h3{color:var(--blue);margin:8px 0 4px;font-size:16px}
+.wallet-steps ol{padding-right:20px;display:grid;gap:6px}
+.wallet-note{background:#f7f9fe;border-right:3px solid var(--amber);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
+.wallet-wa{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:14px;background:#16a34a;color:#fff;font:700 15px Cairo,sans-serif;text-decoration:none}
 </style>
 </head>
 <body class="gate-active">
@@ -682,6 +689,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
         <span>←</span>
       </button>
 
+      <button type="button" class="gate-btn" onclick="enterSection('wallet')">
+        <span>
+          <b>💰 كيف أطلب المحاسبة (محفظة الوسيط)</b>
+          <small>فيديو رسمي وخطوات سحب المبلغ مع المندوب أو الشركة</small>
+        </span>
+        <span>←</span>
+      </button>
+
       <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
         <span>
           <b>أرقام تبليغات المحافظات والكول سنتر</b>
@@ -707,6 +722,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <button type="button" class="gate-back" onclick="openPortalGate()">البوابة</button>
     <button type="button" onclick="enterSection('mosul-guide')">دليل الموصل</button>
     <button type="button" onclick="enterSection('order-tracking')">حالات الطلب</button>
+    <button type="button" onclick="enterSection('wallet')">المحفظة</button>
     <button type="button" onclick="enterSection('reports-numbers')">أرقام التبليغات</button>
     <button type="button" onclick="enterSection('branches-offices')">مكاتب المحافظات</button>
     <button type="button" onclick="showAllSections()">عرض الكل</button>
@@ -749,6 +765,30 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       <details class="tracking-card"><summary><span class="tracking-num">9</span>مخزن الإرجاعات</summary><div class="tracking-body"><p>الطلب الراجع موجود في مخزن الشركة وينتظر إعادته إليك.</p></div></details>
       <details class="tracking-card"><summary><span class="tracking-num">10</span>تم الإرجاع</summary><div class="tracking-body"><p>استلم التاجر الطلب الراجع فعلياً من الشركة.</p><p class="tracking-action"><b>المطلوب منك:</b> تأكد من استلام الطلب ومطابقة محتوياته.</p></div></details>
     </div>
+  </section>
+
+  <!-- محفظة الوسيط -->
+  <section id="wallet">
+    <h2>💰 محفظة الوسيط — كيف أطلب المحاسبة</h2>
+    <p class="sub">شاهد الفيديو الرسمي من الشركة (دقيقتين ونصف)، وبعده الخطوات مختصرة تحته.</p>
+    <div class="wallet-video"><video controls playsinline preload="metadata" poster="wallet-poster.jpg" src="wallet.mp4"></video></div>
+    <div class="wallet-steps">
+      <h3>الدخول للمحفظة (بإحدى طريقتين)</h3>
+      <ol>
+        <li>من الصفحة الرئيسية اختر <b>الفواتير</b>، ثم <b>تسوية حسابي إلى المحفظة</b>.</li>
+        <li>أو افتح القائمة (☰ أسفل اليمين) واختر <b>محفظة التاجر</b>.</li>
+      </ol>
+      <h3>سحب المبلغ</h3>
+      <ol start="3">
+        <li>ستشوف «المبلغ الكلي في القاصة». اضغط <b>سحب مبلغ مالي</b>.</li>
+        <li>اكتب المبلغ اللي تريد سحبه، وأي مبلغ تحدده انت.</li>
+        <li>اختر <b>كيف تريد التحاسب؟</b>: مع المندوب أو مع الشركة.</li>
+        <li>اضغط <b>سحب</b>، وبعدها أكّد بـ «هل أنت متأكد؟».</li>
+      </ol>
+      <div class="wallet-note">⏰ الاستلام من الشركة: من 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً.</div>
+      <div class="wallet-note">🗑️ تكدر تحذف العملية من «العمليات المالية» قبل موافقة الشركة عليها.</div>
+    </div>
+    <a class="wallet-wa" href="#" id="walletWa" target="_blank" rel="noopener">💬 ما كدرت تسحب؟ تواصل وياهم</a>
   </section>
 
   <!-- أرقام التبليغات والكول سنتر -->
@@ -1034,6 +1074,8 @@ function setGateLock(locked){
 }
 
 const controlledBlocks=[
+  'order-tracking',
+  'wallet',
   'mosul-guide',
   'reports-numbers',
   'branches-offices',
@@ -1043,14 +1085,14 @@ const controlledBlocks=[
   'banned'
 ];
 
-const mosulBundle=['mosul-guide','apps','cartons','packaging','banned'];
+const mosulBundle=['mosul-guide','order-tracking','wallet','apps','cartons','packaging','banned'];
 
 function enterSection(targetId){
   finishFormation();
   setGateLock(false);
   if(gate) gate.classList.add('hidden-gate');
 
-  const isMosulBundle=(targetId==='mosul-guide' || mosulBundle.includes(targetId));
+  const isMosulBundle=(targetId==='mosul-guide' || (mosulBundle.includes(targetId) && !['wallet','order-tracking'].includes(targetId)));
   controlledBlocks.forEach(id=>{
     const el=document.getElementById(id);
     if(!el) return;
@@ -1585,7 +1627,7 @@ const faqData=[
   {q:"أكدر أشحن موبايل أو لابتوب أو آيباد؟", a:"يمنع شحنها كطلبات تجارية. تشحن فقط كطلب شخصي وعلى مسؤولية المرسل الكاملة، مع إبلاغ الإدارة مسبقاً."},
   {q:"إذا انكسر الطلب بسبب سوء التغليف؟", a:"الشركة تخلي مسؤوليتها عن أي ضرر يلحق بالطلبات غير الملتزمة بمعايير التغليف الآمن."},
   {q:"شلون أسجل كتاجر جديد؟", a:"تابع <a href='https://www.youtube.com/watch?v=3q5nl7JciOI' target='_blank' rel='noopener'>رابط الشرح على يوتيوب</a> الموجود بالتفاصيل."},
-  {q:"شوكت أستلم مبالغ طلباتي؟", a:"من الشركة: من الساعة 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً."},
+  {q:"شوكت أستلم مبالغ طلباتي؟", a:"من الشركة: من الساعة 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً. <a href='#' onclick=\"enterSection('wallet');return false\">شاهد شرح المحفظة بالفيديو</a>"},
   {q:"كم يستغرق التوصيل لبغداد وللمحافظات؟", a:"من 18 إلى 24 ساعة، ما عدا الظروف القاهرة الخارجة عن إرادة الشركة مثل حوادث الطرق والازدحامات وغيرها."},
   {q:"إذا الزبون رفض الطلب، شنو يصير وكم الأجرة؟", a:"إذا وصل المندوب للزبون ورفض الطلب لأي سبب، يطلب المندوب أجور النقل مقابل قطعه المسافة للزبون."},
   {q:"شوكت يرجعلي الراجع؟", a:"الطلبات الراجعة تستغرق من 5 إلى 7 أيام."},
@@ -1637,5 +1679,6 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
 })();
 
 </script>
+<script>try{document.getElementById('walletWa').href=toIntlWa(PHONE);}catch(e){}</script>
 </body>
 </html>
