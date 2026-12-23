@@ -1391,6 +1391,90 @@ main>.ws-greeting{margin-bottom:10px}
   .ws-hub-quick,.ws-hub-expand .ws-hub-icon{transition:none}
 }
 </style>
+<style id="ws-new-merchant-guide-style">
+/* مساران واضحان، ودليل تدريجي مخصص للهاتف دون تحميل صفحة طويلة. */
+#portalCard{max-width:620px}
+#portalCard .gate-choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#portalCard .gate-btn{min-height:112px}
+#portalCard .gate-btn b{font-size:clamp(13px,3.7vw,17px)}
+#portalCard .gate-btn small{font-size:12px}
+#ws-new-merchant-guide{display:grid;gap:11px}
+#ws-new-merchant-guide [hidden]{display:none!important}
+#ws-new-merchant-guide .ws-guide-banner{
+  padding:16px;border:1px solid rgba(245,165,36,.42);border-radius:18px;
+}
+.ws-guide-banner-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#ws-new-merchant-guide .ws-guide-banner h1{font:800 clamp(18px,5vw,25px)/1.45 Cairo,sans-serif;color:#fff;margin:0}
+#wsGuideCount{direction:ltr;flex:none;font:800 14px Cairo,sans-serif;color:#ffdc90;background:rgba(255,255,255,.10);padding:3px 10px;border-radius:9px}
+.ws-guide-banner p{font-size:13px;margin:3px 0 8px}
+#wsGuideProgress{width:100%;height:8px;display:block;border:0;border-radius:99px;overflow:hidden;accent-color:var(--amber);background:#284b87}
+#wsGuideProgress::-webkit-progress-bar{background:#284b87;border-radius:99px}
+#wsGuideProgress::-webkit-progress-value{background:linear-gradient(90deg,#f5a524,#ffe1a0);border-radius:99px}
+#wsGuideProgress::-moz-progress-bar{background:#ffcf79;border-radius:99px}
+.ws-guide-province{display:flex;align-items:center;gap:8px;margin-top:12px}
+.ws-guide-province label{font:700 12px Cairo,sans-serif;color:#ffdc95}
+#wsGuideProvince{font:700 13px Cairo,sans-serif;color:#fff;background:#21437a;border:1px solid #a6bfe8;border-radius:9px;padding:6px 9px;min-width:0;flex:1}
+#wsGuideProvince option{color:#10224a;background:#fff}
+#wsGuideProvinceNote{font-size:11.5px;color:#d9e6ff;margin:5px 0 0}
+.ws-guide-index{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.ws-guide-index summary{list-style:none;cursor:pointer;padding:9px 13px;display:flex;justify-content:space-between;align-items:center;font:700 13px Cairo,sans-serif;color:var(--blue-d)}
+.ws-guide-index summary::-webkit-details-marker{display:none}
+.ws-guide-index-grid{padding:7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;border-top:1px solid var(--line)}
+.ws-guide-index-grid button{min-width:0;display:flex;align-items:center;gap:7px;text-align:right;font:700 11.5px/1.5 Cairo,sans-serif;border:1px solid var(--line);background:#f4f7fd;color:var(--blue-d);border-radius:8px;padding:6px;cursor:pointer}
+.ws-guide-index-grid button span{font-size:11px;flex:none;background:#e1eaf7;width:21px;height:21px;display:grid;place-items:center;border-radius:6px}
+.ws-guide-index-grid button[aria-current=step]{background:#fff2d4;border-color:#e6bc67}
+.ws-lesson-panel{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 6px 22px rgba(16,34,74,.05)}
+.ws-guide-lesson{display:grid;gap:11px;scroll-margin-top:110px}
+.ws-guide-lesson h2,.ws-guide-finished h2{font:800 clamp(18px,5vw,25px)/1.5 Cairo,sans-serif;color:var(--blue-d);margin:0}
+.ws-lesson-intro{color:var(--muted);font:500 14px/1.75 Tajawal,sans-serif}
+.ws-lesson-links,.ws-lesson-tools{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.ws-lesson-link,.ws-lesson-tool{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;color:var(--blue-d);border:1px solid #d5e2f6;border-radius:11px;padding:10px 12px;background:#edf4ff;font:700 13.5px/1.5 Cairo,sans-serif;text-decoration:none;cursor:pointer;min-height:44px}
+.ws-lesson-link small{display:block;font:500 11px/1.4 Tajawal,sans-serif;color:var(--muted)}
+.ws-lesson-tool[aria-expanded=true]{background:#fff2d5;border-color:#d5ab55}
+.ws-lesson-note,.ws-local-scope{padding:10px 12px;border:1px solid #eacb88;background:#fff7e7;color:#704c12;border-radius:10px;font:500 12.5px/1.7 Tajawal,sans-serif}
+.ws-local-scope{margin:10px 0}
+.ws-lesson-checks{display:grid;gap:6px;padding-inline-start:21px;color:var(--ink);font:500 13.5px/1.7 Tajawal,sans-serif}
+.ws-guide-actions,.ws-guide-detail-nav{display:flex;gap:9px;margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+.ws-guide-next,.ws-guide-prev{flex:1;padding:11px 9px;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#f1f5fb;color:var(--blue-d);font:800 14px Cairo,sans-serif;cursor:pointer;text-align:center}
+.ws-guide-next{background:linear-gradient(135deg,#1c4a91,#102c62);border-color:#224a89;color:#fff}
+.ws-guide-prev:disabled{opacity:.4;cursor:default}
+.ws-guide-finished{display:grid;gap:12px;text-align:center;padding-block:12px}
+.ws-guide-detail-nav{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;margin-top:12px}
+body[data-ws-view=guide] main>section:not(.view-hidden),body[data-ws-view=guide] #mosul-guide{scroll-margin-top:110px;margin-top:12px}
+body[data-ws-view=guide][data-ws-lesson="7"] #wallet .ret-block{display:none!important}
+body[data-ws-view=guide][data-ws-lesson="8"] #wallet>:not(.ret-block){display:none!important}
+.ws-direct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ws-direct-service{display:flex;align-items:center;gap:9px;padding:12px 9px;min-width:0;min-height:66px;border-radius:13px;border:1px solid rgba(255,220,151,.42);background:rgba(255,255,255,.10);color:white;cursor:pointer;text-align:right;font-family:Cairo,sans-serif}
+.ws-direct-service>span{min-width:0;display:grid;gap:2px}
+.ws-direct-service b{font:800 13px/1.5 Cairo,sans-serif}
+.ws-direct-service small{font:500 11px/1.4 Tajawal,sans-serif;color:#dbe7fb}
+.ws-direct-service .ws-hub-icon{width:24px;height:24px;color:var(--amber-l)}
+.ws-direct-light .ws-direct-service{background:#fff;border-color:var(--line);color:var(--blue-d);box-shadow:0 2px 9px rgba(16,34,74,.04)}
+.ws-direct-light .ws-direct-service .ws-hub-icon{color:var(--blue)}
+.ws-direct-light .ws-direct-service small{color:var(--muted)}
+.ws-guide-entry{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #d8b56d;border-radius:13px;min-height:50px;padding:10px 13px;background:#fff4df;color:#644515;cursor:pointer;font:800 13px Cairo,sans-serif;text-align:right}
+.ws-guide-entry small{font:500 11px Tajawal,sans-serif}
+#ws-new-merchant-guide :is(button,a,select,summary):focus-visible,#ws-service-hub button:focus-visible{outline:2px solid #d89419;outline-offset:2px}
+#ws-service-hub .ws-hub-top h1{margin-bottom:3px}
+#ws-service-hub .ws-hub-top p{font-size:13px;margin-bottom:12px}
+.dock .btn{border:0;cursor:pointer;white-space:nowrap}
+@media(min-width:760px){
+  #portalCard{max-width:620px}
+  .ws-guide-index-grid,.ws-lesson-links,.ws-lesson-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ws-direct-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .ws-direct-light{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ws-lesson-panel{padding:22px}
+}
+@media(max-width:600px){
+ body[data-ws-view=guide] main{padding:9px 10px 12px}
+ body[data-ws-view=guide]{padding-bottom:85px}
+ .ws-direct-service{padding:9px 8px;gap:6px}
+ .ws-direct-service .ws-hub-icon{width:20px;height:20px}
+ .ws-direct-service b{font-size:12px}
+ .ws-direct-service small{font-size:10.5px}
+ .ws-lesson-panel{padding:12px}
+}
+</style>
 </head>
 <body class="gate-active">
 
@@ -1421,36 +1505,11 @@ main>.ws-greeting{margin-bottom:10px}
     <div class="tag">#الوسيط_يختصر_المسافات</div>
 
     <div class="gate-choices">
-      <button type="button" class="gate-btn primary" onclick="openServicesHub(true)">
-        <span>
-          <b>الدليل الرقمي</b>
-          <small>جميع خدمات التاجر</small>
-        </span>
-        <span>←</span>
+      <button type="button" class="gate-btn primary" onclick="openNewMerchantGuide()">
+        <span><b>دليل التاجر الجديد</b><small>ابدأ رحلتك خطوة بخطوة</small></span><span>←</span>
       </button>
-
-      <button type="button" class="gate-btn" onclick="enterSection('wallet')">
-        <span>
-          <b>محفظة الوسيط</b>
-          <small>المحاسبة والسحب والراجع</small>
-        </span>
-        <span>←</span>
-      </button>
-
-      <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
-        <span>
-          <b>تبليغات المحافظات</b>
-          <small>اتصال وواتساب · 7272</small>
-        </span>
-        <span>←</span>
-      </button>
-
-      <button type="button" class="gate-btn" onclick="enterSection('branches-offices')">
-        <span>
-          <b>فروع المحافظات</b>
-          <small>العناوين وأرقام التواصل</small>
-        </span>
-        <span>←</span>
+      <button type="button" class="gate-btn" onclick="openServicesHub()">
+        <span><b>خدمات الوسيط العامة</b><small>أدوات التاجر والفروع والتبليغات</small></span><span>←</span>
       </button>
     </div>
   </div>
@@ -1460,38 +1519,33 @@ main>.ws-greeting{margin-bottom:10px}
   <img src="logo.jpg?v=1" alt="شعار الوسيط"><b>شركة الوسيط للتوصيل السريع</b>
   <nav class="nav" aria-label="التنقل في بوابة الوسيط">
     <button type="button" class="gate-back" onclick="openPortalGate()">المدخل</button>
+    <button type="button" id="wsGuideNavLink" onclick="openNewMerchantGuide()">دليل التاجر</button>
     <button type="button" id="wsServicesNav" onclick="openServicesHub()">الخدمات</button>
-    <button type="button" id="wsAllNav" onclick="showAllSections()">عرض الكل</button>
   </nav>
 </div></header>
 
 <main>
-  <!-- مركز خدمات التاجر: اختصارات + مجموعات مغلقة افتراضياً -->
-  <div id="ws-service-hub" class="view-hidden" aria-label="مركز خدمات التاجر">
-    <div class="hero ws-hub-top">
-      <h1 id="wsHubTitle">ماذا تريد أن تفعل اليوم؟</h1>
-      <div class="ws-hub-quick-grid" aria-label="اختصارات سريعة">
-        <button type="button" class="ws-hub-quick" data-ws-target="order-tracking"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6m-6 4h4"/></svg><span>حالات الطلب</span></button>
-        <button type="button" class="ws-hub-quick" data-ws-target="wallet"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/></svg><span>المحفظة</span></button>
-        <button type="button" class="ws-hub-quick" data-ws-target="reports-numbers"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.3-4a8 8 0 1 1 14.7-4.5Z"/><path d="M12 8v4m0 3h.01"/></svg><span>التبليغات</span></button>
-        <button type="button" class="ws-hub-quick" data-ws-target="branches-offices"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span>الفروع</span></button>
-      </div>
+  <div id="ws-new-merchant-guide" class="view-hidden" aria-label="دليل التاجر الجديد">
+    <div class="hero ws-guide-banner">
+      <div class="ws-guide-banner-row"><h1>دليل التاجر الجديد</h1><span id="wsGuideCount" aria-live="polite">1 / 9</span></div>
+      <p>رحلتك خطوة بخطوة مع الوسيط</p>
+      <progress id="wsGuideProgress" max="9" value="1" aria-label="مرحلتك الحالية"></progress>
+      <div class="ws-guide-province"><label for="wsGuideProvince">المحافظة</label><select id="wsGuideProvince"><option value="">اختر المحافظة (اختياري)</option><option value="duhok">دهوك</option><option value="erbil">أربيل</option><option value="nineveh">نينوى</option><option value="sulaymaniyah">السليمانية</option><option value="kirkuk">كركوك</option><option value="salah">صلاح الدين</option><option value="diyala">ديالى</option><option value="baghdad">بغداد</option><option value="anbar">الأنبار</option><option value="karbala">كربلاء</option><option value="babil">بابل</option><option value="wasit">واسط</option><option value="najaf">النجف</option><option value="qadisiyah">القادسية</option><option value="maysan">ميسان</option><option value="muthanna">المثنى</option><option value="dhiqar">ذي قار</option><option value="basra">البصرة</option></select></div>
+      <p id="wsGuideProvinceNote" class="ws-guide-province-note" aria-live="polite">التعليمات العامة مشتركة، وتختلف التفاصيل المحلية حسب المكتب.</p>
     </div>
-    <div class="ws-hub-heading"><h2>جميع خدمات التاجر</h2></div>
-    <div class="ws-hub-groups"><details class="ws-hub-group" name="wsServiceGroups">
- <summary><span class="ws-hub-group-icon"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4v10l-9 4-9-4Z M3 7l9 4 9-4M12 11v10m-4.5-16 9 4"/></svg></span><span class="ws-hub-group-copy"><b>الطلبات والشحن</b><small>حالات الطلب، الراجع، وحساب الأجرة</small></span><span class="ws-hub-expand"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
- <div class="ws-hub-group-items"><button type="button" class="ws-service-item" data-ws-target="order-tracking"><span>حالات الطلب</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="wallet" data-ws-anchor="wsReturnGuide"><span>استلام الطلب الراجع</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="cartons" data-ws-anchor="cartonCalculator"><span>حاسبة أجرة النقل</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div>
-</details><details class="ws-hub-group" name="wsServiceGroups">
- <summary><span class="ws-hub-group-icon"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4"/><path d="M21 11h-5a2 2 0 0 0 0 4h5"/></svg></span><span class="ws-hub-group-copy"><b>الحسابات والمستحقات</b><small>المحفظة، طلب المحاسبة والفواتير</small></span><span class="ws-hub-expand"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
- <div class="ws-hub-group-items"><button type="button" class="ws-service-item" data-ws-target="wallet"><span>محفظة الوسيط وطلب المحاسبة</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="wallet" data-ws-anchor="wsInvoiceGuide"><span>استلام الفاتورة والمبلغ</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div>
-</details><details class="ws-hub-group" name="wsServiceGroups">
- <summary><span class="ws-hub-group-icon"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="ws-hub-group-copy"><b>تجهيز الطلبات والتعليمات</b><small>الكراتين، التغليف والمواد قبل الشحن</small></span><span class="ws-hub-expand"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
- <div class="ws-hub-group-items"><button type="button" class="ws-service-item" data-ws-target="cartons"><span>أحجام الكراتين وأسعارها</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="packaging"><span>معايير التغليف</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="banned" data-ws-anchor="productChecker"><span>فاحص المواد قبل الشحن</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="banned" data-ws-anchor="wsBannedGuide"><span>المواد المحظورة والمقيدة</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="mosul-guide"><span>تنويه تثبيت الطلب ودليل الموصل</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div>
-</details><details class="ws-hub-group" name="wsServiceGroups">
- <summary><span class="ws-hub-group-icon"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13V11a9 9 0 0 1 18 0v2M3 13a2 2 0 0 1 2-2h2v7H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v7h2a2 2 0 0 0 2-2ZM19 18v1a2 2 0 0 1-2 2h-4"/></svg></span><span class="ws-hub-group-copy"><b>التواصل والدعم</b><small>التبليغات، الفروع، المساعدة والتطبيقات</small></span><span class="ws-hub-expand"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></summary>
- <div class="ws-hub-group-items"><button type="button" class="ws-service-item" data-ws-target="reports-numbers"><span>تبليغات المحافظات والكول سنتر</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="branches-offices"><span>فروع المحافظات</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="smart-assistant"><span>مساعد الوسيط الذكي</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="faq"><span>الأسئلة الشائعة</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button><button type="button" class="ws-service-item" data-ws-target="apps"><span>التطبيق وحسابات التواصل</span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button></div>
-</details></div>
-    <button class="ws-hub-notice" type="button" data-ws-target="mosul-guide"><svg class="ws-hub-icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg><span><b>تنويه إلزامي عند تثبيت الطلب</b><small>الفحص أمام المندوب حصراً، أو التصوير قبل التسليم وبعد استلام الطلب عند الرفض.</small></span><svg class="ws-hub-icon ws-item-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></button>
+    <details class="ws-guide-index" id="wsGuideIndex"><summary>فهرس المراحل <span aria-hidden="true">⌄</span></summary><div class="ws-guide-index-grid"><button type="button" data-ws-step="0"><span>1</span>تحميل التطبيق والبدء</button><button type="button" data-ws-step="1"><span>2</span>المواد المسموحة والممنوعة</button><button type="button" data-ws-step="2"><span>3</span>تسجيل أول طلب</button><button type="button" data-ws-step="3"><span>4</span>اختيار الكرتون والتغليف</button><button type="button" data-ws-step="4"><span>5</span>تسليم الطلب لمندوب الاستلام</button><button type="button" data-ws-step="5"><span>6</span>متابعة حالات الطلب</button><button type="button" data-ws-step="6"><span>7</span>المحفظة والفواتير والمحاسبة</button><button type="button" data-ws-step="7"><span>8</span>الطلبات الراجعة ومعالجة المشكلات</button><button type="button" data-ws-step="8"><span>9</span>التواصل وخدمات محافظتك</button></div></details>
+    <div class="ws-lesson-panel"><article class="ws-guide-lesson" data-ws-lesson="0"><h2 tabindex="-1">تحميل التطبيق والبدء</h2><p class="ws-lesson-intro">حمّل تطبيق التاجر المناسب لجهازك. وإذا كان حسابك جاهزاً، سجّل الدخول واحتفظ ببيانات حسابك بأمان.</p><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://apps.apple.com/app/id1602682005" target="_blank" rel="noopener"><span>تحميل التطبيق — iPhone<small>App Store</small></span><span aria-hidden="true">↗</span></a><a class="ws-lesson-link" href="https://play.google.com/store/apps/details?id=com.alwasetmerchant1" target="_blank" rel="noopener"><span>تحميل التطبيق — Android<small>Google Play</small></span><span aria-hidden="true">↗</span></a><a class="ws-lesson-link" href="https://merchant.alwaseet-iq.net/MerchantsPanel/merchant/orders" target="_blank" rel="noopener"><span>لوحة التاجر والحسابات<small>إدارة ومتابعة الطلبات</small></span><span aria-hidden="true">↗</span></a></div><div class="ws-lesson-note">إذا لم يُفعّل حسابك أو تحتاج مساعدة بالتسجيل، تواصل مع مكتب محافظتك أو الكول سنتر 7272.</div><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="branches-offices" aria-expanded="false" aria-controls="branches-offices"><span>أرقام وعناوين مكاتب المحافظات</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="1" hidden><h2 tabindex="-1">المواد المسموحة والممنوعة</h2><p class="ws-lesson-intro">قبل تسجيل أي طلب، تأكّد أن المادة مسموح بنقلها عبر شركة الوسيط. إذا لم تتأكد من التصنيف، استفسر من المكتب قبل الإرسال.</p><ul class="ws-lesson-checks"><li>افحص اسم المادة باستخدام الفاحص الموجود في البوابة.</li><li>اطّلع على الممنوعات والمواد المقيدة وتعليماتها.</li><li>لا ترسل مادة غير واضحة أو غير معتمدة قبل الحصول على توضيح.</li></ul><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="banned" aria-expanded="false" aria-controls="banned"><span>فاحص المواد وقائمة الممنوعات</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="2" hidden><h2 tabindex="-1">تسجيل أول طلب</h2><p class="ws-lesson-intro">الآن تقدر تتعلّم تسجيل طلب جديد من الشرح المعتمد الموجود في البوابة. جهّز معلومات الزبون والطلب قبل البدء.</p><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://www.youtube.com/watch?v=3q5nl7JciOI" target="_blank" rel="noopener"><span>طريقة تسجيل طلب جديد<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a></div><ul class="ws-lesson-checks"><li>تأكد من اسم الزبون ورقم الهاتف والعنوان والمحافظة.</li><li>راجع مبلغ الطلب والملاحظات قبل تثبيته.</li></ul><div class="ws-lesson-note"><b>تنويه تثبيت الطلب:</b> اكتب ملاحظة للمندوب بوضوح: الفحص أمام المندوب حصراً، أو تصوير الطلب قبل التسليم للزبون وبعد الاستلام من الزبون في حال رفض الطلب.</div><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="mosul-guide" aria-expanded="false" aria-controls="mosul-guide"><span>تعليمات مكتب نينوى الأصلية</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="3" hidden><h2 tabindex="-1">اختيار الكرتون والتغليف</h2><p class="ws-lesson-intro">جهّز الشحنة بحيث تصل سليمة، واستخدم مقاس الكرتون المناسب ومواد الحماية اللازمة.</p><ul class="ws-lesson-checks"><li>غلّف القطع القابلة للكسر كل واحدة بشكل منفرد.</li><li>املأ الفراغات وثبّت المحتويات قبل إغلاق الصندوق.</li><li>تأكد من ملصق الشحن والبيانات.</li></ul><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="packaging" aria-expanded="false" aria-controls="packaging"><span>دليل التغليف الآمن</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="cartons" aria-expanded="false" aria-controls="cartons"><span>أحجام الكراتين وحاسبة الأجرة – من الموصل</span><span aria-hidden="true">⌄</span></button></div><div class="ws-lesson-note">أسعار الحاسبة الحالية مبنية على الشحن من الموصل؛ استفسر من مكتب محافظتك عن الأسعار المحلية إن كنت تشحن من مكان آخر.</div></article><article class="ws-guide-lesson" data-ws-lesson="4" hidden><h2 tabindex="-1">تسليم الطلب لمندوب الاستلام</h2><p class="ws-lesson-intro">بعد تجهيز الطلب وتثبيته، اتبع آلية الاستلام المعتمدة لدى مكتب محافظتك.</p><ul class="ws-lesson-checks"><li>جهّز الطلب مغلّفاً وبياناته واضحة.</li><li>نسّق مع مكتب محافظتك لمعرفة آلية الاستلام المحلية.</li><li>راجع حالة الطلب في التطبيق بعد التسليم.</li></ul><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="branches-offices" aria-expanded="false" aria-controls="branches-offices"><span>اختيار مكتب محافظتك من الخريطة</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="5" hidden><h2 tabindex="-1">متابعة حالات الطلب</h2><p class="ws-lesson-intro">تابع رحلة طلبك في التطبيق، من التسجيل والاستلام والفرز إلى التسليم أو الإرجاع.</p><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://www.youtube.com/shorts/2zIT4luZZsU" target="_blank" rel="noopener"><span>طريقة متابعة الطلبات إلكترونياً<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a><a class="ws-lesson-link" href="https://www.youtube.com/shorts/ZO28uwUmN0U" target="_blank" rel="noopener"><span>طريقة معالجة الطلبات إلكترونياً<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a></div><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="order-tracking" aria-expanded="false" aria-controls="order-tracking"><span>شرح حالات الطلب والإجراء المطلوب</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="6" hidden><h2 tabindex="-1">المحفظة والفواتير والمحاسبة</h2><p class="ws-lesson-intro">بعد تسليم الطلبات وتوفر المستحقات، تعلّم طريقة طلب المحاسبة واستلام الفاتورة حسب تعليمات الشركة.</p><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://www.youtube.com/shorts/9U-Pc0ReYEw" target="_blank" rel="noopener"><span>طريقة طلب الحسابات إلكترونياً<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a></div><div class="ws-lesson-note">تأكد من استلام الفاتورة السابقة قبل طلب سحب مبلغ جديد. أوقات الاستلام والتفاصيل المحلية تُؤكَّد مع مكتب محافظتك.</div><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="wallet" aria-expanded="false" aria-controls="wallet"><span>فيديو المحفظة وشرح المحاسبة والفواتير</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="7" hidden><h2 tabindex="-1">الطلبات الراجعة ومعالجة المشكلات</h2><p class="ws-lesson-intro">إذا رجع الطلب أو ظهرت مشكلة، راجع حالته واتبع التعليمات قبل تأكيد الاستلام أو إعادة الإرسال.</p><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://www.youtube.com/watch?v=ox2kxtvaJ4A" target="_blank" rel="noopener"><span>طريقة إعادة إرسال الطلبات الراجعة<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a><a class="ws-lesson-link" href="https://www.youtube.com/shorts/n1IxAsjAnV0" target="_blank" rel="noopener"><span>طريقة طلب الرواجع إلكترونياً<small>شرح يوتيوب</small></span><span aria-hidden="true">↗</span></a></div><ul class="ws-lesson-checks"><li>تحقق من وصول الطلب الراجع ومطابقة محتوياته.</li><li>استلم الراجع فعلياً قبل تأكيد استلامه في التطبيق.</li><li>إذا احتجت تبليغاً، اختر المحافظة التي تخص الطلب.</li></ul><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="wallet" aria-expanded="false" aria-controls="wallet"><span>شرح استلام الطلب الراجع</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="reports-numbers" aria-expanded="false" aria-controls="reports-numbers"><span>تبليغات المحافظات</span><span aria-hidden="true">⌄</span></button></div></article><article class="ws-guide-lesson" data-ws-lesson="8" hidden><h2 tabindex="-1">التواصل وخدمات محافظتك</h2><p class="ws-lesson-intro">أصبحت تعرف مراحل العمل الأساسية. استخدم هذه الروابط والمكاتب كلما احتجت مساعدة أو أردت مراجعة شرح.</p><div class="ws-lesson-tools"><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="branches-offices" aria-expanded="false" aria-controls="branches-offices"><span>خريطة فروع المحافظات</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="reports-numbers" aria-expanded="false" aria-controls="reports-numbers"><span>خريطة تبليغات المحافظات</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="apps" aria-expanded="false" aria-controls="apps"><span>جميع روابط التطبيقات والفيديوهات</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="smart-assistant" aria-expanded="false" aria-controls="smart-assistant"><span>مساعد الوسيط الذكي – يتضمن معلومات نينوى</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="faq" aria-expanded="false" aria-controls="faq"><span>الأسئلة الشائعة – تتضمن معلومات نينوى</span><span aria-hidden="true">⌄</span></button><button class="ws-lesson-tool" type="button" data-ws-lesson-detail="mosul-guide" aria-expanded="false" aria-controls="mosul-guide"><span>دليل مكتب نينوى وأرقام التواصل</span><span aria-hidden="true">⌄</span></button></div><div class="ws-lesson-links"><a class="ws-lesson-link" href="https://www.instagram.com/alwaseet.iq/" target="_blank" rel="noopener"><span>صفحة شركة الوسيط — إنستغرام<small>Instagram الرسمي</small></span><span aria-hidden="true">↗</span></a><a class="ws-lesson-link" href="https://www.facebook.com/alwaseet.iq/" target="_blank" rel="noopener"><span>صفحة شركة الوسيط — فيسبوك<small>Facebook الرسمي</small></span><span aria-hidden="true">↗</span></a></div><div class="ws-lesson-note">للاستفسارات العامة اتصل بالكول سنتر <a href="tel:7272" dir="ltr"><b>7272</b></a>. تعتمد آلية الاستلام والأسعار المحلية على المحافظة، لذلك اختَر المكتب المناسب.</div></article>
+      <div id="wsGuideFinished" class="ws-guide-finished" hidden><h2 tabindex="-1">وصلت إلى نهاية الدليل 🎉</h2><p>تقدر ترجع لأي مرحلة في أي وقت، أو تستخدم الخدمات العامة مباشرة.</p><button type="button" class="ws-guide-next" data-ws-guide-action="services">الخدمات العامة ←</button><button type="button" class="ws-guide-prev" data-ws-guide-action="restart">البدء من جديد</button></div>
+      <div id="wsGuideNav" class="ws-guide-actions"><button type="button" class="ws-guide-prev" data-ws-guide-action="prev">→ السابق</button><button type="button" class="ws-guide-next" data-ws-guide-action="next">التالي ←</button></div>
+    </div>
+  </div>
+  <div id="ws-service-hub" class="view-hidden" aria-label="خدمات الوسيط العامة">
+    <div class="hero ws-hub-top"><h1 id="wsHubTitle">خدمات الوسيط العامة</h1><p>اختر الخدمة التي تحتاجها مباشرة.</p>
+      <div class="ws-direct-grid"><button class="ws-direct-service" type="button" data-ws-target="order-tracking"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h6m-6 4h4"></path></svg><span><b>حالات الطلب</b><small>شرح كل حالة</small></span></button><button class="ws-direct-service" type="button" data-ws-target="wallet"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2H5a2 2 0 0 1 0-4"></path><path d="M21 11h-5a2 2 0 0 0 0 4h5"></path></svg><span><b>محفظة الوسيط</b><small>المحاسبة والفواتير والراجع</small></span></button><button class="ws-direct-service" type="button" data-ws-target="reports-numbers"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-8 8 9 9 0 0 1-3.5-.7L4 20l1.3-4a8 8 0 1 1 14.7-4.5Z"></path><path d="M12 8v4m0 3h.01"></path></svg><span><b>تبليغات المحافظات</b><small>الكول سنتر والواتساب</small></span></button><button class="ws-direct-service" type="button" data-ws-target="branches-offices"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 5.2-8 11-8 11S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.6"></circle></svg><span><b>فروع المحافظات</b><small>الخريطة والأرقام والعناوين</small></span></button></div>
+    </div>
+    <div class="ws-hub-heading"><h2>أدوات ومعلومات التاجر</h2></div>
+    <div class="ws-direct-grid ws-direct-light"><button class="ws-direct-service" type="button" data-ws-target="banned"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"></path><path d="m9 12 2 2 4-4"></path></svg><span><b>فاحص المواد</b><small>المسموحات والممنوعات</small></span></button><button class="ws-direct-service" type="button" data-ws-target="packaging"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4v10l-9 4-9-4Z M3 7l9 4 9-4M12 11v10m-4.5-16 9 4"></path></svg><span><b>دليل التغليف</b><small>تجهيز الشحنات</small></span></button><button class="ws-direct-service" type="button" data-ws-target="cartons"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 7 9-4 9 4v10l-9 4-9-4Z M3 7l9 4 9-4M12 11v10m-4.5-16 9 4"></path></svg><span><b>الكراتين وحاسبة النقل</b><small>الأجور من الموصل</small></span></button><button class="ws-direct-service" type="button" data-ws-target="smart-assistant"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13V11a9 9 0 0 1 18 0v2M3 13a2 2 0 0 1 2-2h2v7H5a2 2 0 0 1-2-2Zm18 0a2 2 0 0 0-2-2h-2v7h2a2 2 0 0 0 2-2ZM19 18v1a2 2 0 0 1-2 2h-4"></path></svg><span><b>المساعد الذكي</b><small>يتضمن معلومات نينوى</small></span></button><button class="ws-direct-service" type="button" data-ws-target="faq"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h6m-6 4h4"></path></svg><span><b>الأسئلة الشائعة</b><small>يتضمن معلومات نينوى</small></span></button><button class="ws-direct-service" type="button" data-ws-target="apps"><svg class="ws-hub-icon " viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 9h10M7 13h6m-6 4h4"></path></svg><span><b>التطبيقات والشروحات</b><small>روابط التحميل والفيديو</small></span></button></div>
+    <button type="button" class="ws-guide-entry" onclick="openNewMerchantGuide()"><span>دليل التاجر الجديد</span><small>التعلّم بالترتيب من البداية ←</small></button>
   </div>
   <div class="hero" id="mosul-guide">
     <div class="hero-top">
@@ -1550,7 +1604,7 @@ main>.ws-greeting{margin-bottom:10px}
         <li>اضغط <b>سحب</b>، وبعدها أكّد بـ «هل أنت متأكد؟».</li>
       </ol>
       <div class="wallet-note">📌 قبل أي سحب جديد، تأكد أنك استلمت الفاتورة السابقة (شوف «استلام الفاتورة» تحت).</div>
-      <div class="wallet-note">⏰ الاستلام من الشركة: من 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً.</div>
+      <div class="wallet-note">⏰ الأوقات المدرجة في دليل نينوى: الاستلام من الشركة من 2 ظهراً إلى 8 مساءً، وعن طريق المندوب قبل الساعة 11 صباحاً. تأكد من مكتب محافظتك.</div>
       <div class="wallet-note">🗑️ تكدر تحذف العملية من «العمليات المالية» قبل موافقة الشركة عليها.</div>
     </div>
     <div class="inv-block" id="wsInvoiceGuide">
@@ -1580,7 +1634,7 @@ main>.ws-greeting{margin-bottom:10px}
       <div class="wallet-warn">⚠️ <b>انتبه:</b> زر «استلام جميع الطلبات من المندوب» يستخدم <b>فقط</b> إذا عدد الطلبات الراجعة كبير وما تكدر تستلمهم طلب طلب بالباركود، <b>وبشرط أن جميع الطلبات الراجعة وصلتك فعلاً</b>. إذا ضغطته وطلب منهم ما وصلك، يضيع الطلب ولا يظهر بالنظام ويصير إشكال به.</div>
       <div class="wallet-note">✅ افحص الطلبات وتأكد من مطابقتها قبل الاستلام. بعد الاستلام يتحول الطلب إلى «تم الإرجاع».</div>
     </div>
-    <a class="wallet-wa" href="#" id="walletWa" target="_blank" rel="noopener">💬 ما كدرت تسحب؟ تواصل وياهم</a>
+    <a class="wallet-wa" href="#" id="walletWa" target="_blank" rel="noopener">💬 ما كدرت تسحب؟ واتساب استعلامات مكتب نينوى</a>
   </section>
 
   <!-- أرقام التبليغات والكول سنتر -->
@@ -1666,7 +1720,7 @@ main>.ws-greeting{margin-bottom:10px}
   </section>
 
   <section id="cartons">
-    <h2>أحجام الكراتين وأسعارها</h2>
+    <h2>أحجام الكراتين وأسعارها</h2><div class="ws-local-scope"><b>بيانات أسعار من الموصل:</b> تُراجع أجرة الشحن الفعلية مع مكتب المحافظة التي ينطلق منها الطلب.</div>
     <p class="sub">كراتين شركة الوسيط المعتمدة ومجسمات 3D بنسب متوازنة داخل الإطار — اسحب لتدوير المجسم.</p>
 
     <div class="box-showcase">
@@ -1756,7 +1810,7 @@ main>.ws-greeting{margin-bottom:10px}
   </section>
 
 <section id="smart-assistant">
-    <h2>🤖 مساعد الوسيط الذكي</h2>
+    <h2>🤖 مساعد الوسيط الذكي</h2><div class="ws-local-scope">يتضمن المساعد معلومات وإرشادات مكتب نينوى؛ للاستفسار عن التفاصيل المحلية الأخرى تواصل مع مكتب المحافظة المعنية.</div>
     <p class="sub">اسأل بلغتك العادية أو باللهجة العراقية، وسنبحث لك في معلومات البوابة والإرشادات العامة الآمنة.</p>
     <div class="assistant-panel">
       <label for="assistantQuestion">شنو تحب تعرف؟</label>
@@ -1777,15 +1831,16 @@ main>.ws-greeting{margin-bottom:10px}
     </div>
   </section>
   <section id="faq">
-    <h2>❓ الأسئلة الشائعة</h2>
+    <h2>❓ الأسئلة الشائعة</h2><div class="ws-local-scope">تتضمن الإجابات معلومات خاصة بمكتب نينوى. تأكد من مكتب محافظتك عند اختلاف الآلية المحلية.</div>
     <div id="faqList"></div>
   </section>
-  <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: 7272 — واتساب واتصال: 07844441486</footer>
+  <div id="wsGuideDetailNav" class="ws-guide-detail-nav view-hidden"><button type="button" class="ws-guide-prev" data-ws-guide-action="close-detail">↑ العودة للمرحلة</button><button type="button" class="ws-guide-next" data-ws-guide-action="next">التالي ←</button></div>
+  <footer><b>شركة الوسيط للتوصيل السريع</b> — الكول سنتر: <a href="tel:7272" dir="ltr">7272</a></footer>
 </main>
 
 <div class="dock">
-  <a class="btn wa" href="https://wa.me/9647844441486" target="_blank" rel="noopener">💬 واتساب</a>
-  <a class="btn call" href="tel:07844441486">📞 اتصال</a>
+  <a class="btn call" href="tel:7272">📞 الكول سنتر 7272</a>
+  <button type="button" class="btn cp" onclick="enterSection('branches-offices')">⌖ مكاتب المحافظات</button>
 </div>
 
 <div id="lb" class="modal-bg" onclick="this.classList.remove('on')"><img id="lbi" alt="معاينة الصورة"></div>
@@ -1866,96 +1921,132 @@ function setGateLock(locked){
 }
 
 const serviceHubId='ws-service-hub';
-const controlledBlocks=[
-  'order-tracking',
-  'wallet',
-  'mosul-guide',
-  'reports-numbers',
-  'branches-offices',
-  'apps',
-  'cartons',
-  'packaging',
-  'banned',
-  'smart-assistant',
-  'faq'
-];
+const controlledBlocks=['order-tracking','wallet','mosul-guide','reports-numbers','branches-offices','apps','cartons','packaging','banned','smart-assistant','faq'];
 const serviceHub=document.getElementById(serviceHubId);
-
+const merchantGuide=document.getElementById('ws-new-merchant-guide');
+const merchantLessons=[...merchantGuide.querySelectorAll('.ws-guide-lesson')];
+const guideDetailNav=document.getElementById('wsGuideDetailNav');
+const guideProvince=document.getElementById('wsGuideProvince');
+const guideIndex=document.getElementById('wsGuideIndex');
+const guideStorageKey='waseet-new-merchant-guide-v1';
+let guideStep=0,guideDetail='',guideFinished=false;
+try{
+  const saved=JSON.parse(localStorage.getItem(guideStorageKey)||'{}');
+  if(Number.isInteger(saved.step)&&saved.step>=0&&saved.step<merchantLessons.length)guideStep=saved.step;
+  if([...guideProvince.options].some(o=>o.value===saved.province))guideProvince.value=saved.province;
+}catch(_){}
+function saveGuide(){
+  try{localStorage.setItem(guideStorageKey,JSON.stringify({step:guideStep,province:guideProvince.value}));}catch(_){}
+}
+function updateGuideProvince(){
+  const note=document.getElementById('wsGuideProvinceNote');
+  const label=guideProvince.options[guideProvince.selectedIndex]?.textContent;
+  note.textContent=guideProvince.value==='nineveh'?'محافظة نينوى: تفاصيل مكتب الموصل وأسعاره متوفرة في الدليل.':guideProvince.value?'المحافظة المختارة: '+label+' — اسأل مكتبها عن آلية الاستلام والأسعار المحلية.':'التعليمات العامة مشتركة، وتختلف التفاصيل المحلية حسب المكتب.';
+}
+updateGuideProvince();
+guideProvince.addEventListener('change',()=>{updateGuideProvince();saveGuide();});
+function pauseHiddenVideos(){
+  controlledBlocks.forEach(id=>{
+    const block=document.getElementById(id);
+    if(block&&block.classList.contains('view-hidden'))block.querySelectorAll('video').forEach(video=>video.pause());
+  });
+}
 function setPortalView(mode,targetId){
-  finishFormation();
-  setGateLock(false);
+  finishFormation();setGateLock(false);
   if(gate)gate.classList.add('hidden-gate');
   document.body.dataset.wsView=mode;
-  if(serviceHub)serviceHub.classList.toggle('view-hidden',mode!=='hub');
+  if(mode!=='guide'){delete document.body.dataset.wsLesson;guideDetail='';}
+  serviceHub.classList.toggle('view-hidden',mode!=='hub');
+  merchantGuide.classList.toggle('view-hidden',mode!=='guide');
   controlledBlocks.forEach(id=>{
-    const el=document.getElementById(id);
-    if(el)el.classList.toggle('view-hidden', mode!=='all'&&(mode!=='section'||id!==targetId));
+    const el=document.getElementById(id);if(el)el.classList.toggle('view-hidden',!(mode==='section'&&id===targetId)&&!(mode==='guide'&&id===guideDetail));
   });
-  ['wsServicesNav','wsAllNav'].forEach((id,index)=>{
-    const button=document.getElementById(id);
-    if(button){
-      if(mode===(index===0?'hub':'all'))button.setAttribute('aria-current','page');
-      else button.removeAttribute('aria-current');
-    }
+  guideDetailNav.classList.toggle('view-hidden',mode!=='guide'||!guideDetail);
+  [['wsServicesNav','hub'],['wsGuideNavLink','guide']].forEach(([id,view])=>{
+    const button=document.getElementById(id);if(button){if(mode===view)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');}
   });
-  window.scrollTo({top:0,behavior:'instant'});
+  pauseHiddenVideos();window.scrollTo({top:0,behavior:'instant'});
 }
-
 function focusPortalContent(node){
   if(!node)return;
   const heading=node.matches('h1,h2,h3')?node:(node.querySelector('h1,h2,h3')||node);
   if(!heading.hasAttribute('tabindex'))heading.setAttribute('tabindex','-1');
   heading.focus({preventScroll:true});
 }
-
-function openServicesHub(resetGroups=false){
-  if(resetGroups&&serviceHub)serviceHub.querySelectorAll('.ws-hub-group[open]').forEach(group=>group.open=false);
-  setPortalView('hub');
-  focusPortalContent(document.getElementById('wsHubTitle'));
+function updateGuideButtons(){
+  merchantGuide.querySelectorAll('[data-ws-lesson-detail]').forEach(b=>b.setAttribute('aria-expanded',String(b.closest('.ws-guide-lesson')===merchantLessons[guideStep]&&b.dataset.wsLessonDetail===guideDetail)));
+  document.querySelectorAll('[data-ws-guide-action="prev"]').forEach(b=>{b.disabled=guideStep===0;});
+  document.querySelectorAll('[data-ws-guide-action="next"]').forEach(b=>{b.textContent=guideStep===merchantLessons.length-1?'إنهاء الدليل ✓':'التالي ←';});
 }
-
+function renderGuide(focus=true){
+  guideDetail='';
+  document.body.dataset.wsLesson=String(guideStep+1);
+  merchantLessons.forEach((lesson,i)=>lesson.hidden=guideFinished||i!==guideStep);
+  document.getElementById('wsGuideFinished').hidden=!guideFinished;
+  document.getElementById('wsGuideNav').hidden=guideFinished;
+  document.getElementById('wsGuideCount').textContent=(guideStep+1)+' / '+merchantLessons.length;
+  document.getElementById('wsGuideProgress').value=guideStep+1;
+  guideIndex.querySelectorAll('[data-ws-step]').forEach(b=>{if(Number(b.dataset.wsStep)===guideStep&&!guideFinished)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+  updateGuideButtons();
+  setPortalView('guide');saveGuide();
+  if(focus)focusPortalContent(guideFinished?document.getElementById('wsGuideFinished'):merchantLessons[guideStep]);
+}
+function openNewMerchantGuide(){guideFinished=false;guideIndex.open=false;renderGuide();}
+function openServicesHub(){setPortalView('hub');focusPortalContent(document.getElementById('wsHubTitle'));}
 function enterSection(targetId,anchorId){
   if(targetId===serviceHubId){openServicesHub();return;}
+  if(targetId==='ws-new-merchant-guide'){openNewMerchantGuide();return;}
   if(!controlledBlocks.includes(targetId))return;
-  const section=document.getElementById(targetId);
-  if(!section)return;
+  const section=document.getElementById(targetId);if(!section)return;
   setPortalView('section',targetId);
   const anchor=anchorId&&document.getElementById(anchorId);
-  if(anchor&&section.contains(anchor)){
-    anchor.scrollIntoView({block:'start',behavior:'instant'});
-    focusPortalContent(anchor);
-  }else{
-    focusPortalContent(section);
+  if(anchor&&section.contains(anchor)){anchor.scrollIntoView({block:'start',behavior:'instant'});focusPortalContent(anchor);}
+  else focusPortalContent(section);
+}
+// Kept as a compatibility route; the old endless all-sections view is replaced by direct service cards.
+function showAllSections(){openServicesHub();}
+function showGuideDetail(target){
+  if(!controlledBlocks.includes(target)||guideFinished||!merchantLessons[guideStep].querySelector('[data-ws-lesson-detail="'+target+'"]'))return;
+  const closing=guideDetail===target;
+  guideDetail=closing?'':target;
+  controlledBlocks.forEach(id=>{const block=document.getElementById(id);if(block)block.classList.toggle('view-hidden',id!==guideDetail);});
+  guideDetailNav.classList.toggle('view-hidden',!guideDetail);
+  updateGuideButtons();pauseHiddenVideos();
+  if(closing){merchantLessons[guideStep].scrollIntoView({block:'start',behavior:'instant'});focusPortalContent(merchantLessons[guideStep]);return;}
+  const block=document.getElementById(target);
+  if(target==='branches-offices'||target==='reports-numbers'){
+    const picker=document.getElementById(target==='branches-offices'?'wsInlineBranchesPicker':'wsInlineReportsPicker');
+    if(picker&&guideProvince.value&&[...picker.options].some(o=>o.value===guideProvince.value)){
+      picker.value=guideProvince.value;
+      picker.dispatchEvent(new Event('change',{bubbles:true}));
+    }
   }
+  if(target==='wallet'&&guideStep===7){const video=block.querySelector('video');if(video)video.pause();const ret=document.getElementById('wsReturnGuide');if(ret){ret.scrollIntoView({block:'start',behavior:'instant'});focusPortalContent(ret);return;}}
+  block.scrollIntoView({block:'start',behavior:'instant'});focusPortalContent(block);
 }
-
-function showAllSections(){
-  setPortalView('all');
-  focusPortalContent(document.getElementById('mosul-guide'));
+function guideAction(action){
+  if(action==='services'){openServicesHub();return;}
+  if(action==='restart'){guideStep=0;guideFinished=false;renderGuide();return;}
+  if(action==='close-detail'){if(guideDetail)showGuideDetail(guideDetail);return;}
+  if(action==='prev'&&guideStep>0)guideStep--;
+  if(action==='next'){if(guideStep<merchantLessons.length-1)guideStep++;else guideFinished=true;}
+  guideIndex.open=false;renderGuide();
 }
-
 function openPortalGate(){
-  finishFormation();
-  setGateLock(true);
-  if(gate){
-    gate.classList.remove('hidden-gate');
-    gate.scrollTop=0;
-    const first=gate.querySelector('.gate-btn');
-    if(first)first.focus({preventScroll:true});
-  }
+  finishFormation();setGateLock(true);
+  if(gate){gate.classList.remove('hidden-gate');gate.scrollTop=0;const first=gate.querySelector('.gate-btn');if(first)first.focus({preventScroll:true});}
+  document.querySelectorAll('video').forEach(v=>v.pause());
 }
-
-if(serviceHub){
-  serviceHub.addEventListener('click',event=>{
-    const button=event.target.closest('button[data-ws-target]');
-    if(button&&serviceHub.contains(button))enterSection(button.dataset.wsTarget,button.dataset.wsAnchor);
-  });
-  // Only one category can be open, even on browsers without details[name] support.
-  const groups=[...serviceHub.querySelectorAll('.ws-hub-group')];
-  groups.forEach(group=>group.addEventListener('toggle',()=>{
-    if(group.open)groups.forEach(other=>{if(other!==group)other.open=false;});
-  }));
-}
+serviceHub.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-ws-target]');if(button&&serviceHub.contains(button))enterSection(button.dataset.wsTarget);
+});
+merchantGuide.addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  if(button.dataset.wsStep!==undefined){guideStep=Number(button.dataset.wsStep);guideFinished=false;guideIndex.open=false;renderGuide();}
+  else if(button.dataset.wsLessonDetail)showGuideDetail(button.dataset.wsLessonDetail);
+  else if(button.dataset.wsGuideAction)guideAction(button.dataset.wsGuideAction);
+});
+guideDetailNav.addEventListener('click',event=>{const button=event.target.closest('button[data-ws-guide-action]');if(button)guideAction(button.dataset.wsGuideAction);});
 
 if(gate && !matchMedia('(prefers-reduced-motion:reduce)').matches){
   gate.addEventListener('pointermove', e=>{
@@ -2460,8 +2551,8 @@ const faqData=[
   {q:"أريد أبلغ عن مشكلة بطلب، شسوي؟", a:"من قسم أرقام التبليغات، استخدم «تبليغ جاهز على الواتساب»: اكتب رقم الوصل واختر المحافظة ونوع المشكلة."},
   {q:"أكدر أشحن موبايل أو لابتوب أو آيباد؟", a:"يمنع شحنها كطلبات تجارية. تشحن فقط كطلب شخصي وعلى مسؤولية المرسل الكاملة، مع إبلاغ الإدارة مسبقاً."},
   {q:"إذا انكسر الطلب بسبب سوء التغليف؟", a:"الشركة تخلي مسؤوليتها عن أي ضرر يلحق بالطلبات غير الملتزمة بمعايير التغليف الآمن."},
-  {q:"شلون أسجل كتاجر جديد؟", a:"تابع <a href='https://www.youtube.com/watch?v=3q5nl7JciOI' target='_blank' rel='noopener'>رابط الشرح على يوتيوب</a> الموجود بالتفاصيل."},
-  {q:"شوكت أستلم مبالغ طلباتي؟", a:"من الشركة: من الساعة 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً. <a href='#' onclick=\"enterSection('wallet');return false\">شاهد شرح المحفظة بالفيديو</a>"},
+  {q:"شلون أسجل كتاجر جديد؟", a:"إذا تحتاج تسجيل أو تفعيل حساب التاجر، تواصل مع مكتب محافظتك. وبعد الدخول، شاهد <a href='https://www.youtube.com/watch?v=3q5nl7JciOI' target='_blank' rel='noopener'>شرح تسجيل طلب جديد</a>."},
+  {q:"شوكت أستلم مبالغ طلباتي؟", a:"حسب الأوقات المدرجة لدليل نينوى: من الشركة من الساعة 2 ظهراً إلى 8 مساءً، وعن طريق المندوب قبل الساعة 11 صباحاً. تأكد من مكتب محافظتك. <a href='#' onclick=\"enterSection('wallet');return false\">شاهد شرح المحفظة بالفيديو</a>"},
   {q:"كم يستغرق التوصيل لبغداد وللمحافظات؟", a:"من 18 إلى 24 ساعة، ما عدا الظروف القاهرة الخارجة عن إرادة الشركة مثل حوادث الطرق والازدحامات وغيرها."},
   {q:"إذا الزبون رفض الطلب، شنو يصير وكم الأجرة؟", a:"إذا وصل المندوب للزبون ورفض الطلب لأي سبب، يطلب المندوب أجور النقل مقابل قطعه المسافة للزبون."},
   {q:"شوكت يرجعلي الراجع؟", a:"الطلبات الراجعة تستغرق من 5 إلى 7 أيام."},
@@ -2493,7 +2584,7 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
     {q:'شلون اغلف شاشة حتى ما تنكسر',a:'للتغليف الآمن: استخدم طبقة حماية ناعمة حول الشاشة، ثم ضعها داخل كرتون متين مع حشوات تملأ الفراغات من جميع الجهات، وثبّت المحتوى حتى لا يتحرك. هذه إرشادات عامة ولا تعني ضمان قبول الشحنة أو التعويض عنها؛ تُطبق شروط الشركة ومعايير التغليف المعتمدة.'},
     {q:'شلون اغلف الزجاج والمواد القابلة للكسر',a:'لفّ كل قطعة على حدة بمواد مبطنة، وافصل القطع عن بعضها، واملأ الفراغات داخل صندوق قوي. ضع تنبيهاً واضحاً «قابل للكسر». قبول الشحنة يبقى خاضعاً لسياسة الشركة.'},
     {q:'شلون احسب حجم الكارتون',a:'اضرب الطول × العرض × الارتفاع بالسنتيمتر لتحصل على الحجم بالسنتيمتر المكعب. يمكنك استخدام حاسبة حجم الطلب وأجرة النقل الموجودة في قسم أحجام الكراتين.'},
-    {q:'شلون اتواصل ويا الشركة',a:'يمكنك التواصل مع الكول سنتر على الرقم 7272 أو واتساب واتصال 07844441486، كما تجد أرقام المكاتب والتبليغات ضمن أقسام البوابة.'},
+    {q:'شلون اتواصل ويا الشركة',a:'يمكنك التواصل مع الكول سنتر على الرقم 7272. رقم واتساب واتصال مكتب نينوى 07844441486؛ تجد أرقام بقية المكاتب والتبليغات في خريطة المحافظات.'},
     {q:'هل اشحن مواد خطرة او كيميائية',a:'لا تعتمد على هذا المساعد لتحديد سلامة مادة غير واضحة. استخدم فاحص المواد في البوابة؛ وإذا ظهرت نتيجة «اسأل المكتب» فلا ترسل المادة قبل الحصول على تأكيد من الشركة.'}
   ];
   const companyItems=faqData.filter(f=>f.a&&f.a.trim()).map(f=>({q:f.q,a:f.a}));
@@ -2506,7 +2597,7 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
   function render(item,warning=false){output.classList.toggle('is-warning',warning);output.innerHTML=`<b>${warning?'لم نعثر على إجابة مؤكدة':'وجدت لك هذه المعلومة'}</b><p>${item}</p>`;}
   function answer(){const q=input.value.trim();if(q.length<3){render('اكتب سؤالك بشكل أوضح حتى أتمكن من البحث.',true);return;}const ranked=knowledge.map(item=>({item,score:score(q,item)})).sort((a,b)=>b.score-a.score);const best=ranked[0];
     if(best&&best.score>=.34){render(best.item.a,false);return;}
-    render('ما عندي معلومة مؤكدة عن هذا السؤال حالياً. حتى لا أعطيك جواباً غير صحيح، يرجى التواصل مع المكتب على 7272 أو واتساب 07844441486.',true);
+    render('ما عندي معلومة مؤكدة عن هذا السؤال حالياً. حتى لا أعطيك جواباً غير صحيح، يرجى الاتصال بالكول سنتر 7272 أو اختيار مكتب محافظتك من خريطة الفروع. استعلامات نينوى عبر واتساب 07844441486.',true);
   }
   ask.addEventListener('click',answer);input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();answer();}});
   document.querySelectorAll('.assistant-examples [data-question]').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.question;answer();}));
