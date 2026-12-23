@@ -1246,6 +1246,51 @@ button.ws-heritage-tile:hover,button.ws-heritage-tile:focus-visible{
   .ws-inline-map .ws-inline-results{scroll-margin-top:83px}
 }
 </style>
+<style id="ws-compact-gate-style">
+/* بطاقات بوابة التاجر: صفان على الهاتف، وأربعة أعمدة على الشاشات الواسعة. */
+#portalGate{padding:14px;overflow-x:hidden}
+#portalCard{padding:22px 16px;max-width:535px}
+html[data-ws-season] #portalCard{padding-top:24px}
+#portalCard .portal-badge{margin-bottom:8px}
+#portalCard h1{font-size:clamp(19px,5vw,24px);margin-top:6px}
+#portalCard .tag{margin:3px 0 13px}
+#portalCard .gate-choices{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:center;
+}
+#portalCard .gate-btn{
+  min-width:0;min-height:104px;position:relative;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px;
+  padding:10px 8px;text-align:center;border-radius:16px;
+}
+#portalCard .gate-btn>span:first-child{
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+#portalCard .gate-btn b{font-size:clamp(13px,3.6vw,15px);line-height:1.45}
+#portalCard .gate-btn small{font-size:12px;line-height:1.45;overflow-wrap:break-word}
+#portalCard .gate-btn>span:nth-child(2){
+  order:-1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  line-height:1;font-size:16px;flex:none;
+}
+#portalCard .gate-btn:focus-visible{
+  outline:2px solid var(--amber-l);outline-offset:3px;
+}
+#portalCard .ws-gift{width:30px;height:32px}
+#portalCard .ws-heritage-link{margin-top:12px;padding:7px 12px;font-size:12.5px;min-height:38px}
+#portalCard .ws-map-gate-link{margin-inline-start:6px}
+@media(min-width:760px){
+  #portalCard{max-width:850px;padding-inline:22px}
+  #portalCard .gate-choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  #portalCard .gate-btn{min-height:112px;padding-inline:10px}
+}
+@media(max-width:360px){
+  #portalGate{padding:9px}
+  #portalCard{padding-inline:10px}
+  #portalCard .gate-choices{gap:8px}
+  #portalCard .gate-btn{padding-inline:6px}
+  #portalCard .gate-btn small{font-size:11.5px}
+  #portalCard .ws-heritage-link{padding-inline:8px;font-size:11.5px}
+}
+</style>
 </head>
 <body class="gate-active">
 
@@ -1278,32 +1323,32 @@ button.ws-heritage-tile:hover,button.ws-heritage-tile:focus-visible{
     <div class="gate-choices">
       <button type="button" class="gate-btn primary" onclick="enterSection('mosul-guide')">
         <span>
-          <b>الدليل الرقمي الخاص بمكتب الموصل</b>
-          <small>التطبيقات، إنستغرام وفيسبوك، شروحات يوتيوب، الكراتين 3D، التغليف، والممنوعات</small>
+          <b>الدليل الرقمي</b>
+          <small>دليل مكتب الموصل وخدماته</small>
         </span>
         <span>←</span>
       </button>
 
       <button type="button" class="gate-btn" onclick="enterSection('wallet')">
         <span>
-          <b>💰 كيف أطلب المحاسبة (محفظة الوسيط)</b>
-          <small>فيديو رسمي، خطوات سحب المبلغ، واستلام الطلب الراجع من المندوب</small>
+          <b>محفظة الوسيط</b>
+          <small>المحاسبة والسحب والراجع</small>
         </span>
         <span>←</span>
       </button>
 
       <button type="button" class="gate-btn" onclick="enterSection('reports-numbers')">
         <span>
-          <b>أرقام تبليغات المحافظات والكول سنتر</b>
-          <small>الكول سنتر 7272، بغداد، VIP، وتبليغات جميع المحافظات (اتصال وواتساب)</small>
+          <b>تبليغات المحافظات</b>
+          <small>اتصال وواتساب · 7272</small>
         </span>
         <span>←</span>
       </button>
 
       <button type="button" class="gate-btn" onclick="enterSection('branches-offices')">
         <span>
-          <b>أرقام وعناوين مكاتب المحافظات</b>
-          <small>فروع البصرة، أربيل، السليمانية، دهوك، نينوى وباقي المحافظات (اتصال وواتساب)</small>
+          <b>فروع المحافظات</b>
+          <small>العناوين وأرقام التواصل</small>
         </span>
         <span>←</span>
       </button>
@@ -2973,8 +3018,8 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
       const header=el('div','ws-inline-heading');
       const symbol=el('span','ws-inline-symbol','⌖');symbol.setAttribute('aria-hidden','true');
       const heading=el('div');
-      const title=el('h3','ws-inline-title','اختر محافظتك من الخريطة');title.id=prefix+'Title';
-      heading.append(title,el('p','',isBranches?'اضغط على المعلم التاريخي لمحافظتك حتى تظهر الفروع والعناوين وأرقام التواصل.':'اضغط على المعلم التاريخي لمحافظتك حتى تظهر أرقام التبليغات ووسائل التواصل.'));
+      const title=el('h3','ws-inline-title','اختر المحافظة التي تريدها');title.id=prefix+'Title';
+      heading.append(title,el('p','',isBranches?'اضغط على معلم المحافظة التي تريدها حتى تظهر الفروع والعناوين وأرقام التواصل.':'اضغط على معلم المحافظة التي تريدها حتى تظهر أرقام التبليغات ووسائل التواصل.'));
       header.append(symbol,heading);
       const layout=el('div','ws-bmap-layout ws-inline-layout');
       const box=el('div','ws-bmap-mapbox ws-inline-mapbox');
