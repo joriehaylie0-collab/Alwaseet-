@@ -662,6 +662,13 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .shot .hl{position:absolute;border:3px solid #f5a524;border-radius:12px;box-shadow:0 0 0 3px rgba(245,165,36,.28),0 0 14px 2px rgba(245,165,36,.7);animation:hlPulse 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes hlPulse{50%{box-shadow:0 0 0 7px rgba(245,165,36,.12),0 0 20px 5px rgba(245,165,36,.9)}}
 @media(prefers-reduced-motion:reduce){.shot .hl{animation:none}}
+.inv-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.inv-block h3{color:var(--blue);font-size:16px;margin-bottom:8px}
+.inv-block ol{padding-right:20px;display:grid;gap:6px}
+.inv-btns{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.pill{padding:7px 14px;border-radius:10px;color:#fff;font:700 14px Cairo,sans-serif}
+.pill-o{background:#f5a524}.pill-g{background:#22b866}
+.inv-img{display:block;margin:12px 0;text-align:center}.inv-img img{width:100%;border-radius:12px;border:1px solid var(--line)}.inv-img small{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body class="gate-active">
@@ -788,8 +795,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <div class="wallet-steps">
       <h3>الدخول للمحفظة (بإحدى طريقتين)</h3>
       <ol>
-        <li>من الصفحة الرئيسية اختر <b>الفواتير</b>، ثم <b>تسوية حسابي إلى المحفظة</b>.</li>
-        <li>أو افتح القائمة (☰ أسفل اليمين) واختر <b>محفظة التاجر</b>.</li>
+        <li>من الشريط السفلي (أسفل اليسار) اختر <b>الفواتير</b>، ثم <b>تسوية حسابي إلى المحفظة</b>.</li>
+        <li>أو بعد التسوية ارجع للرئيسية واضغط <b>حسابي</b>، أو افتح القائمة (☰ أسفل اليمين) واختر <b>محفظة التاجر</b>.</li>
       </ol>
       <h3>سحب المبلغ</h3>
       <ol start="3">
@@ -800,6 +807,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       </ol>
       <div class="wallet-note">⏰ الاستلام من الشركة: من 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً.</div>
       <div class="wallet-note">🗑️ تكدر تحذف العملية من «العمليات المالية» قبل موافقة الشركة عليها.</div>
+    </div>
+    <div class="inv-block">
+      <h3>🧾 استلام الفاتورة والمبلغ المالي</h3>
+      <p class="inv-btns"><span class="pill pill-o">سحب مبلغ مالي</span><span class="pill pill-g">استلام مبلغ مالي</span></p>
+      <ol>
+        <li>افتح <b>حسابي</b> من الصفحة الرئيسية، تظهر لك المحفظة بزرين.</li>
+        <li><b>للسحب:</b> اضغط الزر <b>الأصفر</b> «سحب مبلغ مالي».</li>
+        <li><b>عند وصول الفاتورة:</b> اضغط الزر <b>الأخضر</b> «استلام مبلغ مالي».</li>
+        <li>صوّر <b>باركود الفاتورة</b> بالكاميرا، ويتم تسجيل الاستلام.</li>
+      </ol>
+      <a class="inv-img" href="invoice-guide.jpg" target="_blank"><img src="invoice-guide.jpg" alt="شرح حسابي ومحفظة التاجر" loading="lazy"><small>اضغط على الصورة لتكبيرها</small></a>
+      <div class="wallet-note">🟡 الأصفر للسحب 🟢 الأخضر للاستلام، لا تخلط بينهم.</div>
     </div>
     <div class="ret-block">
       <h3>📦 استلام الطلب الراجع من المندوب</h3>
