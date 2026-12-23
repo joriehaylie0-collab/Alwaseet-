@@ -1191,6 +1191,60 @@ button.ws-heritage-tile:hover,button.ws-heritage-tile:focus-visible{
 }
 @media(max-width:370px){.ws-map-gate-link{margin-inline-start:0}.ws-bmap-head p{font-size:11px}.ws-bmap-actions{gap:5px}}
 @media(prefers-reduced-motion:reduce){.ws-bmap-pin *,button.ws-heritage-tile{transition:none!important}}
+/* ===== اختيار المحافظة من داخل دليل الفروع والتبليغات ===== */
+.ws-inline-map{
+  direction:rtl;box-sizing:border-box;margin:15px 0 20px;min-width:0;
+  border:1px solid rgba(246,202,117,.67);border-radius:20px;
+  background:radial-gradient(ellipse at 20% 0,rgba(54,110,175,.28),transparent 65%),linear-gradient(140deg,#173d74,#0c2b56 56%,#0b2147);
+  color:#f6f9ff;box-shadow:0 10px 28px rgba(4,19,44,.17);overflow:hidden;
+}
+.ws-inline-heading{
+  padding:16px 18px;display:flex;gap:12px;align-items:center;
+  border-bottom:1px solid rgba(249,214,147,.27);
+}
+.ws-inline-symbol{
+  width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;
+  font-size:29px;line-height:1;background:#ffdea0;color:#173b6c;box-shadow:0 4px 12px rgba(0,0,0,.17)
+}
+.ws-inline-map .ws-inline-title{font:800 clamp(17px,3.9vw,23px)/1.4 Cairo,Tajawal,sans-serif;color:#ffe0a1;margin:0}
+.ws-inline-heading p{font:500 13px/1.65 Tajawal,sans-serif;color:#e2ebfa;margin:4px 0 0}
+.ws-inline-map .ws-inline-layout{padding:14px;gap:15px;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);align-items:start}
+.ws-inline-map .ws-inline-mapbox{position:relative;top:auto;scroll-margin-top:95px;padding:9px 11px 12px}
+.ws-inline-map .ws-bmap-svg{margin:0 auto 8px}
+.ws-inline-map .ws-bmap-selected{margin:0 0 12px}
+.ws-inline-map .ws-bmap-select{margin:0;max-width:none}
+.ws-inline-map .ws-inline-results{scroll-margin-top:90px}
+.ws-inline-await{
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:9px;min-height:225px;
+  padding:24px 18px;text-align:center;border:1px dashed rgba(255,216,139,.35);border-radius:17px;
+  background:rgba(6,22,49,.24);
+}
+.ws-inline-await-icon{display:grid;place-items:center;width:51px;height:51px;border-radius:50%;font-size:35px;color:#ffdf9c;background:rgba(255,219,148,.11)}
+.ws-inline-await h4{font:800 17px/1.4 Cairo,sans-serif;color:#ffdf9c;margin:0}
+.ws-inline-await p{font:500 13px/1.7 Tajawal,sans-serif;color:#d1e1f7;margin:0;max-width:280px}
+.ws-inline-map .ws-bmap-summary h3{color:#ffe0a0}
+.ws-inline-map .ws-bmap-summary p{color:#e5edf9}
+.ws-inline-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ws-inline-controls[hidden]{display:none!important}
+.ws-inline-secondary{
+  color:#ffdfa0;background:rgba(255,216,141,.09);border:1px solid rgba(255,216,141,.38);
+  border-radius:10px;padding:8px 13px;font:700 12px/1.4 Cairo,Tajawal,sans-serif;cursor:pointer
+}
+.ws-inline-change{display:none}
+.ws-inline-directory-title{font:800 15px/1.5 Cairo,Tajawal,sans-serif;color:inherit;margin:18px 1px 9px}
+#branches-offices .ws-inline-directory-title{color:#ffe0a0}
+#reports-numbers .ws-inline-directory-title{color:var(--blue-d,#173b70)}
+.ws-inline-map :is(button,a,select):focus-visible{outline:2px solid #ffc563;outline-offset:2px}
+@media(max-width:760px){
+  .ws-inline-map .ws-inline-layout{grid-template-columns:minmax(0,1fr);padding:11px;gap:11px}
+  .ws-inline-heading{padding:13px 12px;gap:10px}
+  .ws-inline-map .ws-bmap-svg{max-width:390px}
+  .ws-inline-await{min-height:0;padding:14px 10px;gap:6px}
+  .ws-inline-await-icon{display:none}
+  .ws-inline-await h4{font-size:15px}
+  .ws-inline-change{display:inline-block}
+  .ws-inline-map .ws-inline-results{scroll-margin-top:83px}
+}
 </style>
 </head>
 <body class="gate-active">
@@ -2753,12 +2807,6 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
       const navMap=btn('ws-map-nav','خريطة الفروع');navMap.setAttribute('aria-haspopup','dialog');
       nav.insertBefore(navMap,nav.lastElementChild);navMap.addEventListener('click',()=>openMap(null,navMap));
     }
-    [['branchSearch','◈ عرض الفروع على الخريطة'],['repSearch','◈ اختيار محافظة من الخريطة']].forEach(([id,label])=>{
-      const anchor=doc.getElementById(id);
-      if(!anchor)return;
-      const entry=btn('ws-map-entry',label);entry.setAttribute('aria-haspopup','dialog');
-      anchor.parentNode.insertBefore(entry,anchor);entry.addEventListener('click',()=>openMap(null,entry));
-    });
 
     const mapDialog=el('dialog','ws-branch-map-dialog');mapDialog.id='wsInteractiveIraqMap';mapDialog.setAttribute('aria-labelledby','wsBmapTitle');
     const headMap=el('div','ws-bmap-head');
@@ -2916,6 +2964,115 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
       const r=mapDialog.getBoundingClientRect();
       if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeMap();
     });
+    // خريطتان داخل القسمين، لكل خريطة اختيار مستقل ونتائج متخصصة.
+    function mountInlineMap(mode,anchor,directory){
+      if(!anchor||!anchor.parentNode)return;
+      const isBranches=mode==='branches', prefix=isBranches?'wsInlineBranches':'wsInlineReports';
+      const panel=el('div','ws-inline-map');panel.id=prefix;
+      panel.setAttribute('aria-labelledby',prefix+'Title');
+      const header=el('div','ws-inline-heading');
+      const symbol=el('span','ws-inline-symbol','⌖');symbol.setAttribute('aria-hidden','true');
+      const heading=el('div');
+      const title=el('h3','ws-inline-title','اختر محافظتك من الخريطة');title.id=prefix+'Title';
+      heading.append(title,el('p','',isBranches?'اضغط على المعلم التاريخي لمحافظتك حتى تظهر الفروع والعناوين وأرقام التواصل.':'اضغط على المعلم التاريخي لمحافظتك حتى تظهر أرقام التبليغات ووسائل التواصل.'));
+      header.append(symbol,heading);
+      const layout=el('div','ws-bmap-layout ws-inline-layout');
+      const box=el('div','ws-bmap-mapbox ws-inline-mapbox');
+      const chooserLabel=el('label','ws-bmap-pick','أو اختر اسم المحافظة من القائمة');chooserLabel.htmlFor=prefix+'Picker';
+      const chooser=el('select','ws-bmap-select');chooser.id=prefix+'Picker';
+      const placeholder=el('option','','اختر المحافظة');placeholder.value='';chooser.append(placeholder);
+      landmarks.forEach(place=>{const option=el('option','',place.province);option.value=place.key;chooser.append(option);});
+      const svg=svgNode('svg',{class:'ws-bmap-svg',viewBox:'-16 -10 394 384',role:'group','aria-label':'خريطة العراق: اضغط على معلم المحافظة للاختيار'});
+      const defs=svgNode('defs'),fill=svgNode('linearGradient',{id:prefix+'Fill',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});
+      [['0%','#285990'],['100%','#0c2b56']].forEach(([offset,color])=>fill.append(svgNode('stop',{offset,'stop-color':color})));
+      const edge=svgNode('linearGradient',{id:prefix+'Edge',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});
+      [['0%','#e8bc66'],['33%','#fff0b8'],['70%','#c6974a'],['100%','#efce84']].forEach(([offset,color])=>edge.append(svgNode('stop',{offset,'stop-color':color})));
+      defs.append(fill,edge);svg.append(defs);
+      if(bd)svg.append(svgNode('path',{d:bd.getAttribute('d'),fill:'url(#'+prefix+'Fill)',stroke:'url(#'+prefix+'Edge)','stroke-width':2.1,'stroke-linejoin':'round','aria-hidden':'true'}));
+      const inlinePins=new Map();
+      landmarks.forEach(place=>{
+        const pin=svgNode('g',{class:'ws-bmap-pin',role:'button',tabindex:'0','aria-pressed':'false','aria-label':place.province+' — '+place.landmark});
+        const tip=svgNode('title');tip.textContent=place.province+' — '+place.landmark;
+        const size=place.size*.94;
+        pin.append(tip,svgNode('circle',{class:'ws-bmap-hit',cx:place.x,cy:place.y,r:Math.max(17.5,size*.51)}),svgNode('image',{x:place.x-size/2,y:place.y-size/2,width:size,height:size,href:assets[place.key],preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'}));
+        svg.append(pin);inlinePins.set(place.key,pin);
+        pin.addEventListener('click',()=>choose(place.key,true));
+        pin.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(place.key,true);}});
+      });
+      const status=el('div','ws-bmap-selected');status.setAttribute('role','status');
+      const statusName=el('b','','لم يتم الاختيار');
+      status.append(el('span','','المحافظة المختارة'),statusName);
+      box.append(svg,status,chooserLabel,chooser,el('p','ws-bmap-mapnote','مواضع المعالم تقريبية لتسهيل اختيار المحافظة.'));
+      const results=el('div','ws-bmap-detail ws-inline-results');
+      results.setAttribute('aria-label',isBranches?'فروع المحافظة المختارة':'تبليغات المحافظة المختارة');
+      const controls=el('div','ws-inline-controls');
+      const reset=btn('ws-inline-secondary','إلغاء الاختيار');
+      reset.addEventListener('click',()=>{choose('',false);box.scrollIntoView({block:'start',behavior:smooth()});chooser.focus({preventScroll:true});});
+      const change=btn('ws-inline-secondary ws-inline-change','↑ تغيير المحافظة');
+      change.addEventListener('click',()=>{box.scrollIntoView({block:'start',behavior:smooth()});chooser.focus({preventScroll:true});});
+      controls.append(reset,change);
+      const content=el('div','ws-inline-content');
+      results.append(content,controls);
+      layout.append(box,results);panel.append(header,layout);anchor.parentNode.insertBefore(panel,anchor);
+
+      // البحث والدليل الأصليان يظلان متاحين كما كانا، حتى بعد اختيار محافظة.
+      if(directory){
+        const fullTitle=el('div','ws-inline-directory-title',isBranches?'دليل جميع الفروع':'دليل أرقام التبليغات');
+        directory.parentNode.insertBefore(fullTitle,directory);
+      }
+      function choose(key,move){
+        const place=byKey.get(key);
+        chooser.value=place?key:'';
+        statusName.textContent=place?place.province:'لم يتم الاختيار';
+        inlinePins.forEach((p,k)=>{const on=!!place&&k===key;p.classList.toggle('active',on);p.setAttribute('aria-pressed',String(on));});
+        content.replaceChildren();controls.hidden=!place;
+        if(!place){
+          const empty=el('div','ws-inline-await');
+          const icon=el('span','ws-inline-await-icon','⌖');icon.setAttribute('aria-hidden','true');
+          empty.append(icon,el('h4','','وين تحب تتواصل؟'),el('p','',isBranches?'اختر المحافظة من الخريطة، وسنعرض لك الفروع المتوفرة فيها مباشرة.':'اختر المحافظة من الخريطة، وستظهر لك أرقام التبليغات الخاصة بها مباشرة.'));
+          content.append(empty);return;
+        }
+        const summary=el('div','ws-bmap-summary');
+        const img=el('img');img.src=assets[key];img.alt='';
+        const summaryCopy=el('div','ws-bmap-summary-copy');
+        const count=el('div','ws-bmap-counts');
+        count.append(el('span','',isBranches?place.offices.length+' فرع مدرج':place.report?place.report.phones.length+' رقم تبليغ':place.special?'استفسارات طلبات بغداد':'لا توجد أرقام مدرجة'));
+        summaryCopy.append(el('h3','',place.province),el('p','',place.landmark),count);
+        summary.append(img,summaryCopy);content.append(summary);
+        const found=section(isBranches?'فروع '+place.province:place.special?'استفسارات طلبات بغداد':'أرقام تبليغات '+place.province);
+        if(isBranches){
+          if(place.offices.length)place.offices.forEach(b=>found.append(officeCard(b)));
+          else{
+            found.append(el('p','ws-bmap-no-data','لا توجد بيانات فروع مدرجة لهذه المحافظة في الدليل الحالي.'));
+            if(place.special)found.append(reportCard(place.special.phone,place.special.name,place.special.wa||false));
+            else if(generalPhone)found.append(aLink('ws-bmap-action ws-bmap-call','استفسر من الكول سنتر '+generalPhone,'tel:'+digits(generalPhone)));
+          }
+        }else if(place.report){
+          place.report.phones.forEach((p,i)=>found.append(reportCard(p,i===0?place.report.gov:'')));
+          const start=btn('ws-bmap-report-start','إنشاء تبليغ جاهز لهذه المحافظة ←');
+          start.addEventListener('click',()=>{
+            const gov=doc.getElementById('qGov'),order=doc.getElementById('qOrder');
+            if(gov)gov.value=String(place.reportsIndex);
+            if(order){order.scrollIntoView({block:'center',behavior:smooth()});order.focus({preventScroll:true});}
+          });found.append(start);
+        }else if(place.special){
+          found.append(reportCard(place.special.phone,place.special.name,place.special.wa||false));
+          found.append(el('p','ws-bmap-no-data','تواصل مع رقم استفسارات بغداد مباشرة؛ لا يوجد نموذج تبليغ جاهز لبغداد في الدليل الحالي.'));
+        }else{
+          found.append(el('p','ws-bmap-no-data','لا يوجد رقم تبليغ مدرج لهذه المحافظة في الدليل الحالي.'));
+          if(generalPhone)found.append(aLink('ws-bmap-action ws-bmap-call','الكول سنتر '+generalPhone,'tel:'+digits(generalPhone)));
+        }
+        content.append(found);
+        if(move&&matchMedia('(max-width:760px)').matches)requestAnimationFrame(()=>results.scrollIntoView({block:'start',behavior:smooth()}));
+      }
+      chooser.addEventListener('change',()=>choose(chooser.value,true));
+      choose('',false);
+    }
+    const branchSearch=doc.getElementById('branchSearch');
+    const reportSearch=doc.getElementById('repSearch');
+    const reportOrder=doc.getElementById('qOrder');
+    mountInlineMap('branches',branchSearch,branchSearch);
+    mountInlineMap('reports',reportOrder&&reportOrder.parentNode,reportSearch);
     return {open:(key,opener)=>openMap(key,opener),launch:launchMap};
   }
   const interactiveMap=mountInteractiveMap();
