@@ -669,6 +669,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .pill{padding:7px 14px;border-radius:10px;color:#fff;font:700 14px Cairo,sans-serif}
 .pill-o{background:#f5a524}.pill-g{background:#22b866}
 .inv-img{display:block;margin:12px 0;text-align:center}.inv-img img{width:100%;border-radius:12px;border:1px solid var(--line)}.inv-img small{color:var(--muted);font-size:12px}
+.inv-alert{background:#dc2626;color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;display:grid;gap:4px;font-size:14.5px;line-height:1.7;box-shadow:0 6px 16px rgba(220,38,38,.35);border:2px solid #fecaca}
+.inv-alert b:first-child{font:800 16px Cairo,sans-serif}
 </style>
 </head>
 <body class="gate-active">
@@ -805,11 +807,17 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
         <li>اختر <b>كيف تريد التحاسب؟</b>: مع المندوب أو مع الشركة.</li>
         <li>اضغط <b>سحب</b>، وبعدها أكّد بـ «هل أنت متأكد؟».</li>
       </ol>
+      <div class="wallet-note">📌 قبل أي سحب جديد، تأكد أنك استلمت الفاتورة السابقة (شوف «استلام الفاتورة» تحت).</div>
       <div class="wallet-note">⏰ الاستلام من الشركة: من 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً.</div>
       <div class="wallet-note">🗑️ تكدر تحذف العملية من «العمليات المالية» قبل موافقة الشركة عليها.</div>
     </div>
     <div class="inv-block">
       <h3>🧾 استلام الفاتورة والمبلغ المالي</h3>
+      <div class="inv-alert" role="alert">
+        <b>🚨 تحذير مهم</b>
+        <span>استلام الفاتورة خطوة <b>ضرورية جداً</b>. إذا لم تستلم فاتورتك الحالية، <b>لن تستطيع سحب أي مبلغ مالي</b> لأن عندك فاتورة سابقة غير مستلمة.</span>
+      </div>
+      <div class="wallet-warn">❗ <b>مهم جداً:</b> استلام الفاتورة خطوة ضرورية. إذا ما استلمت فاتورتك الحالية، <b>ما تكدر تسحب مبلغ مالي جديد</b>، لأن أكو فاتورة سابقة لم تُستلم.</div>
       <p class="inv-btns"><span class="pill pill-o">سحب مبلغ مالي</span><span class="pill pill-g">استلام مبلغ مالي</span></p>
       <ol>
         <li>افتح <b>حسابي</b> من الصفحة الرئيسية، تظهر لك المحفظة بزرين.</li>
