@@ -672,6 +672,122 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .inv-alert{background:#dc2626;color:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;display:grid;gap:4px;font-size:14.5px;line-height:1.7;box-shadow:0 6px 16px rgba(220,38,38,.35);border:2px solid #fecaca}
 .inv-alert b:first-child{font:800 16px Cairo,sans-serif}
 </style>
+<style id="ws-season-style">
+/* ===== أجواء الميلاد ورأس السنة — مستقلة عن تصميم البوابة ===== */
+.ws-festive-layer{
+  position:fixed;inset:0;z-index:261;overflow:hidden;pointer-events:none;
+  direction:ltr;contain:strict
+}
+.ws-snowflake{
+  position:absolute;top:-22px;left:var(--x);
+  font:400 var(--size)/1 Arial,sans-serif;color:#f8fcff;
+  opacity:0;text-shadow:0 0 3px rgba(44,102,171,.65),0 0 9px rgba(213,233,255,.65);
+  animation:wsSnowDrift var(--speed) var(--delay) linear infinite;
+  will-change:transform,opacity
+}
+@keyframes wsSnowDrift{
+  0%{transform:translate3d(0,-16px,0) rotate(0);opacity:0}
+  10%{opacity:var(--alpha)}
+  85%{opacity:var(--alpha)}
+  100%{transform:translate3d(var(--drift),calc(100vh + 40px),0) rotate(150deg);opacity:0}
+}
+.ws-greeting{
+  color:#ffe6aa;font:800 clamp(14px,3.7vw,20px)/1.5 Cairo,Tajawal,sans-serif;
+  letter-spacing:0;text-align:center;text-wrap:balance
+}
+.ws-greeting .ws-sparkle{font-size:.82em;color:#ffd078;padding-inline:5px}
+#logoFormation .ws-greeting{
+  margin-top:9px;opacity:0;
+  animation:wsGreetingAppear .65s 6s ease both
+}
+@keyframes wsGreetingAppear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+#portalCard .ws-greeting{
+  background:linear-gradient(100deg,rgba(255,215,137,.07),rgba(255,220,155,.16),rgba(255,215,137,.07));
+  border:1px solid rgba(255,215,137,.35);border-radius:12px;
+  padding:8px 7px;margin:-6px 0 14px;font-size:15px;line-height:1.55
+}
+#portalCard .ws-greeting small{
+  display:block;font:500 12px/1.5 Tajawal,sans-serif;color:#edf4ff;margin-top:1px
+}
+main>.ws-greeting{
+  display:flex;align-items:center;justify-content:center;
+  gap:5px;padding:9px 12px;margin-bottom:14px;
+  border:1px solid #d4ae65;border-radius:14px;
+  background:linear-gradient(110deg,#102b63,#224993 55%,#102b63);
+  box-shadow:0 5px 16px rgba(13,34,79,.10);
+  font-size:14px
+}
+.ws-logo-wrap{display:inline-flex;position:relative;align-items:center;justify-content:center;vertical-align:baseline}
+.ws-logo-hat{
+  position:absolute;top:-8px;right:-14px;width:46px;height:33px;
+  transform-origin:18px 28px;transform:rotate(15deg);
+  pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.30));
+  animation:wsHatSway 3.2s ease-in-out infinite
+}
+.ws-logo-hat::before{
+  content:"";position:absolute;left:6px;top:0;width:39px;height:27px;
+  background:linear-gradient(125deg,#ff7272 0%,#db2835 48%,#9c142c 100%);
+  clip-path:polygon(7% 90%,15% 45%,34% 7%,56% 0%,78% 19%,92% 49%,97% 76%,75% 64%,66% 50%,75% 93%);
+  border-radius:50% 50% 0 0
+}
+.ws-logo-hat::after{
+  content:"";position:absolute;left:1px;top:23px;width:37px;height:9px;border-radius:8px;
+  background:linear-gradient(#fff,#eef2fa 58%,#bdc9dc);
+  box-shadow:0 1px 2px rgba(0,0,0,.15)
+}
+.ws-logo-hat i{
+  position:absolute;right:0;top:16px;background:radial-gradient(circle at 38% 30%,white,#e5edf7 58%,#9fb3ce);
+  width:11px;height:11px;border-radius:50%;z-index:1
+}
+@keyframes wsHatSway{0%,100%{transform:rotate(12deg)}50%{transform:rotate(21deg)}}
+.ws-lights{
+  position:absolute;left:0;right:0;top:0;height:12px;display:flex;
+  justify-content:space-around;align-items:flex-start;gap:4px;overflow:hidden;
+  border-top:1px solid rgba(255,225,166,.32);pointer-events:none;z-index:1
+}
+#portalCard .ws-lights{left:18px;right:18px;top:0;border-radius:0 0 50% 50%}
+.ws-lights i{
+  position:relative;display:block;width:5px;height:8px;flex:none;
+  background:var(--lamp);border-radius:1px 1px 50% 50%;
+  box-shadow:0 1px 7px 1px var(--lamp);opacity:.8;
+  animation:wsLightGlow 2.8s var(--delay) ease-in-out infinite
+}
+.ws-lights i::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:#38496a}
+@keyframes wsLightGlow{0%,100%{opacity:.55}50%{opacity:1}}
+.ws-firework{position:absolute;left:var(--x);top:var(--y);width:1px;height:1px}
+.ws-firework i{
+  position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;
+  background:var(--spark);box-shadow:0 0 9px var(--spark);
+  opacity:0;animation:wsFireworkBurst 2.9s var(--delay) ease-out 2 both
+}
+@keyframes wsFireworkBurst{
+  0%,10%{opacity:0;transform:translate3d(0,20px,0) scale(.4)}
+  17%{opacity:.8;transform:translate3d(0,0,0) scale(.9)}
+  41%{opacity:.72}
+  86%,100%{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.15)}
+}
+html[data-ws-season] #logoFormation{padding:clamp(12px,3vh,24px)}
+html[data-ws-season] #logoFormation .formation-stage{width:min(88vw,360px,45dvh)}
+html[data-ws-season] #logoFormation .formation-brand{margin-top:4px}
+html[data-ws-season] #portalCard{padding-top:24px}
+html[data-ws-season] .modal-bg.on{z-index:280}
+@media(max-width:480px){
+  #portalCard .ws-lights i:nth-child(even),.bar .ws-lights i:nth-child(even){display:none}
+  #portalCard .ws-greeting{font-size:14px;padding:7px 5px}
+}
+@media(max-height:520px){
+  html[data-ws-season] #logoFormation .formation-stage{width:min(35dvh,88vw,360px)}
+  html[data-ws-season] #logoFormation .slog{font-size:14px;gap:2px}
+  html[data-ws-season] #logoFormation .slog svg{width:40px;height:26px}
+  html[data-ws-season] #logoFormation .formation-progress-wrap{margin-top:7px}
+  html[data-ws-season] #logoFormation .formation-skip{margin-top:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ws-festive-layer{display:none}
+  .ws-logo-hat,.ws-lights i,#logoFormation .ws-greeting{animation:none}
+  #logoFormation .ws-greeting{opacity:1}
+}
+</style>
 </head>
 <body class="gate-active">
 
@@ -1730,5 +1846,163 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
 
 </script>
 <script>try{document.getElementById('walletWa').href=toIntlWa(PHONE);}catch(e){}</script>
+<script id="ws-season-script">
+/* ===== زينة موسمية تلقائية حسب توقيت العراق — لا تعدّل وظائف البوابة ===== */
+(function(){
+  'use strict';
+  const doc=document;
+  let activeKey='',cleanup=null;
+  const calendar=new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Asia/Baghdad',year:'numeric',month:'numeric',day:'numeric'
+  });
+  // من 23 إلى 30 ديسمبر: الميلاد؛ ومن 31 ديسمبر إلى 2 يناير: رأس السنة.
+  // تتكرر تلقائياً كل سنة، وتختفي كل الإضافات خارج هذه الفترة.
+  function getSeason(){
+    const p=Object.fromEntries(calendar.formatToParts(new Date()).map(x=>[x.type,x.value]));
+    const m=Number(p.month),d=Number(p.day),y=Number(p.year);
+    if(m===12&&d>=23&&d<=30)return {mode:'christmas',year:y+1};
+    if((m===12&&d===31)||(m===1&&d<=2))return {mode:'newyear',year:m===12?y+1:y};
+    return null;
+  }
+  function createSeason(season){
+    const nodes=[],unwrappers=[];
+    const christmas=season.mode==='christmas';
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    doc.documentElement.dataset.wsSeason=season.mode;
+    function make(tag,cls,parent,before){
+      const node=doc.createElement(tag);
+      node.className=cls;
+      parent.insertBefore(node,before||null);
+      nodes.push(node);
+      return node;
+    }
+    function decorate(node){
+      node.setAttribute('aria-hidden','true');
+      return node;
+    }
+    function sparkle(parent){
+      const s=doc.createElement('span');
+      s.className='ws-sparkle';
+      s.setAttribute('aria-hidden','true');
+      s.textContent=christmas?'❄':'✦';
+      parent.append(s);
+    }
+    function greeting(parent,before,withSubtitle){
+      if(!parent)return;
+      const box=make('div','ws-greeting',parent,before);
+      const title=doc.createElement('span');
+      sparkle(title);
+      title.append(doc.createTextNode('كل عام وأنتم بخير — '+season.year));
+      sparkle(title);
+      box.append(title);
+      if(withSubtitle){
+        const sub=doc.createElement('small');
+        sub.textContent=christmas?'ميلاد مجيد وأيام مليئة بالفرح':'عام جديد مليء بالنجاح والأمل';
+        box.append(sub);
+      }
+    }
+    greeting(doc.querySelector('#logoFormation .formation-brand'));
+    const card=doc.getElementById('portalCard');
+    greeting(card,card&&card.querySelector('.gate-choices'),true);
+    const main=doc.querySelector('main');
+    greeting(main,main&&main.firstChild,false);
+    // قبعة صغيرة على الشعار الأصلي، لا تغيّر الشعار أو مصدره.
+    if(christmas){
+      const logo=doc.querySelector('#portalCard .main-logo');
+      if(logo){
+        const parent=logo.parentNode;
+        const wrap=doc.createElement('span');
+        wrap.className='ws-logo-wrap';
+        parent.insertBefore(wrap,logo);
+        wrap.append(logo);
+        const hat=decorate(doc.createElement('span'));
+        hat.className='ws-logo-hat';
+        hat.append(doc.createElement('i'));
+        wrap.append(hat);
+        unwrappers.push(()=>{wrap.replaceWith(logo);});
+      }
+    }
+    // خيط إضاءة صغير عند حافة المدخل والشريط العلوي.
+    const palette=christmas?['#ffd078','#c8e8ff','#f27679','#66d0ab']:['#ffd078','#fff1bd','#adcfff','#efb76c'];
+    [card,doc.querySelector('header.bar')].forEach(parent=>{
+      if(!parent)return;
+      const lights=decorate(make('div','ws-lights',parent,parent.firstChild));
+      for(let i=0;i<24;i++){
+        const lamp=doc.createElement('i');
+        lamp.style.setProperty('--lamp',palette[i%palette.length]);
+        lamp.style.setProperty('--delay',(-i*.32)+'s');
+        lights.append(lamp);
+      }
+    });
+    // مؤثرات مرئية فقط: لا تستقبل لمساً ولا تعترض الأزرار.
+    const layer=decorate(make('div','ws-festive-layer',doc.body));
+    function populate(){
+      layer.replaceChildren();
+      if(reduced.matches)return;
+      if(christmas){
+        const count=window.innerWidth<600?24:42;
+        for(let i=0;i<count;i++){
+          const flake=doc.createElement('span');
+          const edge=i%3!==0;
+          const x=edge?(i%2?Math.random()*23:77+Math.random()*23):Math.random()*100;
+          flake.className='ws-snowflake';
+          flake.textContent=i%4===0?'❄':'•';
+          flake.style.cssText='--x:'+x+'%;--size:'+(5+Math.random()*9)+'px;--alpha:'+(0.36+Math.random()*.36)+';--speed:'+(9+Math.random()*9)+'s;--delay:'+(-Math.random()*16)+'s;--drift:'+(Math.random()*64-32)+'px';
+          layer.append(flake);
+        }
+      }else{
+        const bursts=[[12,23,.05],[85,32,.8],[28,14,1.5],[75,17,2.25]];
+        bursts.forEach(([x,y,delay],index)=>{
+          const burst=doc.createElement('span');
+          burst.className='ws-firework';
+          burst.style.cssText='--x:'+x+'%;--y:'+y+'%;--delay:'+delay+'s;--spark:'+palette[index%palette.length];
+          for(let i=0;i<20;i++){
+            const spark=doc.createElement('i');
+            const angle=i/20*Math.PI*2;
+            const radius=(i%2?1:.68)*Math.min(87,window.innerWidth*.19);
+            spark.style.setProperty('--dx',Math.cos(angle)*radius+'px');
+            spark.style.setProperty('--dy',(Math.sin(angle)*radius+12)+'px');
+            burst.append(spark);
+          }
+          layer.append(burst);
+        });
+      }
+    }
+    populate();
+    // تشغيل عرض جديد قصير حين يكتمل عرض الشعار أو عند الرجوع للبوابة.
+    let observer=null;
+    if(!christmas&&typeof MutationObserver==='function'){
+      const intro=doc.getElementById('logoFormation');
+      const gate=doc.getElementById('portalGate');
+      observer=new MutationObserver(records=>{
+        if(records.some(r=>(r.target===intro&&intro.classList.contains('done'))||
+          (r.target===gate&&!gate.classList.contains('hidden-gate'))))populate();
+      });
+      if(intro)observer.observe(intro,{attributes:true,attributeFilter:['class']});
+      if(gate)observer.observe(gate,{attributes:true,attributeFilter:['class']});
+    }
+    if(reduced.addEventListener)reduced.addEventListener('change',populate);
+    return function remove(){
+      if(observer)observer.disconnect();
+      if(reduced.removeEventListener)reduced.removeEventListener('change',populate);
+      unwrappers.forEach(fn=>fn());
+      nodes.forEach(node=>node.remove());
+      delete doc.documentElement.dataset.wsSeason;
+    };
+  }
+  function refresh(){
+    const season=getSeason();
+    const key=season?season.mode+'-'+season.year:'off';
+    if(key===activeKey)return;
+    if(cleanup)cleanup();
+    cleanup=null;
+    activeKey=key;
+    if(season)cleanup=createSeason(season);
+  }
+  refresh();
+  window.setInterval(refresh,30000);
+  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)refresh();});
+})();
+</script>
 </body>
 </html>
