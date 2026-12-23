@@ -650,6 +650,18 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 .wallet-steps ol{padding-right:20px;display:grid;gap:6px}
 .wallet-note{background:#f7f9fe;border-right:3px solid var(--amber);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:14px}
 .wallet-wa{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:14px;background:#16a34a;color:#fff;font:700 15px Cairo,sans-serif;text-decoration:none}
+.wallet-warn{background:#fff4f2;border:1px solid #f5b5ab;border-right:4px solid #dc2626;border-radius:10px;padding:10px 12px;margin:0 0 14px;font-size:14px;color:#7f1d1d}
+.ret-block{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:14px}
+.ret-block h3{color:var(--blue);font-size:16px;margin-bottom:10px}
+.ret-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ret-grid figure{margin:0;text-align:center}
+.ret-grid img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.ret-grid figcaption{font-size:13.5px;margin-top:6px;text-align:right}
+.ret-grid figcaption>b:first-child{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--sky);color:var(--blue);margin-left:5px}
+.shot{position:relative;display:block}
+.shot .hl{position:absolute;border:3px solid #f5a524;border-radius:12px;box-shadow:0 0 0 3px rgba(245,165,36,.28),0 0 14px 2px rgba(245,165,36,.7);animation:hlPulse 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes hlPulse{50%{box-shadow:0 0 0 7px rgba(245,165,36,.12),0 0 20px 5px rgba(245,165,36,.9)}}
+@media(prefers-reduced-motion:reduce){.shot .hl{animation:none}}
 </style>
 </head>
 <body class="gate-active">
@@ -692,7 +704,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       <button type="button" class="gate-btn" onclick="enterSection('wallet')">
         <span>
           <b>💰 كيف أطلب المحاسبة (محفظة الوسيط)</b>
-          <small>فيديو رسمي وخطوات سحب المبلغ مع المندوب أو الشركة</small>
+          <small>فيديو رسمي، خطوات سحب المبلغ، واستلام الطلب الراجع من المندوب</small>
         </span>
         <span>←</span>
       </button>
@@ -772,6 +784,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
     <h2>💰 محفظة الوسيط — كيف أطلب المحاسبة</h2>
     <p class="sub">شاهد الفيديو الرسمي من الشركة (دقيقتين ونصف)، وبعده الخطوات مختصرة تحته.</p>
     <div class="wallet-video"><video controls playsinline preload="metadata" poster="wallet-poster.jpg" src="wallet.mp4"></video></div>
+    <div class="wallet-warn">⚠️ <b>تنبيه:</b> بالفيديو يظهر الزر الأخضر «استلام مبلغ مالي» مظلل بالأحمر، وهذا غير صحيح. للسحب اضغط الزر البرتقالي <b>«سحب مبلغ مالي»</b>.</div>
     <div class="wallet-steps">
       <h3>الدخول للمحفظة (بإحدى طريقتين)</h3>
       <ol>
@@ -787,6 +800,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
       </ol>
       <div class="wallet-note">⏰ الاستلام من الشركة: من 2 ظهراً إلى 8 مساءً. عن طريق المندوب: قبل الساعة 11 صباحاً.</div>
       <div class="wallet-note">🗑️ تكدر تحذف العملية من «العمليات المالية» قبل موافقة الشركة عليها.</div>
+    </div>
+    <div class="ret-block">
+      <h3>📦 استلام الطلب الراجع من المندوب</h3>
+      <div class="ret-grid">
+        <figure><a href="return-1.jpg" target="_blank"><span class="shot"><img src="return-1.jpg" alt="الصفحة الرئيسية وزر المزيد" loading="lazy"></span></a><figcaption><b>1</b> من الصفحة الرئيسية اضغط <b>«المزيد»</b> بجانب «الاحصائيات».</figcaption></figure>
+        <figure><a href="return-2.jpg" target="_blank"><span class="shot"><img src="return-2.jpg" alt="الطلبات الراجعة" loading="lazy"></span></a><figcaption><b>2</b> من «الاحصائيات» اختر <b>«الطلبات الراجعة»</b>.</figcaption></figure>
+        <figure><a href="return-3.jpg" target="_blank"><span class="shot"><img src="return-3.jpg" alt="استلام الراجع من المندوب" loading="lazy"></span></a><figcaption><b>3</b> اضغط <b>«استلام جميع الطلبات من المندوب»</b>، أو اضغط أيقونة <b>QR</b> أعلى اليسار لمسح رمز الطلب.</figcaption></figure>
+      </div>
+      <div class="wallet-note">✅ افحص الطلبات وتأكد من مطابقتها قبل الاستلام. بعد الاستلام يتحول الطلب إلى «تم الإرجاع».</div>
     </div>
     <a class="wallet-wa" href="#" id="walletWa" target="_blank" rel="noopener">💬 ما كدرت تسحب؟ تواصل وياهم</a>
   </section>
