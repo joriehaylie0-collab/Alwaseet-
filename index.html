@@ -1055,6 +1055,143 @@ html[data-ws-season] .modal-bg.on{z-index:280}
   .ws-heritage-dialog,.ws-heritage-link{transition:none}
 }
 </style>
+<style id="ws-interactive-map-style">
+/* ===== خريطة الفروع التفاعلية — إضافة مستقلة بالهوية الزرقاء والذهبية ===== */
+.ws-map-gate-link{margin-inline-start:7px}
+.ws-map-entry{
+  font:700 13px/1.5 Cairo,Tajawal,sans-serif;color:inherit;
+  border:1px solid #c9a862;border-radius:12px;background:rgba(255,217,141,.10);
+  padding:9px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  cursor:pointer;margin-bottom:12px;
+}
+#branches-offices .ws-map-entry{color:#ffe0a0;background:rgba(255,215,141,.10)}
+#reports-numbers .ws-map-entry{color:var(--blue-d);background:#fff5df;border-color:#e6c98e}
+.ws-map-entry:hover{background:rgba(255,213,137,.23)}
+.nav .ws-map-nav{background:rgba(245,165,36,.19);color:#ffe1a0;border:1px solid rgba(255,210,130,.46)}
+button.ws-heritage-tile{appearance:none;width:100%;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+button.ws-heritage-tile:hover,button.ws-heritage-tile:focus-visible{
+  border-color:#ffda87;background:radial-gradient(ellipse at 50% 30%,rgba(122,174,229,.33),transparent 75%),#163968;
+  outline:none;transform:translateY(-1px)
+}
+.ws-branch-map-dialog{
+  position:fixed;inset:0;margin:auto;padding:0;
+  width:min(96vw,1000px);max-width:none;max-height:91dvh;
+  border:1px solid rgba(255,213,132,.68);border-radius:22px;
+  background:linear-gradient(155deg,#153b75,#0b2a55 58%,#0b2147);
+  color:#f6f9ff;box-shadow:0 25px 84px rgba(0,0,0,.48);
+  overflow:auto;overscroll-behavior:contain;direction:rtl;
+  scrollbar-width:thin;scrollbar-color:#a58a56 #0b2550;
+}
+.ws-branch-map-dialog:not([open]){display:none}
+.ws-branch-map-dialog::backdrop{background:rgba(4,13,31,.75);backdrop-filter:blur(5px)}
+.ws-branch-map-dialog.ws-map-fallback[open]{z-index:285}
+.ws-bmap-head{
+  position:sticky;top:0;z-index:3;padding:14px 17px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:linear-gradient(135deg,#173e78,#102b57);
+  border-bottom:1px solid rgba(255,214,138,.29)
+}
+.ws-bmap-head h2{margin:0;color:#ffdfa0;font:800 clamp(17px,4.6vw,23px)/1.35 Cairo,sans-serif}
+.ws-bmap-head p{margin:3px 0 0;font:500 12px/1.5 Tajawal,sans-serif;color:#d7e4fa}
+.ws-bmap-close{
+  width:37px;height:37px;flex:none;border-radius:50%;border:1px solid rgba(255,222,159,.42);
+  background:rgba(255,255,255,.09);color:white;font:600 24px/1 Arial,sans-serif;cursor:pointer
+}
+.ws-bmap-layout{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(0,1fr);gap:13px;padding:14px;align-items:start}
+.ws-bmap-mapbox{
+  position:sticky;top:87px;min-width:0;overflow:hidden;
+  padding:13px 11px 10px;border:1px solid rgba(255,217,142,.30);border-radius:18px;
+  background:radial-gradient(ellipse at 50% 46%,#1d4c89 0,#0f3060 55%,#0b254d 100%);
+}
+.ws-bmap-pick{display:block;font:700 12px/1.5 Cairo,Tajawal,sans-serif;color:#ffde99;margin-bottom:6px}
+.ws-bmap-select{
+  width:100%;min-width:0;height:46px;border:1px solid rgba(255,221,155,.48);border-radius:12px;
+  color:#fff;font:700 14px Cairo,Tajawal,sans-serif;background:#143a6c;
+  padding:8px 12px;cursor:pointer
+}
+.ws-bmap-select option{color:#fff;background:#12366a}
+.ws-bmap-svg{display:block;width:100%;max-width:440px;height:auto;aspect-ratio:394/384;margin:6px auto 1px;overflow:visible;touch-action:manipulation}
+.ws-bmap-pin{cursor:pointer;outline:none}
+.ws-bmap-pin .ws-bmap-hit{fill:rgba(255,216,127,0);stroke:transparent;stroke-width:1.3;transition:fill .18s,stroke .18s}
+.ws-bmap-pin image{pointer-events:none;filter:drop-shadow(0 2px 1px rgba(1,12,31,.75)) drop-shadow(0 0 1.1px rgba(255,215,136,.48));transition:filter .18s}
+.ws-bmap-pin:is(:hover,:focus-visible) .ws-bmap-hit{fill:rgba(255,224,155,.19);stroke:#ffdf96}
+.ws-bmap-pin.active .ws-bmap-hit{fill:rgba(255,219,132,.20);stroke:#ffdb81;stroke-width:1.9;filter:drop-shadow(0 0 3px #f9c56e)}
+.ws-bmap-pin.active image{filter:brightness(1.22) drop-shadow(0 0 2.4px rgba(255,222,142,.8))}
+.ws-bmap-selected{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:8px 10px;border-radius:11px;background:rgba(5,21,48,.47);
+  font:500 12px/1.45 Tajawal,sans-serif;color:#d7e4fa
+}
+.ws-bmap-selected b{color:#ffdd98;font:700 13px/1.45 Cairo,sans-serif}
+.ws-bmap-mapnote{font:500 11px/1.45 Tajawal,sans-serif;color:#bfcde4;text-align:center;margin:8px 5px 0}
+.ws-bmap-detail{min-width:0;scroll-margin-top:95px}
+.ws-bmap-empty{padding:24px 18px;color:#d5e1f3;text-align:center}
+.ws-bmap-summary{
+  display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid rgba(255,217,147,.42);
+  border-radius:17px;background:radial-gradient(ellipse at 9% 30%,rgba(218,171,86,.17),transparent 67%),#153b70;
+}
+.ws-bmap-summary img{width:92px;aspect-ratio:180/160;height:auto;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))}
+.ws-bmap-summary-copy{flex:1;min-width:0}
+.ws-bmap-summary h3{margin:0;font:800 22px/1.3 Cairo,sans-serif;color:#ffe0a0}
+.ws-bmap-summary p{font:500 13px/1.55 Tajawal,sans-serif;color:#e5edf9;margin:5px 0 0}
+.ws-bmap-counts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ws-bmap-counts span{
+  color:#f3f7ff;border:1px solid rgba(255,221,150,.24);border-radius:8px;
+  background:rgba(4,21,49,.38);padding:3px 7px;font:700 11.5px/1.5 Cairo,Tajawal,sans-serif
+}
+.ws-bmap-return{display:none}
+.ws-bmap-section{margin-top:15px;display:grid;gap:8px}
+.ws-bmap-section-title{display:flex;align-items:center;gap:7px;color:#ffdfa0;font:800 15px/1.45 Cairo,sans-serif;margin:0 2px 2px}
+.ws-bmap-section-title::before{content:"";width:3px;height:17px;background:#f5ba62;border-radius:2px;flex:none}
+.ws-bmap-office,.ws-bmap-report{
+  background:#f6f9ff;color:#132a4b;border:1px solid #c2d4ef;border-radius:14px;padding:11px 13px;
+  display:grid;gap:6px;min-width:0;
+}
+.ws-bmap-office b,.ws-bmap-report b{font:800 14px/1.5 Cairo,sans-serif;color:#173d78;overflow-wrap:anywhere}
+.ws-bmap-address{font:500 13px/1.6 Tajawal,sans-serif;color:#475b77;padding-bottom:3px;overflow-wrap:anywhere}
+.ws-bmap-phone{
+  color:#183d75;font:700 15px/1.5 Tajawal,sans-serif;direction:ltr;unicode-bidi:isolate;
+  display:inline-block;text-decoration:none;justify-self:start;
+}
+.ws-bmap-phone:hover{text-decoration:underline}
+.ws-bmap-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.ws-bmap-action{
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  padding:8px 9px;min-height:36px;border-radius:9px;font:700 12px/1.3 Cairo,Tajawal,sans-serif;
+  border:1px solid transparent;cursor:pointer
+}
+.ws-bmap-call{color:white;background:#19447f}
+.ws-bmap-wa{color:#fff;background:#168151}
+.ws-bmap-location{color:#1f365a;background:#ffdf92;border-color:#e1bd68}
+.ws-bmap-copy{color:#17427d;background:#edf3fc;border-color:#cfddf3}
+.ws-bmap-general{font:500 12px/1.5 Tajawal,sans-serif;color:#d7e3f8;margin:2px 0}
+.ws-bmap-no-data{
+  color:#e0e9f8;background:rgba(245,214,150,.07);border:1px dashed rgba(255,218,141,.40);
+  padding:12px 13px;border-radius:12px;font:500 13px/1.65 Tajawal,sans-serif;
+}
+.ws-bmap-report-start{
+  width:100%;border:1px solid #efc574;border-radius:11px;background:linear-gradient(135deg,#ffdf9b,#e8b555);
+  font:800 13px/1.4 Cairo,Tajawal,sans-serif;color:#13294a;padding:11px;cursor:pointer;
+}
+.ws-bmap-footnote{font:500 11px/1.6 Tajawal,sans-serif;color:#bacbe4;margin:14px 3px 2px}
+.ws-branch-map-dialog :is(button,a,select):focus-visible,.ws-map-entry:focus-visible{outline:2px solid #ffc563;outline-offset:2px}
+@media(max-width:680px){
+  .ws-branch-map-dialog{width:min(95vw,510px);max-height:92dvh;border-radius:18px}
+  .ws-bmap-head{padding:12px 13px}
+  .ws-bmap-layout{grid-template-columns:minmax(0,1fr);gap:11px;padding:11px}
+  .ws-bmap-mapbox{position:relative;top:auto;padding:10px 9px;scroll-margin-top:87px}
+  .ws-bmap-svg{max-width:365px}
+  .ws-bmap-return{display:block;margin-top:8px;width:100%;padding:8px;border:1px solid rgba(255,219,143,.39);border-radius:9px;
+    color:#ffe3a9;background:rgba(245,206,130,.08);font:700 12px/1.4 Cairo,Tajawal,sans-serif;cursor:pointer}
+  .ws-bmap-summary img{width:77px}
+  .ws-bmap-summary h3{font-size:20px}
+  .ws-bmap-office,.ws-bmap-report{padding:10px 11px}
+  .ws-bmap-action{min-height:38px;padding:8px}
+  .ws-bmap-detail{scroll-margin-top:83px}
+}
+@media(max-width:370px){.ws-map-gate-link{margin-inline-start:0}.ws-bmap-head p{font-size:11px}.ws-bmap-actions{gap:5px}}
+@media(prefers-reduced-motion:reduce){.ws-bmap-pin *,button.ws-heritage-tile{transition:none!important}}
+</style>
 </head>
 <body class="gate-active">
 
@@ -2460,7 +2597,7 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
     Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,String(v)));
     return el;
   }
-  let tooltip=null,tooltipTimer=0;
+  let tooltip=null,tooltipTimer=0,openInteractiveMap=null;
   if(map&&stage&&groups.length===landmarks.length){
     // Use consistent gold map gradients; preserve the original map and original company emblem.
     const defs=svgNode('defs');
@@ -2515,9 +2652,9 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
       group.append(title,image);
       group.addEventListener('pointerenter',()=>reveal(place));
       group.addEventListener('focus',()=>reveal(place));
-      group.addEventListener('click',()=>reveal(place));
+      group.addEventListener('click',()=>openInteractiveMap?openInteractiveMap(place.key,'intro'):reveal(place));
       group.addEventListener('keydown',e=>{
-        if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(place);}
+        if(e.key==='Enter'||e.key===' '){e.preventDefault();if(openInteractiveMap)openInteractiveMap(place.key,'intro');else reveal(place);}
       });
     });
     map.setAttribute('role','group');
@@ -2543,7 +2680,8 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
   close.setAttribute('aria-label','إغلاق المعرض');close.textContent='×';head.append(heading,close);
   const grid=doc.createElement('div');grid.className='ws-heritage-grid';
   landmarks.forEach(place=>{
-    const tile=doc.createElement('article');tile.className='ws-heritage-tile';
+    const tile=doc.createElement('button');tile.type='button';tile.className='ws-heritage-tile';tile.setAttribute('aria-label','عرض مكاتب '+place.province);
+    tile.addEventListener('click',()=>{if(openInteractiveMap)openInteractiveMap(place.key,'gallery');});
     const img=doc.createElement('img');img.src=assets[place.key];img.alt='';img.width=180;img.height=160;
     const province=doc.createElement('b');province.textContent=place.province;
     const name=doc.createElement('small');name.textContent=place.landmark;
@@ -2569,6 +2707,223 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
     }
   });
   dialog.addEventListener('close',()=>launch.focus());
+  /* خريطة عملية مرتبطة مباشرة بدليل المكاتب والتبليغات الموجود في نفس الملف. */
+  function mountInteractiveMap(){
+    const normalize=value=>String(value||'').trim().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ');
+    // المدن التي يستخدمها دليل التبليغات القديم بدلاً من اسم المحافظة.
+    const reportAliases={nineveh:'الموصل',babil:'الحلة',dhiqar:'الناصرية',muthanna:'السماوة',wasit:'الكوت',qadisiyah:'الديوانية',maysan:'العمارة'};
+    const officeData=typeof branchesData!=='undefined'&&Array.isArray(branchesData)?branchesData:[];
+    const reportData=typeof reportsData!=='undefined'&&Array.isArray(reportsData)?reportsData:[];
+    const baghdadHotline=Array.from(doc.querySelectorAll('#reports-numbers .hot-card')).find(el=>el.textContent.includes('طلبات بغداد'));
+    const generalHotline=Array.from(doc.querySelectorAll('#reports-numbers .hot-card')).find(el=>el.textContent.includes('الكول سنتر'));
+    function phoneFrom(card){
+      const a=card&&card.querySelector('a[href^="tel:"]');
+      return a?(a.getAttribute('href')||'').slice(4):'';
+    }
+    function waFrom(card){
+      const a=card&&card.querySelector('a[href^="https://wa.me/"]');
+      return a?a.getAttribute('href'):'';
+    }
+    const generalPhone=phoneFrom(generalHotline);
+    const byKey=new Map(landmarks.map(place=>{
+      const city=normalize(reportAliases[place.key]||place.province);
+      const reportsIndex=reportData.findIndex(r=>normalize(String(r.gov||'').replace(/^تبليغات\s+محافظة\s+/,''))===city);
+      const offices=officeData.filter(b=>normalize(String(b.name||'').split(/\s+-\s+/)[0])===normalize(place.province));
+      const report=reportsIndex>=0?reportData[reportsIndex]:null;
+      const special=place.key==='baghdad'&&phoneFrom(baghdadHotline)?{phone:phoneFrom(baghdadHotline),wa:waFrom(baghdadHotline),name:'استفسارات طلبات بغداد'}:null;
+      return [place.key,{...place,offices,reportsIndex,report,special}];
+    }));
+    const el=(tag,cls,text)=>{
+      const node=doc.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;
+    };
+    const btn=(cls,text)=>{const node=el('button',cls,text);node.type='button';return node;};
+    const aLink=(cls,text,href,external=false)=>{
+      const node=el('a',cls,text);node.href=href;
+      if(external){node.target='_blank';node.rel='noopener noreferrer';}return node;
+    };
+    const digits=p=>String(p||'').replace(/[^0-9]/g,'');
+    const waUrl=p=>typeof toIntlWa==='function'?toIntlWa(p):'https://wa.me/'+(digits(p).startsWith('0')?'964'+digits(p).slice(1):digits(p));
+    const launchMap=btn('ws-heritage-link ws-map-gate-link','◈ خريطة الفروع');
+    launchMap.setAttribute('aria-haspopup','dialog');
+    card.append(launchMap);
+    launchMap.addEventListener('click',()=>openMap(null,launchMap));
+
+    const nav=doc.querySelector('.bar .nav');
+    if(nav){
+      const navMap=btn('ws-map-nav','خريطة الفروع');navMap.setAttribute('aria-haspopup','dialog');
+      nav.insertBefore(navMap,nav.lastElementChild);navMap.addEventListener('click',()=>openMap(null,navMap));
+    }
+    [['branchSearch','◈ عرض الفروع على الخريطة'],['repSearch','◈ اختيار محافظة من الخريطة']].forEach(([id,label])=>{
+      const anchor=doc.getElementById(id);
+      if(!anchor)return;
+      const entry=btn('ws-map-entry',label);entry.setAttribute('aria-haspopup','dialog');
+      anchor.parentNode.insertBefore(entry,anchor);entry.addEventListener('click',()=>openMap(null,entry));
+    });
+
+    const mapDialog=el('dialog','ws-branch-map-dialog');mapDialog.id='wsInteractiveIraqMap';mapDialog.setAttribute('aria-labelledby','wsBmapTitle');
+    const headMap=el('div','ws-bmap-head');
+    const headCopy=el('div');
+    const mapTitle=el('h2','', 'خريطة العراق التفاعلية');mapTitle.id='wsBmapTitle';
+    headCopy.append(mapTitle,el('p','','اختر معلماً أو محافظة لعرض الفروع والتبليغات'));
+    const exitMap=btn('ws-bmap-close','×');exitMap.setAttribute('aria-label','إغلاق خريطة الفروع');
+    headMap.append(headCopy,exitMap);
+    const mapLayout=el('div','ws-bmap-layout');
+    const mapbox=el('div','ws-bmap-mapbox');
+    const pickLabel=el('label','ws-bmap-pick','اختيار المحافظة');pickLabel.htmlFor='wsBmapProvince';
+    const picker=el('select','ws-bmap-select');picker.id='wsBmapProvince';
+    landmarks.forEach(place=>{
+      const option=el('option','',place.province);option.value=place.key;picker.append(option);
+    });
+
+    // نفس حدود الخريطة والمجسمات الذهبية التي تظهر في المقدمة، من دون حركة تشتت الزائر.
+    const mapSvg=svgNode('svg',{class:'ws-bmap-svg',viewBox:'-16 -10 394 384',role:'group','aria-label':'اختر محافظة عراقية بالضغط على معلمها'});
+    const mapDefs=svgNode('defs');
+    const mapFill=svgNode('linearGradient',{id:'wsBmapFill',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});
+    [['0%','#26528d'],['100%','#0c2b56']].forEach(([offset,color])=>mapFill.append(svgNode('stop',{offset,'stop-color':color})));
+    const mapEdge=svgNode('linearGradient',{id:'wsBmapEdge',x1:'0%',y1:'0%',x2:'100%',y2:'100%'});
+    [['0%','#e8bc66'],['33%','#fff0b8'],['70%','#c6974a'],['100%','#efce84']].forEach(([offset,color])=>mapEdge.append(svgNode('stop',{offset,'stop-color':color})));
+    mapDefs.append(mapFill,mapEdge);mapSvg.append(mapDefs);
+    const bd=map&&map.querySelector('.bd');
+    if(bd){
+      mapSvg.append(svgNode('path',{d:bd.getAttribute('d'),fill:'url(#wsBmapFill)',stroke:'url(#wsBmapEdge)','stroke-width':2.1,'stroke-linejoin':'round','aria-hidden':'true'}));
+    }
+    const pins=new Map();
+    landmarks.forEach(place=>{
+      const pin=svgNode('g',{class:'ws-bmap-pin',role:'button',tabindex:'0','aria-pressed':'false','aria-label':place.province+' — '+place.landmark});
+      const title=svgNode('title');title.textContent=place.province+' — '+place.landmark;
+      const size=place.size*.94;
+      const hit=svgNode('circle',{class:'ws-bmap-hit',cx:place.x,cy:place.y,r:Math.max(17.5,size*.51)});
+      const img=svgNode('image',{x:place.x-size/2,y:place.y-size/2,width:size,height:size,href:assets[place.key],preserveAspectRatio:'xMidYMid meet','aria-hidden':'true'});
+      pin.append(title,hit,img);mapSvg.append(pin);pins.set(place.key,pin);
+      pin.addEventListener('click',()=>selectProvince(place.key,true));
+      pin.addEventListener('keydown',event=>{
+        if(event.key==='Enter'||event.key===' '){event.preventDefault();selectProvince(place.key,true);}
+      });
+    });
+    const selectedLine=el('div','ws-bmap-selected');
+    selectedLine.append(el('span','','المحافظة المختارة'));
+    const selectedName=el('b');selectedLine.append(selectedName);
+    const mapNote=el('p','ws-bmap-mapnote','مواضع المعالم تقريبية لغرض الاختيار وليست حدوداً إدارية تفصيلية.');
+    mapbox.append(pickLabel,picker,mapSvg,selectedLine,mapNote);
+    const detail=el('div','ws-bmap-detail');detail.setAttribute('aria-label','بيانات المحافظة المختارة');
+    mapLayout.append(mapbox,detail);mapDialog.append(headMap,mapLayout);doc.body.append(mapDialog);
+
+    let selectedKey='nineveh',lastOpener=null,returnFocus=true;
+    const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+    function copyNumber(phone,button){
+      if(typeof copyText==='function'){copyText(phone,button);return;}
+      if(navigator.clipboard){navigator.clipboard.writeText(phone).then(()=>{button.textContent='تم النسخ';}).catch(()=>{});}
+    }
+    function phoneActions(phone,options={}){
+      const actions=el('div','ws-bmap-actions');const tel=digits(phone);
+      if(tel){
+        actions.append(aLink('ws-bmap-action ws-bmap-call','اتصال','tel:'+tel));
+        if(options.wa!==false)actions.append(aLink('ws-bmap-action ws-bmap-wa','واتساب',options.wa||waUrl(tel),true));
+        const copy=btn('ws-bmap-action ws-bmap-copy','نسخ الرقم');copy.addEventListener('click',()=>copyNumber(tel,copy));actions.append(copy);
+      }
+      if(options.location)actions.append(aLink('ws-bmap-action ws-bmap-location',options.locationLabel||'الموقع',options.location,true));
+      return actions;
+    }
+    function section(title){
+      const block=el('div','ws-bmap-section');
+      block.append(el('h4','ws-bmap-section-title',title));return block;
+    }
+    function officeCard(b){
+      const v=el('article','ws-bmap-office');
+      const label=el('b','',b.name);
+      const addr=el('p','ws-bmap-address',b.addr||'العنوان غير متوفر في الدليل الحالي.');
+      const p=aLink('ws-bmap-phone',b.phone,'tel:'+digits(b.phone));
+      const location=b.map||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('شركة الوسيط للتوصيل '+b.name+' '+(b.addr||''));
+      v.append(label,addr,p,phoneActions(b.phone,{location,locationLabel:b.map?'الموقع':'بحث الموقع'}));
+      return v;
+    }
+    function reportCard(phone,title,wa){
+      const v=el('article','ws-bmap-report');
+      if(title)v.append(el('b','',title));
+      v.append(aLink('ws-bmap-phone',phone,'tel:'+digits(phone)),phoneActions(phone,{wa}));return v;
+    }
+    function prepareReport(place){
+      if(place.reportsIndex<0)return;
+      closeMap(false);
+      if(typeof enterSection==='function')enterSection('reports-numbers');
+      const gov=doc.getElementById('qGov'),order=doc.getElementById('qOrder');
+      if(gov)gov.value=String(place.reportsIndex);
+      if(order){order.scrollIntoView({block:'center',behavior:'auto'});order.focus({preventScroll:true});}
+    }
+    function selectProvince(key,moveToDetails=false){
+      const place=byKey.get(key);if(!place)return;
+      selectedKey=key;picker.value=key;selectedName.textContent=place.province;
+      pins.forEach((node,k)=>{const selected=k===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
+      detail.replaceChildren();
+      const summary=el('div','ws-bmap-summary');
+      const image=el('img');image.src=assets[place.key];image.alt='';
+      const summaryCopy=el('div','ws-bmap-summary-copy');
+      summaryCopy.append(el('h3','',place.province),el('p','',place.landmark));
+      const counts=el('div','ws-bmap-counts');
+      counts.append(el('span','',place.offices.length+' فرع مدرج'),el('span','',(place.report?place.report.phones.length:place.special?1:0)+' رقم تبليغ / استفسار'));
+      summaryCopy.append(counts);summary.append(image,summaryCopy);detail.append(summary);
+      const back=btn('ws-bmap-return','↑ تغيير المحافظة');back.addEventListener('click',()=>{mapbox.scrollIntoView({behavior:smooth(),block:'start'});picker.focus({preventScroll:true});});detail.append(back);
+      const offices=section('مكاتب المحافظة');
+      if(place.offices.length)place.offices.forEach(b=>offices.append(officeCard(b)));
+      else offices.append(el('div','ws-bmap-no-data','لا توجد عناوين أو أرقام مكاتب مدرجة لهذه المحافظة في الدليل الحالي. تواصل مع الاستفسارات للحصول على معلومات المكتب.'));
+      const reports=section(place.special?'استفسارات المحافظة':'أرقام تبليغات المحافظة');
+      if(place.report){
+        place.report.phones.forEach((p,i)=>reports.append(reportCard(p,i===0?place.report.gov:'')));
+        const reportStart=btn('ws-bmap-report-start','إنشاء تبليغ جاهز لهذه المحافظة ←');
+        reportStart.addEventListener('click',()=>prepareReport(place));reports.append(reportStart);
+      }else if(place.special)reports.append(reportCard(place.special.phone,place.special.name,place.special.wa||false));
+      else reports.append(el('div','ws-bmap-no-data','لا يوجد رقم تبليغ خاص مدرج لهذه المحافظة.'));
+      detail.append(offices,reports);
+      if(generalPhone){
+        const general=section('الكول سنتر');
+        general.append(el('p','ws-bmap-general','للاستفسارات العامة'));
+        general.append(aLink('ws-bmap-action ws-bmap-call','اتصال '+generalPhone,'tel:'+digits(generalPhone)));detail.append(general);
+      }
+      detail.append(el('p','ws-bmap-footnote','البيانات من دليل بوابة الوسيط الحالي. زر «بحث الموقع» يفتح بحث عنوان المكتب في خرائط Google عند عدم وجود رابط محدد.'));
+      if(moveToDetails&&matchMedia('(max-width:680px)').matches){
+        requestAnimationFrame(()=>detail.scrollIntoView({behavior:smooth(),block:'start'}));
+      }
+    }
+    function restore(){
+      if(returnFocus&&lastOpener&&typeof lastOpener.focus==='function')lastOpener.focus({preventScroll:true});
+      lastOpener=null;
+    }
+    function closeMap(focus=true){
+      returnFocus=focus;
+      if(typeof mapDialog.close==='function'&&mapDialog.open)mapDialog.close();
+      else{mapDialog.removeAttribute('open');restore();}
+    }
+    function openMap(key,opener){
+      lastOpener=opener||launchMap;returnFocus=true;
+      selectProvince(byKey.has(key)?key:selectedKey,false);
+      if(!mapDialog.open){
+        try{
+          if(typeof mapDialog.showModal==='function')mapDialog.showModal();
+          else{mapDialog.classList.add('ws-map-fallback');mapDialog.setAttribute('open','');exitMap.focus();}
+        }catch(_){mapDialog.classList.add('ws-map-fallback');mapDialog.setAttribute('open','');exitMap.focus();}
+      }
+      mapDialog.scrollTop=0;
+      if(key&&matchMedia('(max-width:680px)').matches){
+        requestAnimationFrame(()=>detail.scrollIntoView({behavior:'auto',block:'start'}));
+      }
+    }
+    picker.addEventListener('change',()=>selectProvince(picker.value,true));
+    exitMap.addEventListener('click',()=>closeMap());
+    mapDialog.addEventListener('close',restore);
+    mapDialog.addEventListener('keydown',event=>{if(event.key==='Escape'&&mapDialog.classList.contains('ws-map-fallback'))closeMap();});
+    mapDialog.addEventListener('click',event=>{
+      if(event.target!==mapDialog)return;
+      const r=mapDialog.getBoundingClientRect();
+      if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeMap();
+    });
+    return {open:(key,opener)=>openMap(key,opener),launch:launchMap};
+  }
+  const interactiveMap=mountInteractiveMap();
+  openInteractiveMap=(key,source)=>{
+    if(source==='intro'&&typeof finishFormation==='function')finishFormation();
+    if(source==='gallery')hide();
+    interactiveMap.open(key,source==='gallery'?launch:interactiveMap.launch);
+  };
 })();
 </script>
 </body>
