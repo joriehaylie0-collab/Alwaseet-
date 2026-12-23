@@ -717,29 +717,137 @@ main>.ws-greeting{
   box-shadow:0 5px 16px rgba(13,34,79,.10);
   font-size:14px
 }
-.ws-logo-wrap{display:inline-flex;position:relative;align-items:center;justify-content:center;vertical-align:baseline}
+/* القبعة مثبتة بمنتصف الكرة الفعلية للشعار، مع ترك مساحة فوقها. */
+.ws-logo-wrap{
+  display:flex;position:relative;align-items:center;justify-content:center;
+  width:max-content;margin:2px auto 0;padding-top:34px;isolation:isolate
+}
+.ws-logo-wrap>.main-logo{display:block}
 .ws-logo-hat{
-  position:absolute;top:-8px;right:-14px;width:46px;height:33px;
-  transform-origin:18px 28px;transform:rotate(15deg);
-  pointer-events:none;z-index:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.30));
-  animation:wsHatSway 3.2s ease-in-out infinite
+  position:absolute;left:50%;top:0;width:60px;aspect-ratio:60/40;
+  transform:translateX(-50%);pointer-events:none;z-index:2;
+  filter:drop-shadow(0 3px 3px rgba(0,0,0,.32))
 }
-.ws-logo-hat::before{
-  content:"";position:absolute;left:6px;top:0;width:39px;height:27px;
-  background:linear-gradient(125deg,#ff7272 0%,#db2835 48%,#9c142c 100%);
-  clip-path:polygon(7% 90%,15% 45%,34% 7%,56% 0%,78% 19%,92% 49%,97% 76%,75% 64%,66% 50%,75% 93%);
-  border-radius:50% 50% 0 0
+.ws-hat-shape{
+  position:absolute;inset:0;transform-origin:50% 83%;
+  transform:rotate(-7deg);animation:wsHatSway 3.6s ease-in-out infinite
 }
-.ws-logo-hat::after{
-  content:"";position:absolute;left:1px;top:23px;width:37px;height:9px;border-radius:8px;
-  background:linear-gradient(#fff,#eef2fa 58%,#bdc9dc);
-  box-shadow:0 1px 2px rgba(0,0,0,.15)
+.ws-hat-shape::before{
+  content:"";position:absolute;left:9%;top:0;width:85%;height:83%;
+  background:linear-gradient(125deg,#ff8c88 0%,#ed3b42 30%,#c71e37 66%,#86142c 100%);
+  clip-path:polygon(4% 98%,9% 74%,18% 47%,32% 20%,44% 5%,57% 0%,72% 7%,85% 26%,93% 48%,98% 73%,93% 81%,80% 60%,69% 41%,71% 96%);
+  border-radius:44% 50% 5% 10%
 }
-.ws-logo-hat i{
-  position:absolute;right:0;top:16px;background:radial-gradient(circle at 38% 30%,white,#e5edf7 58%,#9fb3ce);
-  width:11px;height:11px;border-radius:50%;z-index:1
+.ws-hat-shape::after{
+  content:"";position:absolute;left:4%;top:69%;width:82%;height:27%;
+  border-radius:45% 42% 36% 38%;
+  background:linear-gradient(180deg,#fff 10%,#f7fbff 55%,#a6b9d3);
+  box-shadow:0 2px 3px rgba(7,25,55,.28),inset 0 1px 2px #fff
 }
-@keyframes wsHatSway{0%,100%{transform:rotate(12deg)}50%{transform:rotate(21deg)}}
+.ws-hat-shape i{
+  position:absolute;right:-1%;top:49%;width:21%;aspect-ratio:1;
+  background:radial-gradient(circle at 34% 27%,white 20%,#eaf2ff 60%,#a9bfdc 96%);
+  border-radius:50%;z-index:1;box-shadow:0 1px 3px rgba(0,0,0,.2)
+}
+@keyframes wsHatSway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-3deg)}}
+/* على الشعار المرسوم وسط خريطة العراق في المقدمة. */
+#logoFormation .ws-hat-intro{
+  left:51.38%;top:27.6%;width:21%;
+  transform:translate(-50%,-100%);opacity:0;
+  animation:wsIntroHatReveal .7s 5.05s ease-out both
+}
+@keyframes wsIntroHatReveal{
+  from{opacity:0;transform:translate(-50%,-125%) scale(.85)}
+  to{opacity:1;transform:translate(-50%,-100%) scale(1)}
+}
+
+/* تأثيرات شتوية على البطاقات، دون تغيير ترتيبها أو محتواها. */
+html[data-ws-season="christmas"] #portalCard{
+  border-color:rgba(176,222,255,.65);
+  background:linear-gradient(155deg,rgba(48,103,174,.28),rgba(11,35,83,.60));
+  box-shadow:0 24px 60px rgba(4,12,34,.5),inset 0 1px 8px rgba(211,238,255,.18),0 0 15px rgba(114,196,255,.16)
+}
+html[data-ws-season="christmas"] .gate-choices{gap:14px}
+html[data-ws-season="christmas"] .gate-btn{
+  position:relative;isolation:isolate;color:#f7fbff;
+  border-color:rgba(167,220,255,.72);
+  background:radial-gradient(ellipse at 9% 16%,rgba(173,227,255,.28),transparent 60%),
+    linear-gradient(130deg,#16437d 0%,#2367a7 64%,#235384 100%);
+  box-shadow:inset 0 1px 7px rgba(234,248,255,.30),inset 0 -3px 14px rgba(8,29,76,.24),
+    0 4px 12px rgba(0,15,47,.30);
+  padding:14px 14px;transition:background .2s,border-color .2s,transform .2s
+}
+html[data-ws-season="christmas"] .gate-btn.primary{
+  border:1.5px solid #ffcf79;
+  background:radial-gradient(ellipse at 10% 5%,rgba(255,211,125,.20),transparent 68%),
+    linear-gradient(130deg,#123b78,#245c9c 78%,#19477f);
+  box-shadow:inset 0 1px 6px rgba(255,222,161,.26),0 5px 15px rgba(245,165,36,.14)
+}
+html[data-ws-season="christmas"] .gate-btn:hover{
+  border-color:#ffe6a3;transform:translateY(-2px);
+  background:linear-gradient(120deg,#1e5395,#347bb9)
+}
+html[data-ws-season="christmas"] .gate-btn>span:not(.ws-card-flurry){position:relative;z-index:1}
+html[data-ws-season="christmas"] .gate-btn small{opacity:.96}
+html[data-ws-season="christmas"] :is(.hero,.branches-theme){position:relative;border-color:#bdddf8}
+html[data-ws-season="christmas"] :is(.gate-btn,.hero,.branches-theme)::before{
+  content:"";position:absolute;z-index:3;left:7%;right:7%;height:12px;top:-5px;
+  pointer-events:none;
+  background:linear-gradient(180deg,#fff 0%,#f5fbff 45%,#b9dcf6 84%,rgba(132,186,226,.25) 100%);
+  clip-path:polygon(0 55%,2% 35%,7% 19%,14% 8%,23% 18%,33% 7%,46% 10%,58% 0%,72% 12%,84% 4%,94% 20%,98% 37%,100% 58%,98% 74%,92% 73%,88% 91%,84% 73%,76% 76%,69% 61%,62% 75%,56% 65%,51% 94%,48% 84%,42% 65%,35% 77%,29% 64%,24% 88%,21% 79%,17% 63%,12% 73%,6% 67%,2% 75%);
+  filter:drop-shadow(0 2px 2px rgba(211,239,255,.55))
+}
+html[data-ws-season="christmas"] :is(.hero,.branches-theme)::before{height:16px;top:0;left:4%;right:4%}
+html[data-ws-season="christmas"] .hero{
+  box-shadow:inset 0 1px 9px rgba(197,236,255,.30),0 14px 34px rgba(15,42,99,.16)
+}
+.ws-card-flurry{
+  position:absolute;z-index:0;inset:0;border-radius:inherit;overflow:hidden;
+  pointer-events:none;direction:ltr
+}
+.ws-card-flurry i{
+  position:absolute;left:var(--x);top:var(--y);font:400 var(--size)/1 Arial,sans-serif;
+  font-style:normal;color:#f4fbff;opacity:var(--alpha);
+  text-shadow:0 0 6px #b6dfff;
+  animation:wsCardFlake var(--speed) var(--delay) ease-in-out infinite
+}
+@keyframes wsCardFlake{
+  0%,100%{transform:translate3d(0,-7px,0) rotate(0);opacity:calc(var(--alpha)*.5)}
+  50%{transform:translate3d(7px,10px,0) rotate(38deg);opacity:var(--alpha)}
+}
+.ws-card-tail{display:inline-flex;direction:ltr;align-items:center;gap:8px;flex:none}
+.ws-gift{
+  position:relative;display:inline-block;flex:none;width:40px;height:43px;
+  --box-light:#548dd3;--box-mid:#2b5ba2;--box-dark:#193969;
+  --ribbon-light:#ff9c89;--ribbon-mid:#ed5656;--ribbon-dark:#aa2537;
+  filter:drop-shadow(0 5px 4px rgba(3,16,45,.42))
+}
+.ws-gift-front{
+  position:absolute;left:6%;right:8%;top:32%;bottom:6%;border-radius:4px 4px 6px 6px;
+  background:linear-gradient(120deg,var(--box-light),var(--box-mid) 56%,var(--box-dark) 98%);
+  box-shadow:inset 1px 1px 2px rgba(255,255,255,.30),inset -4px 0 rgba(0,0,0,.14)
+}
+.ws-gift-front::after,.ws-gift-lid::after{
+  content:"";position:absolute;height:100%;left:37%;width:22%;top:0;
+  background:linear-gradient(90deg,var(--ribbon-dark),var(--ribbon-light) 26%,var(--ribbon-mid) 70%,var(--ribbon-dark))
+}
+.ws-gift-lid{
+  position:absolute;left:1%;right:3%;top:24%;height:23%;border-radius:4px;
+  background:linear-gradient(145deg,var(--box-light),var(--box-mid) 72%,var(--box-dark));
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 2px 2px rgba(0,0,0,.20);overflow:hidden
+}
+.ws-gift-bow{position:absolute;left:0;right:0;top:4%;height:30%}
+.ws-gift-bow::before,.ws-gift-bow::after{
+  content:"";position:absolute;top:0;left:17%;width:31%;height:70%;
+  border:3px solid var(--ribbon-mid);border-top-color:var(--ribbon-light);
+  border-radius:66% 55% 42% 58%;background:rgba(255,255,255,.08);
+  transform:rotate(29deg)
+}
+.ws-gift-bow::after{left:48%;transform:rotate(-27deg);border-radius:55% 66% 58% 42%}
+.ws-gift-bow i{position:absolute;left:42%;top:46%;width:18%;height:48%;border-radius:4px;background:var(--ribbon-light);z-index:1}
+.gate-btn:nth-child(2) .ws-gift{--box-light:#df765e;--box-mid:#b94345;--box-dark:#782c40;--ribbon-light:#fff0c5;--ribbon-mid:#ffd17a;--ribbon-dark:#b8782d}
+.gate-btn:nth-child(3) .ws-gift{--box-light:#6aafc5;--box-mid:#337f9f;--box-dark:#164b76;--ribbon-light:#fff0c5;--ribbon-mid:#ffd17a;--ribbon-dark:#b8782d}
+.gate-btn:nth-child(4) .ws-gift{--box-light:#718fd4;--box-mid:#3c5fae;--box-dark:#25376d}
 .ws-lights{
   position:absolute;left:0;right:0;top:0;height:12px;display:flex;
   justify-content:space-around;align-items:flex-start;gap:4px;overflow:hidden;
@@ -774,6 +882,9 @@ html[data-ws-season] .modal-bg.on{z-index:280}
 @media(max-width:480px){
   #portalCard .ws-lights i:nth-child(even),.bar .ws-lights i:nth-child(even){display:none}
   #portalCard .ws-greeting{font-size:14px;padding:7px 5px}
+  .ws-gift{width:32px;height:36px}
+  .ws-card-tail{gap:5px}
+  html[data-ws-season="christmas"] .gate-btn{padding:12px 10px;gap:8px}
 }
 @media(max-height:520px){
   html[data-ws-season] #logoFormation .formation-stage{width:min(35dvh,88vw,360px)}
@@ -784,7 +895,8 @@ html[data-ws-season] .modal-bg.on{z-index:280}
 }
 @media(prefers-reduced-motion:reduce){
   .ws-festive-layer{display:none}
-  .ws-logo-hat,.ws-lights i,#logoFormation .ws-greeting{animation:none}
+  .ws-hat-shape,.ws-lights i,#logoFormation .ws-greeting,.ws-card-flurry i{animation:none}
+  #logoFormation .ws-hat-intro{animation:none;opacity:1}
   #logoFormation .ws-greeting{opacity:1}
 }
 </style>
@@ -1906,21 +2018,48 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
     greeting(card,card&&card.querySelector('.gate-choices'),true);
     const main=doc.querySelector('main');
     greeting(main,main&&main.firstChild,false);
-    // قبعة صغيرة على الشعار الأصلي، لا تغيّر الشعار أو مصدره.
+    // قبعة في منتصف الجزء الكروي من الشعار، في شاشة الدخول والمقدمة.
     if(christmas){
+      function addHat(parent,intro){
+        const hat=decorate(make('span','ws-logo-hat'+(intro?' ws-hat-intro':''),parent));
+        const shape=doc.createElement('span');
+        shape.className='ws-hat-shape';
+        shape.append(doc.createElement('i'));
+        hat.append(shape);
+      }
       const logo=doc.querySelector('#portalCard .main-logo');
       if(logo){
-        const parent=logo.parentNode;
         const wrap=doc.createElement('span');
         wrap.className='ws-logo-wrap';
-        parent.insertBefore(wrap,logo);
+        logo.parentNode.insertBefore(wrap,logo);
         wrap.append(logo);
-        const hat=decorate(doc.createElement('span'));
-        hat.className='ws-logo-hat';
-        hat.append(doc.createElement('i'));
-        wrap.append(hat);
+        addHat(wrap,false);
         unwrappers.push(()=>{wrap.replaceWith(logo);});
       }
+      const stage=doc.querySelector('#logoFormation .formation-stage');
+      if(stage)addHat(stage,true);
+
+      // طرود هدايا مصممة للبوابة، وثلوج صغيرة داخل كل زر.
+      doc.querySelectorAll('#portalCard .gate-btn').forEach((button,index)=>{
+        const tail=button.lastElementChild;
+        if(tail){
+          tail.classList.add('ws-card-tail');
+          unwrappers.push(()=>tail.classList.remove('ws-card-tail'));
+          const gift=decorate(make('span','ws-gift',tail));
+          const front=doc.createElement('span');front.className='ws-gift-front';
+          const lid=doc.createElement('span');lid.className='ws-gift-lid';
+          const bow=doc.createElement('span');bow.className='ws-gift-bow';
+          bow.append(doc.createElement('i'));gift.append(front,lid,bow);
+        }
+        const flurry=decorate(make('span','ws-card-flurry',button));
+        for(let i=0;i<9;i++){
+          const flake=doc.createElement('i');
+          flake.textContent=i%3===0?'❄':'•';
+          const x=i<6?5+((i*19+index*11)%34):70+((i*13+index*7)%26);
+          flake.style.cssText='--x:'+x+'%;--y:'+((i*37+index*19)%89)+'%;--size:'+(5+(i*7%9))+'px;--alpha:'+(i%3===0?.8:.42)+';--speed:'+(3.9+i*.38)+'s;--delay:'+(-i*.61)+'s';
+          flurry.append(flake);
+        }
+      });
     }
     // خيط إضاءة صغير عند حافة المدخل والشريط العلوي.
     const palette=christmas?['#ffd078','#c8e8ff','#f27679','#66d0ab']:['#ffd078','#fff1bd','#adcfff','#efb76c'];
@@ -1940,14 +2079,14 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
       layer.replaceChildren();
       if(reduced.matches)return;
       if(christmas){
-        const count=window.innerWidth<600?24:42;
+        const count=window.innerWidth<600?34:48;
         for(let i=0;i<count;i++){
           const flake=doc.createElement('span');
-          const edge=i%3!==0;
+          const edge=i%2===0;
           const x=edge?(i%2?Math.random()*23:77+Math.random()*23):Math.random()*100;
           flake.className='ws-snowflake';
-          flake.textContent=i%4===0?'❄':'•';
-          flake.style.cssText='--x:'+x+'%;--size:'+(5+Math.random()*9)+'px;--alpha:'+(0.36+Math.random()*.36)+';--speed:'+(9+Math.random()*9)+'s;--delay:'+(-Math.random()*16)+'s;--drift:'+(Math.random()*64-32)+'px';
+          flake.textContent=i%3===0?'❄':'•';
+          flake.style.cssText='--x:'+x+'%;--size:'+(7+Math.random()*12)+'px;--alpha:'+(0.40+Math.random()*.42)+';--speed:'+(9+Math.random()*9)+'s;--delay:'+(-Math.random()*16)+'s;--drift:'+(Math.random()*64-32)+'px';
           layer.append(flake);
         }
       }else{
