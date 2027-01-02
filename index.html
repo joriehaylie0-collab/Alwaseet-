@@ -4620,11 +4620,43 @@ body.gate-active .dock{display:none!important}
 #wsx .ring img{filter:none}
 body.wsx-open>*:not(#wsx):not(#logoFormation):not(script):not(style){visibility:hidden!important}
 body.wsx-open>*:not(#wsx):not(#logoFormation) *{animation-play-state:paused!important}
+/* ===== المحفظة والخريطة ===== */
+#wsx .ovl{position:absolute;z-index:1;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s;transform-origin:50% 50%}
+#wsx .ovl.on{opacity:1;visibility:visible}
+#wsx-pay .chip{display:table;margin:0 auto;background:#0f9d6b;border-radius:99px;padding:5px 18px;font-weight:800;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+#wsx-pay .fan{position:relative;height:118px;z-index:0}
+#wsx-pay .fan canvas{position:absolute;left:50%;top:22px;width:210px;height:102px;margin-left:-105px;border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.35);transform-origin:50% 100%}
+#wsx-pay .card{position:relative;z-index:1;margin:0 14px;padding:13px 20px 12px;border-radius:22px;background:linear-gradient(135deg,#2457c5,#10286b 60%,#0b1c4d);border:1px solid rgba(255,255,255,.22);box-shadow:0 22px 45px rgba(0,0,0,.45)}
+#wsx-pay .hd{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+#wsx-pay .hd img{height:30px;filter:brightness(0) invert(1)}
+#wsx-pay .card small{display:block;color:#b9caf3;font-size:12px;margin-top:2px}
+#wsx-pay .amt{display:flex;align-items:baseline;gap:8px;line-height:1.35}
+#wsx-pay .amt b{font-size:42px;font-weight:900;font-variant-numeric:tabular-nums}
+#wsx-pay .amt span{font-weight:800;color:#ffd45a}
+#wsx-pay ul{list-style:none;margin:10px 14px 0;padding:0}
+#wsx-pay li{display:flex;justify-content:space-between;background:#fff;color:#12244f;border-radius:12px;padding:5px 16px;margin-top:6px;font-weight:700;font-size:14px}
+#wsx-pay li .m{color:#c2283c}
+#wsx-pay li.t{background:#ffd45a}
+#wsx-pay .eg{display:block;text-align:center;font-size:10.5px;opacity:.65;margin-top:3px}
+#wsx-map svg{display:block;width:394px;height:384px;overflow:visible}
+#wsx-map .land{fill:url(#ovg);stroke:#7fb4ff;stroke-width:1.8;stroke-linejoin:round}
+#wsx-map .arc{fill:none;stroke:#ffc94d;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:100}
+#wsx-map .dot{fill:#6d86bd;stroke:#fff;stroke-width:1.2}
+#wsx-map .halo{fill:#ffc94d;opacity:0;transition:opacity .4s}
+#wsx-map text{fill:#fff;opacity:.5;font:700 10.5px Cairo,sans-serif;text-anchor:middle;transition:opacity .4s;paint-order:stroke;stroke:#08152f;stroke-width:3px}
+#wsx-map .pt.on .dot{fill:#ffc94d}#wsx-map .pt.on .halo{opacity:.28}#wsx-map .pt.on text{opacity:1}
+#wsx-map .hq .dot{fill:#e0344d}#wsx-map .hq text{font-size:13px}
+#wsx-map .box rect{fill:#2f6fe0;stroke:#fff;stroke-width:1.5}#wsx-map .box path{stroke:#fff;stroke-width:1.2;fill:none}
+#wsx-map .steps{display:flex;gap:4px;margin-top:10px}
+#wsx-map .steps span{flex:1;text-align:center;font-size:10.5px;font-weight:700;padding-top:7px;border-top:3px solid rgba(255,255,255,.18);color:#8ea3cf;white-space:nowrap}
+#wsx-map .steps span.on{border-color:#3ee6b0;color:#fff}
+#wsx-map .cnt{text-align:center;font-size:14px;font-weight:700;margin-top:6px}
+#wsx-map .cnt b{color:#ffc94d;font-size:19px}
 </style>
 <div id="wsx" aria-label="رحلة الوسيط"><div class="bg"></div><canvas></canvas><div class="ring"></div><div class="veil"></div><div class="sc" tabindex="0"></div>
 <div class="top"><img alt="الوسيط"><button data-x="auto">▶ عرض تلقائي</button><button data-x="skip">تخطي للبوابة ←</button></div>
 <div class="tabs"></div><div class="hint">اسحب للأعلى ⌄</div><div class="bar2"></div></div>
-<script src="wsx-app.js?v=3"></script>
+<script src="wsx-app.js?v=4"></script>
 <style>/* ===== البوابة من الداخل: أبيض رسمي ===== */
 :root{--wn:#15317a;--wr:#d3203a;--wl:#e3e8f2;--wm:#5b6785}
 body{background:#fff!important;color:#14213d}
