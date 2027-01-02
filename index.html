@@ -3877,191 +3877,7 @@ document.getElementById('faqList').innerHTML=faqData.filter(f=>f.a.trim()).map(f
 
 </script>
 <script>try{document.getElementById('walletWa').href=toIntlWa(PHONE);}catch(e){}</script>
-<script id="ws-season-script">
-/* ===== زينة موسمية تلقائية حسب توقيت العراق — لا تعدّل وظائف البوابة ===== */
-(function(){
-  'use strict';
-  const doc=document;
-  let activeKey='',cleanup=null;
-  const calendar=new Intl.DateTimeFormat('en-GB',{
-    timeZone:'Asia/Baghdad',year:'numeric',month:'numeric',day:'numeric'
-  });
-  // من 23 إلى 30 ديسمبر: الميلاد؛ ومن 31 ديسمبر إلى 2 يناير: رأس السنة.
-  // تتكرر تلقائياً كل سنة، وتختفي كل الإضافات خارج هذه الفترة.
-  function getSeason(){
-    const p=Object.fromEntries(calendar.formatToParts(new Date()).map(x=>[x.type,x.value]));
-    const m=Number(p.month),d=Number(p.day),y=Number(p.year);
-    if(m===12&&d>=23&&d<=30)return {mode:'christmas',year:y+1};
-    if((m===12&&d===31)||(m===1&&d<=2))return {mode:'newyear',year:m===12?y+1:y};
-    return null;
-  }
-  function createSeason(season){
-    const nodes=[],unwrappers=[];
-    const christmas=season.mode==='christmas';
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    doc.documentElement.dataset.wsSeason=season.mode;
-    function make(tag,cls,parent,before){
-      const node=doc.createElement(tag);
-      node.className=cls;
-      parent.insertBefore(node,before||null);
-      nodes.push(node);
-      return node;
-    }
-    function decorate(node){
-      node.setAttribute('aria-hidden','true');
-      return node;
-    }
-    function sparkle(parent){
-      const s=doc.createElement('span');
-      s.className='ws-sparkle';
-      s.setAttribute('aria-hidden','true');
-      s.textContent=christmas?'❄':'✦';
-      parent.append(s);
-    }
-    function greeting(parent,before,withSubtitle){
-      if(!parent)return;
-      const box=make('div','ws-greeting',parent,before);
-      const title=doc.createElement('span');
-      sparkle(title);
-      title.append(doc.createTextNode('كل عام وأنتم بخير — '+season.year));
-      sparkle(title);
-      box.append(title);
-      if(withSubtitle){
-        const sub=doc.createElement('small');
-        sub.textContent=christmas?'ميلاد مجيد وأيام مليئة بالفرح':'عام جديد مليء بالنجاح والأمل';
-        box.append(sub);
-      }
-    }
-    greeting(doc.querySelector('#logoFormation .formation-brand'));
-    const card=doc.getElementById('portalCard');
-    greeting(card,card&&card.querySelector('.gate-choices'),true);
-    const main=doc.querySelector('main');
-    greeting(main,main&&main.firstChild,false);
-    // قبعة في منتصف الجزء الكروي من الشعار، في شاشة الدخول والمقدمة.
-    if(christmas){
-      function addHat(parent,intro){
-        const hat=decorate(make('span','ws-logo-hat'+(intro?' ws-hat-intro':''),parent));
-        const shape=doc.createElement('span');
-        shape.className='ws-hat-shape';
-        shape.append(doc.createElement('i'));
-        hat.append(shape);
-      }
-      const logo=doc.querySelector('#portalCard .main-logo');
-      if(logo){
-        const wrap=doc.createElement('span');
-        wrap.className='ws-logo-wrap';
-        logo.parentNode.insertBefore(wrap,logo);
-        wrap.append(logo);
-        addHat(wrap,false);
-        unwrappers.push(()=>{wrap.replaceWith(logo);});
-      }
-      const stage=doc.querySelector('#logoFormation .formation-stage');
-      if(stage)addHat(stage,true);
 
-      // طرود هدايا مصممة للبوابة، وثلوج صغيرة داخل كل زر.
-      doc.querySelectorAll('#portalCard .gate-btn').forEach((button,index)=>{
-        const tail=button.lastElementChild;
-        if(tail){
-          tail.classList.add('ws-card-tail');
-          unwrappers.push(()=>tail.classList.remove('ws-card-tail'));
-          const gift=decorate(make('span','ws-gift',tail));
-          const front=doc.createElement('span');front.className='ws-gift-front';
-          const lid=doc.createElement('span');lid.className='ws-gift-lid';
-          const bow=doc.createElement('span');bow.className='ws-gift-bow';
-          bow.append(doc.createElement('i'));gift.append(front,lid,bow);
-        }
-        const flurry=decorate(make('span','ws-card-flurry',button));
-        for(let i=0;i<9;i++){
-          const flake=doc.createElement('i');
-          flake.textContent=i%3===0?'❄':'•';
-          const x=i<6?5+((i*19+index*11)%34):70+((i*13+index*7)%26);
-          flake.style.cssText='--x:'+x+'%;--y:'+((i*37+index*19)%89)+'%;--size:'+(5+(i*7%9))+'px;--alpha:'+(i%3===0?.8:.42)+';--speed:'+(3.9+i*.38)+'s;--delay:'+(-i*.61)+'s';
-          flurry.append(flake);
-        }
-      });
-    }
-    // خيط إضاءة صغير عند حافة المدخل والشريط العلوي.
-    const palette=christmas?['#ffd078','#c8e8ff','#f27679','#66d0ab']:['#ffd078','#fff1bd','#adcfff','#efb76c'];
-    [card,doc.querySelector('header.bar')].forEach(parent=>{
-      if(!parent)return;
-      const lights=decorate(make('div','ws-lights',parent,parent.firstChild));
-      for(let i=0;i<24;i++){
-        const lamp=doc.createElement('i');
-        lamp.style.setProperty('--lamp',palette[i%palette.length]);
-        lamp.style.setProperty('--delay',(-i*.32)+'s');
-        lights.append(lamp);
-      }
-    });
-    // مؤثرات مرئية فقط: لا تستقبل لمساً ولا تعترض الأزرار.
-    const layer=decorate(make('div','ws-festive-layer',doc.body));
-    function populate(){
-      layer.replaceChildren();
-      if(reduced.matches)return;
-      if(christmas){
-        const count=window.innerWidth<600?34:48;
-        for(let i=0;i<count;i++){
-          const flake=doc.createElement('span');
-          const edge=i%2===0;
-          const x=edge?(i%2?Math.random()*23:77+Math.random()*23):Math.random()*100;
-          flake.className='ws-snowflake';
-          flake.textContent=i%3===0?'❄':'•';
-          flake.style.cssText='--x:'+x+'%;--size:'+(7+Math.random()*12)+'px;--alpha:'+(0.40+Math.random()*.42)+';--speed:'+(9+Math.random()*9)+'s;--delay:'+(-Math.random()*16)+'s;--drift:'+(Math.random()*64-32)+'px';
-          layer.append(flake);
-        }
-      }else{
-        const bursts=[[12,23,.05],[85,32,.8],[28,14,1.5],[75,17,2.25]];
-        bursts.forEach(([x,y,delay],index)=>{
-          const burst=doc.createElement('span');
-          burst.className='ws-firework';
-          burst.style.cssText='--x:'+x+'%;--y:'+y+'%;--delay:'+delay+'s;--spark:'+palette[index%palette.length];
-          for(let i=0;i<20;i++){
-            const spark=doc.createElement('i');
-            const angle=i/20*Math.PI*2;
-            const radius=(i%2?1:.68)*Math.min(87,window.innerWidth*.19);
-            spark.style.setProperty('--dx',Math.cos(angle)*radius+'px');
-            spark.style.setProperty('--dy',(Math.sin(angle)*radius+12)+'px');
-            burst.append(spark);
-          }
-          layer.append(burst);
-        });
-      }
-    }
-    populate();
-    // تشغيل عرض جديد قصير حين يكتمل عرض الشعار أو عند الرجوع للبوابة.
-    let observer=null;
-    if(!christmas&&typeof MutationObserver==='function'){
-      const intro=doc.getElementById('logoFormation');
-      const gate=doc.getElementById('portalGate');
-      observer=new MutationObserver(records=>{
-        if(records.some(r=>(r.target===intro&&intro.classList.contains('done'))||
-          (r.target===gate&&!gate.classList.contains('hidden-gate'))))populate();
-      });
-      if(intro)observer.observe(intro,{attributes:true,attributeFilter:['class']});
-      if(gate)observer.observe(gate,{attributes:true,attributeFilter:['class']});
-    }
-    if(reduced.addEventListener)reduced.addEventListener('change',populate);
-    return function remove(){
-      if(observer)observer.disconnect();
-      if(reduced.removeEventListener)reduced.removeEventListener('change',populate);
-      unwrappers.forEach(fn=>fn());
-      nodes.forEach(node=>node.remove());
-      delete doc.documentElement.dataset.wsSeason;
-    };
-  }
-  function refresh(){
-    const season=getSeason();
-    const key=season?season.mode+'-'+season.year:'off';
-    if(key===activeKey)return;
-    if(cleanup)cleanup();
-    cleanup=null;
-    activeKey=key;
-    if(season)cleanup=createSeason(season);
-  }
-  refresh();
-  window.setInterval(refresh,30000);
-  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden)refresh();});
-})();
-</script>
 <script id="ws-heritage-script">
 /* ===== معالم العراق — تعمل من ملفات الصور المضمّنة دون اتصالات خارجية ===== */
 (function(){
@@ -4778,62 +4594,117 @@ body.wsx-open>*:not(#wsx):not(#logoFormation) *{animation-play-state:paused!impo
 <div id="wsx" aria-label="رحلة الوسيط"><div class="bg"></div><canvas></canvas><div class="ring"></div><div class="veil"></div><div class="sc" tabindex="0"></div>
 <div class="top"><img alt="الوسيط"><button data-x="auto">▶ عرض تلقائي</button><button data-x="skip">تخطي للبوابة ←</button></div>
 <div class="tabs"></div><div class="hint">اسحب للأعلى ⌄</div><div class="bar2"></div></div>
-<script src="wsx-app.js?v=2"></script>
-<style>/* ===== إعادة تصميم البوابة: هاتف + حاسوب ===== */
-body{background:#eef2fb!important}
-body::before{background:radial-gradient(900px 520px at 100% 0,#2a62c924,transparent),radial-gradient(700px 500px at 0 100%,#f5a52420,transparent)!important}
-#portalGate{background:radial-gradient(circle at 50% 0,#2456b8 0,#0d2458 38%,#060e24 100%)!important}
-#portalGate .nh-head{background:none!important}
-#portalGate .nh-q,#portalGate .gate-choices h3{color:#fff!important}
-#portalGate .nh-t{color:#dbe5fb!important;font-size:12px!important;font-weight:700}
-#portalGate .nh-t i{background:#ffffff14!important;border:1px solid #ffffff2b!important;color:#ffd078!important;box-shadow:none!important;backdrop-filter:blur(8px)}
-#portalGate .nh-t.on i{background:#f5a524!important;color:#0a1c48!important}
-#portalGate .nh-t.rd i{color:#ff7b86!important}
-#portalGate .nh-journey{background:linear-gradient(135deg,#2f6fe0,#163a82)!important;border:1px solid #ffffff33!important;box-shadow:0 18px 40px #0006}
-#portalGate .nh-all{background:#f5a524!important;color:#0a1c48!important;font-weight:800}
-#portalGate #wsx-replay{display:block;margin:14px auto 0;color:#fff!important;background:#ffffff14!important;border-color:#ffffff40!important}
-#portalCard .ws-scene{border-color:#ffffff30}
-main>section{padding:18px!important;background:#fff}
-main>section:not(.branches-theme)>h2{margin:-18px -18px 16px!important;padding:20px 22px!important;border:0!important;border-radius:24px 24px 0 0;color:#fff!important;background:linear-gradient(120deg,var(--sec,#1d429c),#0b1c45)!important;font-size:21px}
+<script src="wsx-app.js?v=3"></script>
+<style>/* ===== البوابة من الداخل: أبيض رسمي ===== */
+:root{--wn:#15317a;--wr:#d3203a;--wl:#e3e8f2;--wm:#5b6785}
+body{background:#fff!important;color:#14213d}
+body::before,body::after{display:none!important}
+#glowOrb,#portalGate::before,#portalGate::after,.ws-snowflake,.ws-greeting,.ws-lights,.ws-card-flurry{display:none!important}
+main>section:not(.branches-theme){background:#fff!important}
+.ws-bgfx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header.bar{position:relative;z-index:1}
+/* المدخل */
+#portalGate{background:#fff!important}
+#portalGate #portalCard{position:relative;z-index:1;background:none!important;border:0!important;box-shadow:none!important}
+#portalCard>.portal-badge,#portalCard>.ws-scene,#portalCard>h1,#portalCard>.tag,#portalGate .nh-head img:not(.wlogo){display:none!important}
+#portalGate .nh-head{display:block!important;background:none!important;text-align:center;padding:26px 0 6px!important;border:0!important}
+#portalGate .nh-head .wlogo{display:block;width:170px;max-width:52%;margin:0 auto 14px}
+#portalGate .nh-head span{display:block;color:var(--wm)!important;text-align:center!important;font-size:14px!important;line-height:1.9;border:0!important}
+#portalGate .nh-head::after{content:"";display:block;width:46px;height:3px;background:var(--wr);margin:12px auto 0;border-radius:3px}
+#portalGate .nh-q,#portalGate .gate-choices h3{color:var(--wn)!important;text-align:right}
+#portalGate .nh-q{font-size:18px!important;margin:16px 0 12px!important}
+#portalGate .gate-choices h3{font-size:14px!important;margin:22px 0 10px!important;border-right:3px solid var(--wr);padding-right:9px}
+#portalGate .nh-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#portalGate .nh-t{display:flex!important;flex-direction:row!important;align-items:center;gap:11px;padding:13px 12px!important;background:#fff!important;border:1px solid var(--wl)!important;border-radius:10px!important;color:#14213d!important;font-size:14px!important;font-weight:700;text-align:right;box-shadow:0 1px 3px #15317a0d!important;min-height:62px;transition:border-color .2s,box-shadow .2s}
+#portalGate .nh-t:hover{border-color:var(--wn)!important;box-shadow:0 6px 18px #15317a1f!important}
+#portalGate .nh-t i{width:38px!important;height:38px!important;flex:none;display:grid!important;place-items:center;margin:0!important;border:0!important;border-radius:8px!important;background:#eef2fa!important;color:var(--wn)!important;box-shadow:none!important}
+#portalGate .nh-t i svg{width:21px!important;height:21px!important;stroke-width:1.6}
+#portalGate .nh-journey{background:var(--wn)!important;border:0!important;border-radius:10px!important;box-shadow:0 8px 22px #15317a33!important;padding:16px!important}
+#portalGate .nh-journey .nh-road i{width:34px!important;height:34px!important;background:#fff!important;color:var(--wn)!important;box-shadow:none!important}
+#portalGate .nh-journey .nh-road i svg{width:18px;height:18px;stroke-width:1.7}
+#portalGate .nh-all,#portalGate .gate-choices>button:not(.nh-journey):not(.nh-all),#portalGate #portalCard>button:not(#wsx-replay),#portalGate #portalCard a[class],#portalGate #portalCard>div>button:not(.nh-t):not(.nh-journey):not(.nh-all){background:#fff!important;color:var(--wn)!important;border:1px solid var(--wn)!important;border-radius:10px!important;box-shadow:none!important;animation:none!important}
+#portalGate .nh-all{background:var(--wn)!important;color:#fff!important;margin-top:18px!important}
+#portalGate #wsx-replay{display:block;margin:12px auto 24px;background:#fff!important;color:var(--wm)!important;border:1px solid var(--wl)!important}
+/* رأس الصفحة والشريط السفلي */
+header.bar{background:#fff!important;border-bottom:1px solid var(--wl)!important;box-shadow:0 1px 8px #15317a0f!important;color:var(--wn)!important}
+header.bar *{color:var(--wn)}
+.dock{background:#fff!important;border:1px solid var(--wl)!important;box-shadow:0 -4px 18px #15317a14!important}
+.dock *{color:var(--wn)!important}
+/* الأقسام */
+main>section{padding:18px!important;border:1px solid var(--wl)!important;border-radius:12px!important;box-shadow:0 2px 12px #15317a0d!important}
+main>section:not(.branches-theme)>h2{margin:-18px -18px 16px!important;padding:18px 20px!important;border:0!important;border-bottom:1px solid var(--wl)!important;border-radius:12px 12px 0 0;background:#fff!important;color:var(--wn)!important;font-size:20px;box-shadow:inset -4px 0 0 var(--wr)}
 main>section:not(.branches-theme)>h2::before,main>section:not(.branches-theme)>h2::after{display:none!important}
-#wallet{--sec:#a57708}#order-tracking{--sec:#0f8a6d}#cartons{--sec:#a4653a}#banned{--sec:#b3202c}#reports-numbers{--sec:#5b3cc4}
 #cartons .face{background:linear-gradient(160deg,#1c51ba,#123a8c)!important;border-color:#ffffff30!important;color:#fff;flex-direction:column;line-height:1.1;font-weight:800;font-size:11px}
 #cartons .face img{width:auto!important;height:78%;border-radius:0}
 #cartons .face .tape{background:rgba(5,20,60,.35)}
 #wsSide{display:none}
 @media(min-width:960px){
- body:not(.gate-active){padding-right:264px!important;padding-bottom:30px!important}
+ body:not(.gate-active){padding-right:250px!important;padding-bottom:30px!important}
  body:not(.gate-active) header.bar,body:not(.gate-active) .dock{display:none!important}
- body:not(.gate-active) main{max-width:1120px!important;width:auto!important;margin:0 auto!important;padding:24px 28px!important}
- body:not(.gate-active) #wsSide{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;right:0;bottom:0;width:264px;padding:18px 14px;overflow-y:auto;z-index:60;background:linear-gradient(180deg,#1d429c,#081533);color:#fff}
- #wsSide img{height:84px;object-fit:contain;margin-bottom:10px;flex:none}
- #wsSide button,#wsSide a{display:block;text-align:right;background:none;border:0;border-radius:14px;color:#dbe5fb;font:700 14px WA,Cairo,sans-serif;padding:10px 14px;cursor:pointer;text-decoration:none}
- #wsSide button:hover,#wsSide a:hover{background:#ffffff17}
- #wsSide button[aria-current]{background:#fff;color:#14357f}
- #wsSide a{margin-top:auto;background:#f5a524;color:#0a1c48;text-align:center}
- #portalGate #portalCard{max-width:1120px!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-content:start;padding:0 32px!important}
- #portalCard>.nh-head{grid-column:1/-1}
- #portalCard>.ws-scene,#portalCard>.ws-greeting{grid-column:1}
- #portalCard>.ws-scene{grid-row:2;margin-top:14px!important}
- #portalCard>.ws-greeting{grid-row:3;align-self:start}
- #portalCard>.gate-choices{grid-column:2;grid-row:2/span 4}
- #portalCard>#wsx-replay{grid-column:1;grid-row:4;align-self:start}
- #portalGate .nh-t i{height:92px}#portalGate .nh-t i svg{width:30px;height:30px}
+ body:not(.gate-active) main{max-width:1100px!important;width:auto!important;margin:0 auto!important;padding:24px 28px!important}
+ body:not(.gate-active) #wsSide{display:flex;flex-direction:column;gap:2px;position:fixed;top:0;right:0;bottom:0;width:250px;padding:18px 14px;overflow-y:auto;z-index:60;background:#fff;border-left:1px solid var(--wl)}
+ #wsSide img{height:78px;object-fit:contain;margin-bottom:14px;flex:none}
+ #wsSide button,#wsSide a{display:block;text-align:right;background:none;border:0;border-radius:8px;color:#27375f;font:700 14px WA,Cairo,sans-serif;padding:10px 12px;cursor:pointer;text-decoration:none}
+ #wsSide button:hover{background:#f2f5fb}
+ #wsSide button[aria-current]{background:#eef2fa;color:var(--wn);box-shadow:inset -3px 0 0 var(--wr)}
+ #wsSide a{margin-top:auto;background:var(--wn);color:#fff;text-align:center}
+ #portalGate #portalCard{max-width:980px!important;padding:0 32px 30px!important;display:block!important}
+ #portalGate .nh-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+#portalGate .nh-head .wlogo{display:block!important;height:auto!important;filter:none!important}
+.dock a[href^="tel"],.dock a[href^="tel"] *{color:#fff!important}
+header.bar .hlogo{height:46px;width:auto;margin-inline-end:auto;order:-1}
+header.bar img:not(.hlogo){display:none!important}
+#portalGate>canvas.ws-bgfx{display:block!important}
+header.bar .nav button,header.bar .nav button *{color:var(--wn)!important;background:#eef2fa!important;border-color:#dfe5f2!important}
+header.bar .hlogo{display:block!important;visibility:visible!important;opacity:1!important;position:relative;z-index:2}
+header.bar .bar-in>b{display:none!important}
+header.bar span.hlogo{display:block!important;width:90px;height:50px;flex:0 0 auto;margin:0;margin-inline-end:auto;background:center/contain no-repeat;align-self:flex-start}
+.ws-streaks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483000}
+body.gate-active,body,#portalGate{background:radial-gradient(60vmax 60vmax at 105% 88%,rgba(211,32,58,.07),transparent 60%),radial-gradient(70vmax 70vmax at -10% 30%,rgba(21,49,122,.09),transparent 62%),#f7f8fc!important;background-attachment:fixed!important}
 </style><script>(function(){
-const logo=document.querySelector('.nh-head img').src;
+const head=document.querySelector('.nh-head'),white=head.querySelector('img');
+/* شعار الوسيط بلون الشركة على الأبيض */
+const logoImg=document.createElement('img');logoImg.className='wlogo';logoImg.alt='الوسيط';head.prepend(logoImg);
+function tint(done){const c=document.createElement('canvas');c.width=white.naturalWidth;c.height=white.naturalHeight;const q=c.getContext('2d');q.drawImage(white,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#15317a';q.fillRect(0,0,c.width,c.height);done(c.toDataURL());}
+const ready=()=>tint(u=>{logoImg.src=u;const a=document.querySelector('#wsSide img');if(a)a.src=u;const bar=document.querySelector('header.bar');if(bar){let h=bar.querySelector('.hlogo');if(!h){h=document.createElement('span');h.className='hlogo';h.setAttribute('role','img');h.setAttribute('aria-label','الوسيط');(bar.querySelector('.bar-in')||bar).prepend(h);}h.style.backgroundImage=`url(${u})`;}});
+const logo=white.src;
 const side=document.createElement('nav');side.id='wsSide';side.setAttribute('aria-label','أقسام البوابة');
 side.innerHTML=`<img src="${logo}" alt="الوسيط">`;
 const items=[['المدخل','gate'],['دليل التاجر الجديد','ws-new-merchant-guide'],['كل الخدمات','ws-service-hub'],['المحفظة','wallet'],['حالات الطلب','order-tracking'],['الكراتين والأجور','cartons'],['التغليف','packaging'],['الممنوعات','banned'],['الفروع','branches-offices'],['التبليغات','reports-numbers'],['التطبيق والشروحات','apps'],['المساعد الذكي','smart-assistant'],['الأسئلة الشائعة','faq']];
 items.forEach(([t,k])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.dataset.k=k;side.appendChild(b);});
 side.insertAdjacentHTML('beforeend','<a href="tel:7272">الكول سنتر 7272</a>');
 document.body.appendChild(side);
+if(white.complete&&white.naturalWidth)ready();else white.addEventListener('load',ready);
 const mark=k=>side.querySelectorAll('button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.k===k));
 side.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='gate')openPortalGate();else{enterSection(k);scrollTo(0,0);}mark(k);});
 const watch=new MutationObserver(()=>{const v=items.find(([,k])=>{const e=document.getElementById(k);return e&&!e.classList.contains('view-hidden')&&k!=='mosul-guide';});if(v)mark(v[1]);});
 items.forEach(([,k])=>{const e=document.getElementById(k);if(e)watch.observe(e,{attributes:true,attributeFilter:['class']});});
 document.querySelectorAll('#cartons .face img').forEach(i=>i.src=logo);
 })();
+
+/* خلفية موقع الشركة: خطوط مائلة كحلية وحمراء تنزل بهدوء */
+(function(){
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const c=document.createElement('canvas');c.className='ws-streaks';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+const SX=-.515,SY=.857; /* ميلان 31 درجة */
+const L=Array.from({length:18},(_,i)=>({x:Math.random(),y:Math.random(),len:45+Math.random()*85,w:3+Math.random()*2.5,v:28+Math.random()*22,red:i%4===3,o:.3+Math.random()*.15}));
+let last=0;
+function draw(now){
+ if(!still)requestAnimationFrame(draw);if(!still&&(now-last<32||document.hidden))return;const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+ const off=document.body.classList.contains('wsx-open');c.style.display=off?'none':'block';if(off)return;
+ const d=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+ if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d);}
+ const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);g.lineCap='round';
+ const n=W<700?9:18,PW=W+300,PH=H+300;
+ for(let i=0;i<n;i++){const l=L[i];if(!still){l.x=((l.x+SX*l.v*dt/PW)%1+1)%1;l.y=(l.y+SY*l.v*dt/PH)%1;}
+  const x=l.x*PW-150,y=l.y*PH-150;g.strokeStyle=l.red?`rgba(211,32,58,${l.o})`:`rgba(30,56,132,${l.o})`;g.lineWidth=l.w;
+  g.beginPath();g.moveTo(x,y);g.lineTo(x+SX*l.len,y+SY*l.len);g.stroke();}
+}
+requestAnimationFrame(draw);
+})();
+/* بدون رموز تعبيرية بالعناوين: شكل رسمي */
+document.querySelectorAll('#portalGate h2,main h2,main h3').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu,'');});
 </script>
 </body>
 </html>
